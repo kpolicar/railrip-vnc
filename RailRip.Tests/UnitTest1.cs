@@ -79,7 +79,7 @@ public class VncMouseControlTests : IAsyncLifetime
 
         // Assert — query cursor position inside the container with xdotool
         var result = await _container.ExecAsync(
-            ["xdotool", "getmouselocation", "--shell"]);
+            ["env", "DISPLAY=:0", "xdotool", "getmouselocation", "--shell"]);
         var stdout = result.Stdout;
         _output.WriteLine($"xdotool output: {stdout}");
 
@@ -108,7 +108,7 @@ public class VncMouseControlTests : IAsyncLifetime
             await Task.Delay(300);
 
             var result = await _container.ExecAsync(
-                ["xdotool", "getmouselocation", "--shell"]);
+                ["env", "DISPLAY=:0", "xdotool", "getmouselocation", "--shell"]);
             var pos = ParseMouseLocation(result.Stdout);
 
             _output.WriteLine($"Sent ({x},{y}) → got ({pos.X},{pos.Y})");
@@ -131,7 +131,7 @@ public class VncMouseControlTests : IAsyncLifetime
         await Task.Delay(300);
 
         var result = await _container.ExecAsync(
-            ["xdotool", "getmouselocation", "--shell"]);
+            ["env", "DISPLAY=:0", "xdotool", "getmouselocation", "--shell"]);
         var pos = ParseMouseLocation(result.Stdout);
         Assert.Equal(400, pos.X);
         Assert.Equal(400, pos.Y);

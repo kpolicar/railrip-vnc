@@ -45,6 +45,19 @@ public sealed class VncClient : IAsyncDisposable
         // Start background reader to consume server messages (frame updates, etc.)
         _readCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         _readTask = Task.Run(() => ReadLoopAsync(_readCts.Token), _readCts.Token);
+
+        // Prime the server's per-connection pointer state.
+        // Some VNC servers (e.g. x11vnc) initialise the tracked cursor position
+        // to (0, 0) for each new connection.  If the first PointerEvent sent by
+        // the client is also (0, 0) the server treats it as a no-op and skips
+        // the actual cursor warp.  Sending one harmless event at (1, 1) breaks
+        // this tie so that a subsequent SendPointerEvent(0, 0) is honoured.
+        Span<byte> prime = stackalloc byte[6];
+        prime[0] = 5; // PointerEvent
+        prime[1] = 0; // no buttons pressed
+        BinaryPrimitives.WriteUInt16BigEndian(prime[2..], 1); // x = 1
+        BinaryPrimitives.WriteUInt16BigEndian(prime[4..], 1); // y = 1
+        lock (_writeLock) { _stream!.Write(prime); }
     }
 
     /// <summary>Send a pointer (mouse) event to the VNC server.</summary>

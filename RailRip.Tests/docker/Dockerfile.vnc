@@ -2,22 +2,18 @@ FROM debian:bookworm-slim
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        tightvncserver \
+        xvfb \
+        x11vnc \
         xdotool \
         xfonts-base \
-        x11-utils \
     && rm -rf /var/lib/apt/lists/*
 
-# Set up VNC password "test" and start server
+# Store VNC password "test"
 RUN mkdir -p /root/.vnc && \
-    echo "test" | vncpasswd -f > /root/.vnc/passwd && \
-    chmod 600 /root/.vnc/passwd
-
-# Minimal xstartup that just runs xterm-less session
-RUN echo '#!/bin/sh\nexec /bin/sleep infinity' > /root/.vnc/xstartup && \
-    chmod +x /root/.vnc/xstartup
+    x11vnc -storepasswd test /root/.vnc/passwd
 
 EXPOSE 5900
 
-# Start VNC server on display :0 (port 5900), geometry 1024x768
-CMD ["sh", "-c", "vncserver :0 -geometry 1024x768 -depth 24 -rfbport 5900 -localhost no && tail -f /root/.vnc/*:0.log"]
+# Start a virtual framebuffer, then expose it via x11vnc on port 5900.
+# x11vnc stays in the foreground (-forever keeps it alive between connections).
+CMD ["sh", "-c", "Xvfb :0 -screen 0 1024x768x24 & sleep 1 && exec x11vnc -display :0 -rfbauth /root/.vnc/passwd -rfbport 5900 -forever -shared"]
