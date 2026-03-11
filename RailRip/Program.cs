@@ -81,7 +81,61 @@ app.MapPost("/mouse/click", (MouseClickRequest req) =>
     return Results.Ok(new { x = req.X, y = req.Y, button = req.Button ?? "left" });
 });
 
+app.MapPost("/keyboard", (KeyboardRequest req) =>
+{
+    if (!vnc.IsConnected)
+        return Results.Json(new { error = "VNC not connected" }, statusCode: 503);
+
+    if (req.Keysym == 0)
+        return Results.BadRequest(new { error = "keysym is required" });
+
+    if (req.Down is null)
+    {
+        // Default: press + release
+        vnc.SendKeyEvent(req.Keysym, true);
+        vnc.SendKeyEvent(req.Keysym, false);
+    }
+    else
+    {
+        vnc.SendKeyEvent(req.Keysym, req.Down.Value);
+    }
+
+    return Results.Ok(new { keysym = req.Keysym, down = req.Down });
+});
+
+app.MapPost("/keyboard/type", (TypeTextRequest req) =>
+{
+    if (!vnc.IsConnected)
+        return Results.Json(new { error = "VNC not connected" }, statusCode: 503);
+
+    if (string.IsNullOrEmpty(req.Text))
+        return Results.BadRequest(new { error = "text is required" });
+
+    foreach (char c in req.Text)
+    {
+        uint keysym = c; // ASCII/Latin-1 maps directly to X11 keysyms
+        vnc.SendKeyEvent(keysym, true);
+        vnc.SendKeyEvent(keysym, false);
+    }
+
+    return Results.Ok(new { typed = req.Text });
+});
+
+app.MapGet("/screenshot", async (CancellationToken ct) =>
+{
+    if (!vnc.IsConnected)
+        return Results.Json(new { error = "VNC not connected" }, statusCode: 503);
+
+    using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+    cts.CancelAfter(TimeSpan.FromSeconds(5));
+
+    var bmp = await vnc.RequestFrameAsync(cts.Token);
+    return Results.Bytes(bmp, "image/bmp", "screenshot.bmp");
+});
+
 app.Run();
 
 record MouseMoveRequest(int X, int Y);
 record MouseClickRequest(int X, int Y, string? Button = "left");
+record KeyboardRequest(uint Keysym, bool? Down = null);
+record TypeTextRequest(string Text);
