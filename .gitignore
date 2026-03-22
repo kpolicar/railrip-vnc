@@ -33,6 +33,9 @@ secrets.json
 web/dist/
 web/.env
 
+# Local secrets
+.env.local
+
 # OS
 .DS_Store
 Thumbs.db

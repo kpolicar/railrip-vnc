@@ -16,6 +16,24 @@ $ErrorActionPreference = "Stop"
 function Log($msg)  { Write-Host "[railrip] $msg" -ForegroundColor Cyan }
 function Warn($msg) { Write-Host "[railrip] WARNING: $msg" -ForegroundColor Yellow }
 function Err($msg)  { Write-Host "[railrip] ERROR: $msg" -ForegroundColor Red }
+function Fail {
+    Write-Host ""
+    Read-Host "[railrip] Press Enter to close"
+    exit 1
+}
+
+# Animate dots while a Process object is running
+function Wait-WithDots {
+    param([string]$Label, [System.Diagnostics.Process]$Process)
+    $i = 0
+    while (-not $Process.HasExited) {
+        $d = '.' * (($i % 3) + 1)
+        Write-Host ("`r[railrip] $Label$d   ") -NoNewline -ForegroundColor Cyan
+        Start-Sleep -Milliseconds 300
+        $i++
+    }
+    Write-Host ""
+}
 
 # ─── Preflight checks ───────────────────────────────────────────────────────
 Log "=== RailRip VNC Demo Setup ==="
@@ -24,15 +42,16 @@ Log "PowerShell $($PSVersionTable.PSVersion) on $([System.Environment]::OSVersio
 # Check admin privileges (needed for TightVNC install and SSH capability)
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
-    Warn "Not running as Administrator. TightVNC install may fail."
-    Warn "Re-run with: Start-Process powershell -Verb RunAs"
+    Err "This script must be run as Administrator."
+    Err "Right-click PowerShell and choose 'Run as Administrator', then run the command again."
+    Fail
 }
 
 # ─── Configuration ───────────────────────────────────────────────────────────
 $RailripServer = if ($env:RAILRIP_SERVER) { $env:RAILRIP_SERVER } else { "https://demo.railrip.com" }
 $VncPassword   = if ($env:VNC_PASSWORD)   { $env:VNC_PASSWORD }   else { "k9Xm4pR7vL2q" }
 $TunnelUser    = if ($env:TUNNEL_USER)    { $env:TUNNEL_USER }    else { "vnctunnel" }
-$TunnelPass    = if ($env:TUNNEL_PASS)    { $env:TUNNEL_PASS }    else { "changeme" }
+$TunnelPass    = if ($env:TUNNEL_PASS)    { $env:TUNNEL_PASS }    else { "__TUNNEL_PASS__" }
 
 # Parse server hostname from URL for SSH target
 $ServerHost = ($RailripServer -replace 'https?://', '' -replace ':\d+$', '' -replace '/.*', '')
@@ -43,23 +62,42 @@ Log "Tunnel user:  $TunnelUser"
 
 if (-not $RailripServer) {
     Err "No server URL configured. Set `$env:RAILRIP_SERVER before running."
-    exit 1
+    Fail
 }
 
 # ─── Get a session + unique tunnel port from the server ──────────────────────
 Log ""
 Log "── Requesting demo session ──"
-try {
-    $SessionResponse = Invoke-WebRequest -Uri "${RailripServer}/session" -Method GET -UseBasicParsing -TimeoutSec 10
-    $SessionData = $SessionResponse.Content | ConvertFrom-Json
-    $SessionId = $SessionData.sessionId
-    $VncPort   = [string]$SessionData.tunnelPort
-    Log "Session ID:   $SessionId"
-    Log "Tunnel port:  $VncPort"
-} catch {
-    Err "Could not reach ${RailripServer}/session — is the server running?"
-    Err "Error: $_"
-    exit 1
+$SessionId = $null
+$VncPort   = $null
+
+if ($env:RAILRIP_SESSION) {
+    Log "Using pre-allocated session: $($env:RAILRIP_SESSION)"
+    try {
+        $StatusResponse = Invoke-WebRequest -Uri "${RailripServer}/session/$($env:RAILRIP_SESSION)/status" -Method GET -UseBasicParsing -TimeoutSec 10
+        $StatusData = $StatusResponse.Content | ConvertFrom-Json
+        $SessionId  = $env:RAILRIP_SESSION
+        $VncPort    = [string]$StatusData.tunnelPort
+        Log "Session ID:   $SessionId"
+        Log "Tunnel port:  $VncPort"
+    } catch {
+        Warn "Pre-allocated session not found (server may have restarted). Requesting a new one..."
+    }
+}
+
+if (-not $SessionId) {
+    try {
+        $SessionResponse = Invoke-WebRequest -Uri "${RailripServer}/session" -Method GET -UseBasicParsing -TimeoutSec 10
+        $SessionData = $SessionResponse.Content | ConvertFrom-Json
+        $SessionId   = $SessionData.sessionId
+        $VncPort     = [string]$SessionData.tunnelPort
+        Log "Session ID:   $SessionId"
+        Log "Tunnel port:  $VncPort"
+    } catch {
+        Err "Could not reach ${RailripServer}/session — is the server running?"
+        Err "Error: $_"
+        Fail
+    }
 }
 
 # ─── 1. Check / Install TightVNC ────────────────────────────────────────────
@@ -111,8 +149,20 @@ if ($TightVncPath) {
 } else {
     Log "TightVNC not found. Downloading and installing..."
     try {
-        Invoke-WebRequest -Uri $InstallerUrl -OutFile $InstallerPath -UseBasicParsing
-        Log "Downloaded. Installing..."
+        $dlJob = Start-Job -ScriptBlock {
+            param($u, $p)
+            Invoke-WebRequest -Uri $u -OutFile $p -UseBasicParsing
+        } -ArgumentList $InstallerUrl, $InstallerPath
+        $i = 0
+        while ($dlJob.State -eq 'Running') {
+            $d = '.' * (($i % 3) + 1)
+            Write-Host ("`r[railrip] Downloading TightVNC$d   ") -NoNewline -ForegroundColor Cyan
+            Start-Sleep -Milliseconds 300
+            $i++
+        }
+        Write-Host ""
+        Receive-Job $dlJob -Wait | Out-Null; Remove-Job $dlJob -Force
+
         $msiArgs = @(
             "/i", "`"$InstallerPath`"",
             "/quiet", "/norestart",
@@ -122,7 +172,8 @@ if ($TightVncPath) {
             "SET_ALLOWLOOPBACK=1",          "VALUE_OF_ALLOWLOOPBACK=1",
             "ADDLOCAL=Server"
         )
-        $msiProcess = Start-Process msiexec.exe -ArgumentList $msiArgs -Wait -NoNewWindow -PassThru
+        $msiProcess = Start-Process msiexec.exe -ArgumentList $msiArgs -NoNewWindow -PassThru
+        Wait-WithDots "Installing TightVNC" $msiProcess
         Log "MSI exited with code $($msiProcess.ExitCode)"
         if ($msiProcess.ExitCode -ne 0) {
             Err "MSI installer returned error code $($msiProcess.ExitCode)"
@@ -139,7 +190,7 @@ if ($TightVncPath) {
         Log "TightVNC installed and configured."
     } catch {
         Err "Failed to install TightVNC: $_"
-        exit 1
+        Fail
     } finally {
         Remove-Item $InstallerPath -Force -ErrorAction SilentlyContinue
     }
@@ -149,7 +200,7 @@ if ($TightVncPath) {
     }
     if (-not $TightVncPath) {
         Err "TightVNC installation failed — tvnserver.exe not found."
-        exit 1
+        Fail
     }
     Log "TightVNC installed at $TightVncPath"
 }
@@ -169,7 +220,7 @@ if (-not $tvnService -or $tvnService.Status -ne "Running") {
 $VncProcess = Get-Process tvnserver -ErrorAction SilentlyContinue
 if (-not $VncProcess) {
     Err "TightVNC server failed to start."
-    exit 1
+    Fail
 }
 Log "TightVNC server running (PID: $($VncProcess[0].Id))"
 
@@ -197,7 +248,7 @@ if (-not $SshExe) {
     } catch {
         Err "Failed to install OpenSSH client: $_"
         Err "Install manually: Settings > Apps > Optional Features > OpenSSH Client"
-        exit 1
+        Fail
     }
 }
 
@@ -233,11 +284,17 @@ try {
         -WindowStyle Hidden -PassThru -RedirectStandardError $SshStderrLog
 } catch {
     Err "Failed to start SSH process: $_"
-    exit 1
+    Fail
 }
 
-Log "SSH process started (PID: $($SshProcess.Id)), waiting for tunnel to establish..."
-Start-Sleep -Seconds 5
+$i = 0
+for ($w = 0; $w -lt 25; $w++) {
+    $d = '.' * (($w % 3) + 1)
+    Write-Host ("`r[railrip] Waiting for tunnel to establish$d   ") -NoNewline -ForegroundColor Cyan
+    Start-Sleep -Milliseconds 200
+    if ($SshProcess.HasExited) { break }
+}
+Write-Host ""
 
 if ($SshProcess.HasExited) {
     Err "SSH tunnel exited immediately (exit code: $($SshProcess.ExitCode))"
@@ -255,7 +312,7 @@ if ($SshProcess.HasExited) {
     Err "  - Server SSH not running or not reachable"
     Err ""
     Err "Try manually: ssh -v -N -R ${VncPort}:127.0.0.1:5900 ${TunnelUser}@${ServerHost}"
-    exit 1
+    Fail
 }
 
 # Check SSH log for successful connection
@@ -266,7 +323,7 @@ if (Test-Path $SshStderrLog) {
     } elseif ($sshLog -match "Permission denied") {
         Err "SSH authentication failed — check TUNNEL_PASS"
         Write-Host $sshLog -ForegroundColor Gray
-        exit 1
+        Fail
     }
     if ($sshLog -match "remote port forwarding failed") {
         Warn "Port forwarding failed — a stale tunnel may hold the port on the server."
@@ -350,7 +407,7 @@ if (-not $Connected) {
     }
 
     Stop-Process -Id $SshProcess.Id -Force -ErrorAction SilentlyContinue
-    exit 1
+    Fail
 }
 
 # ─── 5. Stay alive ──────────────────────────────────────────────────────────
@@ -362,26 +419,31 @@ Log "  Press Ctrl+C to stop."
 Log "========================================="
 Log ""
 
-# Cleanup on exit
-$null = Register-EngineEvent PowerShell.Exiting -Action {
-    Write-Host "`n[railrip] Shutting down..." -ForegroundColor Cyan
-    Stop-Process -Id $SshProcess.Id -Force -ErrorAction SilentlyContinue
+# Register Ctrl+C handler — sets a flag instead of relying on exception propagation
+$script:_stop = $false
+$ctrlCHandler = [System.ConsoleCancelEventHandler] {
+    param($sender, $e)
+    $e.Cancel = $true   # prevent PS session from exiting
+    $script:_stop = $true
 }
+[Console]::add_CancelKeyPress($ctrlCHandler)
 
 try {
-    $SshProcess.WaitForExit()
-    Warn "SSH tunnel process exited (code: $($SshProcess.ExitCode))"
-    if (Test-Path $SshStderrLog) {
-        Log "SSH log:"
-        Get-Content $SshStderrLog | ForEach-Object { Write-Host "  $_" -ForegroundColor Gray }
+    while (-not $SshProcess.HasExited -and -not $script:_stop) {
+        Start-Sleep -Milliseconds 200
     }
-} catch {
-    # Ctrl+C
+    if (-not $script:_stop) {
+        Warn "SSH tunnel process exited (code: $($SshProcess.ExitCode))"
+        if (Test-Path $SshStderrLog) {
+            Log "SSH log:"
+            Get-Content $SshStderrLog | ForEach-Object { Write-Host "  $_" -ForegroundColor Gray }
+        }
+    }
 } finally {
+    [Console]::remove_CancelKeyPress($ctrlCHandler)
     Log "Shutting down..."
     Stop-Process -Id $SshProcess.Id -Force -ErrorAction SilentlyContinue
     Remove-Item $SshStderrLog -Force -ErrorAction SilentlyContinue
-    # Tell server to free the session/port
     Invoke-WebRequest -Uri "${RailripServer}/session/${SessionId}" -Method DELETE -UseBasicParsing -TimeoutSec 5 -ErrorAction SilentlyContinue | Out-Null
     Log "Done."
 }

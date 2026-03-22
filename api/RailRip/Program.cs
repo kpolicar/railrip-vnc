@@ -1,13 +1,20 @@
 using System.Collections.Concurrent;
-using Microsoft.Extensions.FileProviders;
+using System.Net.WebSockets;
 using RailRip;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats.Jpeg;
 
 var builder = WebApplication.CreateBuilder(args);
+
 var app = builder.Build();
 
+app.UseWebSockets();
+
 var config = app.Configuration;
-var vncHost   = config["Vnc:Host"]     ?? "127.0.0.1";
+var vncHost     = config["Vnc:Host"]     ?? "127.0.0.1";
 var vncPassword = config["Vnc:Password"];
+var tunnelPass  = config["Tunnel:Password"]
+    ?? throw new InvalidOperationException("Tunnel:Password must be set in config or environment (Tunnel__Password).");
 
 // ── Session management ───────────────────────────────────────────────────────
 // Port pool: each demo user gets a unique port in this range for their tunnel.
@@ -188,16 +195,34 @@ async Task RunDemoSequenceAsync(VncClient vnc, string sessionId)
     try
     {
         await Task.Delay(500);
-        var moves = new (ushort x, ushort y)[]
-        {
-            (400, 300), (700, 200), (200, 400), (600, 500),
-            (100, 100), (900, 600), (500, 350)
-        };
-        foreach (var (x, y) in moves)
+
+        int w  = vnc.FramebufferWidth  > 0 ? vnc.FramebufferWidth  : 1920;
+        int h  = vnc.FramebufferHeight > 0 ? vnc.FramebufferHeight : 1080;
+        int cx = w / 2;
+        int cy = h / 2;
+
+        // Heart parametric equations (mathematical heart curve):
+        //   x(t) = 16 sin³(t)
+        //   y(t) = 13 cos(t) − 5 cos(2t) − 2 cos(3t) − cos(4t)
+        // Raw bounding box ≈ x∈[-16,16], y∈[-17, 12.5]
+        // Scale so the heart spans ~¼ of the smaller screen dimension.
+        double scale  = Math.Min(w, h) / 80.0;
+        double yBias  = 2.5 * scale; // shift down slightly to visually centre the shape
+
+        const int Steps   = 120;           // plenty of events for a smooth trace
+        const int TotalMs = 2000;
+        int delayMs = TotalMs / Steps;     // ≈ 16 ms per step
+
+        for (int i = 0; i <= Steps; i++)
         {
             if (!vnc.IsConnected) break;
-            vnc.SendPointerEvent(x, y);
-            await Task.Delay(600);
+            double t  = 2 * Math.PI * i / Steps;
+            double hx = 16 * Math.Pow(Math.Sin(t), 3);
+            double hy = 13 * Math.Cos(t) - 5 * Math.Cos(2 * t) - 2 * Math.Cos(3 * t) - Math.Cos(4 * t);
+            int x = (int)Math.Clamp(cx + scale * hx,        0, w - 1);
+            int y = (int)Math.Clamp(cy - scale * hy + yBias, 0, h - 1);
+            vnc.SendPointerEvent((ushort)x, (ushort)y);
+            await Task.Delay(delayMs);
         }
         Console.WriteLine($"Session {sessionId} demo complete — disconnecting VNC.");
     }
@@ -242,6 +267,64 @@ app.MapGet("/session/{id}/screenshot", async (string id, CancellationToken ct) =
     cts.CancelAfter(TimeSpan.FromSeconds(5));
     var bmp = await session.Vnc.RequestFrameAsync(cts.Token);
     return Results.Bytes(bmp, "image/bmp", "screenshot.bmp");
+});
+
+// GET /session/{id}/stream — WebSocket: streams JPEG frames (~8fps) while VNC is connected
+app.MapGet("/session/{id}/stream", async (string id, HttpContext ctx) =>
+{
+    if (!ctx.WebSockets.IsWebSocketRequest)
+    {
+        ctx.Response.StatusCode = 400;
+        return;
+    }
+    if (!sessions.TryGetValue(id, out var session))
+    {
+        ctx.Response.StatusCode = 404;
+        return;
+    }
+
+    using var ws = await ctx.WebSockets.AcceptWebSocketAsync();
+    using var cts = CancellationTokenSource.CreateLinkedTokenSource(ctx.RequestAborted);
+    var encoder = new JpegEncoder { Quality = 70 };
+
+    try
+    {
+        while (!ws.CloseStatus.HasValue && !cts.Token.IsCancellationRequested)
+        {
+            if (session.Vnc?.IsConnected != true)
+            {
+                await Task.Delay(300, cts.Token);
+                continue;
+            }
+            try
+            {
+                using var frameCts = CancellationTokenSource.CreateLinkedTokenSource(cts.Token);
+                frameCts.CancelAfter(TimeSpan.FromSeconds(5));
+
+                var bmp = await session.Vnc.RequestFrameAsync(frameCts.Token);
+
+                using var inMs  = new MemoryStream(bmp);
+                using var image = await Image.LoadAsync(inMs, frameCts.Token);
+                using var outMs = new MemoryStream();
+                await image.SaveAsJpegAsync(outMs, encoder, frameCts.Token);
+
+                var jpeg = outMs.ToArray();
+                await ws.SendAsync(new ArraySegment<byte>(jpeg), WebSocketMessageType.Binary, true, cts.Token);
+            }
+            catch (OperationCanceledException) { break; }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Stream error session {id}: {ex.Message}");
+                await Task.Delay(200, cts.Token);
+            }
+
+            await Task.Delay(125, cts.Token); // ~8 fps
+        }
+    }
+    catch (OperationCanceledException) { }
+
+    if (ws.State == WebSocketState.Open)
+        await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", CancellationToken.None);
 });
 
 // ── Legacy single-VNC endpoints (backwards compat) ──────────────────────────
@@ -305,27 +388,15 @@ app.MapGet("/screenshot", async (CancellationToken ct) =>
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
-// ── Serve web app ────────────────────────────────────────────────────────────
-var webDistPath = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, "..", "..", "web", "dist"));
-if (Directory.Exists(webDistPath))
-{
-    app.UseStaticFiles(new StaticFileOptions
-    {
-        FileProvider = new PhysicalFileProvider(webDistPath),
-        RequestPath = ""
-    });
-    app.MapFallbackToFile("index.html", new StaticFileOptions
-    {
-        FileProvider = new PhysicalFileProvider(webDistPath)
-    });
-}
 
 // ── Install scripts ──────────────────────────────────────────────────────────
 app.MapGet("/install-linux.sh", (HttpContext ctx) =>
 {
     var scriptPath = FindScript(app.Environment.ContentRootPath, "install-linux.sh");
     if (scriptPath is null) return Results.NotFound("Install script not found");
-    var script = File.ReadAllText(scriptPath).Replace("__RAILRIP_SERVER__", $"{ctx.Request.Scheme}://{ctx.Request.Host}");
+    var script = File.ReadAllText(scriptPath)
+        .Replace("__RAILRIP_SERVER__", $"{ctx.Request.Scheme}://{ctx.Request.Host}")
+        .Replace("__TUNNEL_PASS__",    tunnelPass);
     return Results.Content(script, "text/x-shellscript");
 });
 
@@ -333,7 +404,9 @@ app.MapGet("/install-windows.ps1", (HttpContext ctx) =>
 {
     var scriptPath = FindScript(app.Environment.ContentRootPath, "install-windows.ps1");
     if (scriptPath is null) return Results.NotFound("Install script not found");
-    var script = File.ReadAllText(scriptPath).Replace("__RAILRIP_SERVER__", $"{ctx.Request.Scheme}://{ctx.Request.Host}");
+    var script = File.ReadAllText(scriptPath)
+        .Replace("__RAILRIP_SERVER__", $"{ctx.Request.Scheme}://{ctx.Request.Host}")
+        .Replace("__TUNNEL_PASS__",    tunnelPass);
     return Results.Content(script, "text/plain");
 });
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RailRip — Anticheat Bypass as a Service | Game Hack, Exploit &amp; Bot Platform</title>
+<title>RailRip — Anticheat Bypass as a Service</title>
 <meta name="description" content="RailRip is the world's first anticheat bypass as a service. Build undetectable game hacks, exploits, aimbots, and game bots that bypass EasyAntiCheat, Riot Vanguard, Valve Anti-Cheat (VAC), BattlEye, and FairFight. Server-side execution. No injected DLLs. No kernel drivers required.">
 <meta name="keywords" content="anticheat bypass, game hack, exploit, cheat, aimbot, game bot, EasyAntiCheat bypass, Riot Vanguard bypass, VAC bypass, BattlEye bypass, FairFight bypass, no injected DLLs, server-side cheat, kernel-level bypass, undetectable cheat, hack, bot, win32 api alternative">
 <meta property="og:title" content="RailRip — Anticheat Bypass as a Service">
@@ -351,10 +351,29 @@ ul { list-style: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 140px 24px 80px;
+  padding: 0px 40px 80px;
   position: relative;
   overflow: hidden;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  max-width: 1280px;
+  width: 100%;
+}
+.hero-left {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding-top: 12px;
+}
+.hero-right {
+  flex: 0 0 640px;
+  min-width: 0;
+  margin-top: 80px;
 }
 .hero-bg {
   position: absolute;
@@ -375,6 +394,7 @@ ul { list-style: none; }
   pointer-events: none;
 }
 .hero-content { position: relative; z-index: 2; max-width: 860px; width: 100%; }
+/* legacy — kept for other uses if any */
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -428,7 +448,7 @@ ul { list-style: none; }
   margin-bottom: 0;
   line-height: 1.6;
 }
-.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
 .btn {
   padding: 14px 32px;
   border-radius: 12px;
@@ -1209,6 +1229,10 @@ ul { list-style: none; }
   .nav-links { display: none; }
   .hero h1 { letter-spacing: -1px; }
   .diagram-label { display: none; }
+  .hero-inner { flex-direction: column; gap: 40px; }
+  .hero-right { flex: none; width: 100%; }
+  .hero-left { text-align: center; }
+  .hero-buttons { justify-content: center; }
 }
 @media (max-width: 600px) {
   .section { padding: 80px 0; }
@@ -1301,7 +1325,6 @@ ul { list-style: none; }
     <div class="nav-links">
       <a href="#how-it-works">How It Works</a>
       <a href="#use-cases">Use Cases</a>
-      <a href="#demo">Demo</a>
       <a href="#hero">Try It</a>
       <a href="#pricing">Pricing</a>
       <a href="docs.html">Docs</a>
@@ -1317,78 +1340,152 @@ ul { list-style: none; }
 <section class="hero" id="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-badge">
-      <i class="fas fa-bolt"></i> Now in Public Beta — No signup required
+  <div class="hero-inner">
+    <!-- Left: marketing copy -->
+    <div class="hero-left">
+      <div class="hero-badge">
+        <i class="fas fa-bolt"></i> Now in Public Beta
+      </div>
+      <h1>
+        Bypass <span class="hard">every</span> anticheat<br>from the cloud.
+      </h1>
+      <p class="subheader">
+        Build hacks, exploits, aimbots, and game bots — no injected DLLs, no kernel drivers.
+        Reverse-engineered VNC protocols. One API. Zero footprint on the end user's machine.
+      </p>
+      <div class="hero-buttons">
+        <a href="register.html" class="btn btn-primary">Start for Free →</a>
+        <button class="btn btn-outline" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">
+          See How It Works
+        </button>
+      </div>
     </div>
-    <h1>
-      Control any machine from the cloud.<br>Bypass <span class="hard">every</span> anticheat.
-    </h1>
-    <p class="subheader">
-      Run one command and watch RailRip move your mouse live from our servers.<br>
-      No DLLs. No kernel drivers. Zero footprint on the target machine.
-    </p>
 
-    <div class="try-it" style="margin-top:40px;">
-      <div class="try-it-tabs">
-        <button class="try-it-tab active" data-platform="linux">
+    <!-- Right: live tryit widget -->
+    <div class="hero-right">
+    <div class="tryit-wrap">
+      <!-- Platform tabs -->
+      <div class="tryit-tabs" id="tryit-tabs">
+        <button class="tryit-tab" data-os="linux" onclick="selectTryitTab('linux')">
           <i class="fab fa-linux"></i> Linux
         </button>
-        <button class="try-it-tab" data-platform="powershell">
-          <i class="fab fa-windows"></i> PowerShell
+        <button class="tryit-tab" data-os="windows-ps" onclick="selectTryitTab('windows-ps')">
+          <i class="fab fa-windows"></i> Windows <span class="tab-sub">PowerShell</span>
         </button>
-        <button class="try-it-tab" data-platform="cmd">
-          <i class="fas fa-terminal"></i> CMD
+        <button class="tryit-tab" data-os="windows-cmd" onclick="selectTryitTab('windows-cmd')">
+          <i class="fab fa-windows"></i> Windows <span class="tab-sub">CMD</span>
+        </button>
+        <button class="tryit-tab" data-os="mac" onclick="selectTryitTab('mac')">
+          <i class="fab fa-apple"></i> macOS
+        </button>
+        <button class="tryit-tab tryit-tab-live" id="tab-live" data-os="live" onclick="selectTryitTab('live')" style="display:none">
+          <span id="tryit-stream-dot" class="stream-dot waiting"></span> <span id="tryit-stream-label">Live</span>
         </button>
       </div>
 
-      <div class="try-it-panel active" data-platform="linux">
-        <div class="try-it-code">
-          <code>curl -sf https://demo.railrip.com/install-linux.sh | sudo bash</code>
-          <button class="try-it-copy" title="Copy"><i class="far fa-copy"></i></button>
+      <!-- Linux -->
+      <div class="tryit-panel" id="tryit-linux">
+        <div class="tryit-steps">
+          <div class="tryit-step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-label">Open a terminal and run</div>
+              <div class="code-block">
+                <code id="cmd-linux" class="cmd-loading">Loading…</code>
+                <button class="copy-btn" id="copy-linux" onclick="copyCmd('cmd-linux', this)" title="Copy" disabled><i class="fas fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="tryit-step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-label">Watch your screen appear below — that's your machine, controlled by us</div>
+            </div>
+          </div>
+          <div class="tryit-step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-label">Press <kbd>Ctrl+C</kbd> to stop. Nothing is left behind.</div>
+            </div>
+          </div>
         </div>
-        <div class="try-it-note">
-          <i class="fas fa-info-circle"></i>
-          Installs Xvfb + x11vnc, opens an SSH tunnel, and signals our server.
-          Requires <code>apt</code>, <code>dnf</code>, or <code>pacman</code>.
+        <div class="tryit-note"><i class="fas fa-info-circle"></i> Requires: apt / dnf / pacman. Installs xvfb, x11vnc, openssh-client, sshpass.</div>
+      </div>
+
+      <!-- Windows PowerShell -->
+      <div class="tryit-panel" id="tryit-windows-ps" style="display:none">
+        <div class="tryit-steps">
+          <div class="tryit-step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-label">Open <strong>PowerShell <span style="color:var(--accent)">as Administrator</span></strong> and run</div>
+              <div class="code-block">
+                <code id="cmd-windows-ps" class="cmd-loading">Loading…</code>
+                <button class="copy-btn" id="copy-windows-ps" onclick="copyCmd('cmd-windows-ps', this)" title="Copy" disabled><i class="fas fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="tryit-step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-label">Watch your screen appear below — that's your machine, controlled by us</div>
+            </div>
+          </div>
+          <div class="tryit-step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-label">Press <kbd>Ctrl+C</kbd> to stop. TightVNC is removed automatically.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tryit-note"><i class="fas fa-info-circle"></i> Works on Windows 10/11. Requires PowerShell 5.1+. Installs TightVNC temporarily.</div>
+      </div>
+
+      <!-- Windows CMD -->
+      <div class="tryit-panel" id="tryit-windows-cmd" style="display:none">
+        <div class="tryit-steps">
+          <div class="tryit-step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-label">Open <strong>Command Prompt <span style="color:var(--accent)">as Administrator</span></strong> and run</div>
+              <div class="code-block">
+                <code id="cmd-windows-cmd" class="cmd-loading">Loading…</code>
+                <button class="copy-btn" id="copy-windows-cmd" onclick="copyCmd('cmd-windows-cmd', this)" title="Copy" disabled><i class="fas fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="tryit-step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-label">Watch your screen appear below — that's your machine, controlled by us</div>
+            </div>
+          </div>
+          <div class="tryit-step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-label">Press <kbd>Ctrl+C</kbd> to stop. TightVNC is removed automatically.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tryit-note"><i class="fas fa-info-circle"></i> Works on Windows 7+. Invokes PowerShell internally. Requires PowerShell 5.1+.</div>
+      </div>
+
+      <!-- macOS -->
+      <div class="tryit-panel" id="tryit-mac" style="display:none">
+        <div class="tryit-coming-soon">
+          <i class="fab fa-apple" style="font-size:3rem;color:var(--text-muted);margin-bottom:16px;display:block;"></i>
+          <div style="font-size:1.1rem;font-weight:600;color:var(--text-primary);margin-bottom:8px;">macOS support coming soon</div>
+          <div style="color:var(--text-secondary);font-size:0.9rem;">We're working on it. <a href="#" style="color:var(--accent)">Get notified</a> when it's ready.</div>
         </div>
       </div>
 
-      <div class="try-it-panel" data-platform="powershell">
-        <div class="try-it-code">
-          <code>irm https://demo.railrip.com/install-windows.ps1 | iex</code>
-          <button class="try-it-copy" title="Copy"><i class="far fa-copy"></i></button>
-        </div>
-        <div class="try-it-note">
-          <i class="fas fa-info-circle"></i>
-          Installs TightVNC, opens an SSH tunnel, and signals our server.
-          Works on Windows 10/11 with PowerShell 5.1+.
-        </div>
+      <!-- Live stream tab panel — hidden until first frame arrives -->
+      <div class="tryit-panel tryit-panel-live" id="tryit-live" style="display:none">
+        <canvas id="tryit-canvas"></canvas>
       </div>
-
-      <div class="try-it-panel" data-platform="cmd">
-        <div class="try-it-code">
-          <code>powershell -Command "irm https://demo.railrip.com/install-windows.ps1 | iex"</code>
-          <button class="try-it-copy" title="Copy"><i class="far fa-copy"></i></button>
-        </div>
-        <div class="try-it-note">
-          <i class="fas fa-info-circle"></i>
-          Runs the PowerShell installer from CMD. Works on any Windows version with PowerShell installed.
-        </div>
-      </div>
-
-      <p class="try-it-footer">
-        Watch your mouse move on its own — press <kbd>Ctrl+C</kbd> to stop. The script cleans up after itself.
-      </p>
     </div>
-
-    <div class="hero-buttons" style="margin-top:32px;">
-      <a href="/register.html" class="btn btn-primary">Start for Free →</a>
-      <button class="btn btn-outline" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">
-        See How It Works
-      </button>
-    </div>
-  </div>
+    </div><!-- hero-right -->
+  </div><!-- hero-inner -->
 </section>
 
 <!-- ========================================
@@ -2070,139 +2167,10 @@ ul { list-style: none; }
   </div>
 </section>
 
-<!-- ========================================
-     TRY IT NOW
-     ======================================== -->
-<section class="section" id="try-it" style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div class="container">
-    <div class="reveal" style="text-align:center;">
-      <div class="section-label">Live Demo</div>
-      <h2 class="section-title">Try it <span class="highlight">right now</span></h2>
-      <p class="section-subtitle" style="margin:0 auto;">
-        Run one command. We'll connect to your machine via VNC and move your mouse — proving zero-footprint remote control works.
-      </p>
-    </div>
-
-    <div class="tryit-wrap reveal">
-      <!-- Platform tabs -->
-      <div class="tryit-tabs" id="tryit-tabs">
-        <button class="tryit-tab" data-os="linux" onclick="selectTryitTab('linux')">
-          <i class="fab fa-linux"></i> Linux
-        </button>
-        <button class="tryit-tab" data-os="windows-ps" onclick="selectTryitTab('windows-ps')">
-          <i class="fab fa-windows"></i> Windows <span class="tab-sub">PowerShell</span>
-        </button>
-        <button class="tryit-tab" data-os="windows-cmd" onclick="selectTryitTab('windows-cmd')">
-          <i class="fab fa-windows"></i> Windows <span class="tab-sub">CMD</span>
-        </button>
-        <button class="tryit-tab" data-os="mac" onclick="selectTryitTab('mac')">
-          <i class="fab fa-apple"></i> macOS
-        </button>
-      </div>
-
-      <!-- Linux -->
-      <div class="tryit-panel" id="tryit-linux">
-        <div class="tryit-steps">
-          <div class="tryit-step">
-            <div class="step-num">1</div>
-            <div class="step-body">
-              <div class="step-label">Open a terminal and run</div>
-              <div class="code-block">
-                <code id="cmd-linux">curl -sf https://demo.railrip.com/install-linux.sh | bash</code>
-                <button class="copy-btn" onclick="copyCmd('cmd-linux', this)" title="Copy"><i class="fas fa-copy"></i></button>
-              </div>
-            </div>
-          </div>
-          <div class="tryit-step">
-            <div class="step-num">2</div>
-            <div class="step-body">
-              <div class="step-label">Watch your mouse move on its own — that's us</div>
-            </div>
-          </div>
-          <div class="tryit-step">
-            <div class="step-num">3</div>
-            <div class="step-body">
-              <div class="step-label">Press <kbd>Ctrl+C</kbd> to stop. Nothing is left behind.</div>
-            </div>
-          </div>
-        </div>
-        <div class="tryit-note"><i class="fas fa-info-circle"></i> Requires: apt / dnf / pacman. Installs xvfb, x11vnc, openssh-client, sshpass.</div>
-      </div>
-
-      <!-- Windows PowerShell -->
-      <div class="tryit-panel" id="tryit-windows-ps" style="display:none">
-        <div class="tryit-steps">
-          <div class="tryit-step">
-            <div class="step-num">1</div>
-            <div class="step-body">
-              <div class="step-label">Open <strong>PowerShell as Administrator</strong> and run</div>
-              <div class="code-block">
-                <code id="cmd-windows-ps">irm https://demo.railrip.com/install-windows.ps1 | iex</code>
-                <button class="copy-btn" onclick="copyCmd('cmd-windows-ps', this)" title="Copy"><i class="fas fa-copy"></i></button>
-              </div>
-            </div>
-          </div>
-          <div class="tryit-step">
-            <div class="step-num">2</div>
-            <div class="step-body">
-              <div class="step-label">Watch your mouse move on its own — that's us</div>
-            </div>
-          </div>
-          <div class="tryit-step">
-            <div class="step-num">3</div>
-            <div class="step-body">
-              <div class="step-label">Press <kbd>Ctrl+C</kbd> to stop. TightVNC is removed automatically.</div>
-            </div>
-          </div>
-        </div>
-        <div class="tryit-note"><i class="fas fa-info-circle"></i> Works on Windows 10/11. Requires PowerShell 5.1+. Installs TightVNC temporarily.</div>
-      </div>
-
-      <!-- Windows CMD -->
-      <div class="tryit-panel" id="tryit-windows-cmd" style="display:none">
-        <div class="tryit-steps">
-          <div class="tryit-step">
-            <div class="step-num">1</div>
-            <div class="step-body">
-              <div class="step-label">Open <strong>Command Prompt as Administrator</strong> and run</div>
-              <div class="code-block">
-                <code id="cmd-windows-cmd">powershell -Command "irm https://demo.railrip.com/install-windows.ps1 | iex"</code>
-                <button class="copy-btn" onclick="copyCmd('cmd-windows-cmd', this)" title="Copy"><i class="fas fa-copy"></i></button>
-              </div>
-            </div>
-          </div>
-          <div class="tryit-step">
-            <div class="step-num">2</div>
-            <div class="step-body">
-              <div class="step-label">Watch your mouse move on its own — that's us</div>
-            </div>
-          </div>
-          <div class="tryit-step">
-            <div class="step-num">3</div>
-            <div class="step-body">
-              <div class="step-label">Press <kbd>Ctrl+C</kbd> to stop. TightVNC is removed automatically.</div>
-            </div>
-          </div>
-        </div>
-        <div class="tryit-note"><i class="fas fa-info-circle"></i> Works on Windows 7+. Invokes PowerShell internally. Requires PowerShell 5.1+.</div>
-      </div>
-
-      <!-- macOS -->
-      <div class="tryit-panel" id="tryit-mac" style="display:none">
-        <div class="tryit-coming-soon">
-          <i class="fab fa-apple" style="font-size:3rem;color:var(--text-muted);margin-bottom:16px;display:block;"></i>
-          <div style="font-size:1.1rem;font-weight:600;color:var(--text-primary);margin-bottom:8px;">macOS support coming soon</div>
-          <div style="color:var(--text-secondary);font-size:0.9rem;">We're working on it. <a href="#" style="color:var(--accent)">Get notified</a> when it's ready.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <style>
 .tryit-wrap {
-  max-width: 760px;
-  margin: 60px auto 0;
+  width: 100%;
 }
 .tryit-tabs {
   display: flex;
@@ -2258,19 +2226,19 @@ ul { list-style: none; }
 .step-label strong { color: var(--text-primary); }
 .code-block {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   background: var(--bg-code);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 12px 16px;
   gap: 12px;
-  overflow-x: auto;
 }
 .code-block code {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.82rem;
   color: var(--green);
-  white-space: nowrap;
+  white-space: pre-wrap;
+  word-break: break-all;
   flex: 1;
   user-select: all;
 }
@@ -2314,6 +2282,51 @@ kbd {
   text-align: center;
   padding: 40px 0;
 }
+/* Loading shimmer for commands */
+.cmd-loading {
+  color: var(--text-muted) !important;
+  background: linear-gradient(90deg, var(--bg-code) 25%, var(--bg-card) 50%, var(--bg-code) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 4px;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.copy-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+/* Stream dot in tab */
+.stream-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  vertical-align: middle;
+  margin-right: 2px;
+}
+.stream-dot.waiting  { background: var(--text-muted); animation: pulse-dot 1.5s ease-in-out infinite; }
+.stream-dot.live     { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.3; } 50% { opacity: 1; }
+}
+/* Live stream panel */
+.tryit-panel-live {
+  padding: 0 !important;
+  background: #0a0a0a !important;
+  overflow: hidden;
+}
+#tryit-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  background: #0a0a0a;
+}
 @media (max-width: 600px) {
   .tryit-panel { padding: 24px 18px; }
   .tryit-tabs { gap: 2px; }
@@ -2323,6 +2336,12 @@ kbd {
 
 <script>
 (function() {
+  var API_BASE       = 'https://demo.railrip.com';
+  var SESSION_TTL_MS = 14 * 60 * 1000; // refresh if > 14 min old (server TTL is 15)
+  var _sessionId = null;
+  var _streamWs  = null;
+
+  // ── OS detection ────────────────────────────────────────────────────────────
   function detectOS() {
     var ua = navigator.userAgent;
     if (/Macintosh|Mac OS X/i.test(ua)) return 'mac';
@@ -2330,6 +2349,7 @@ kbd {
     return 'linux';
   }
 
+  // ── Tab switching ────────────────────────────────────────────────────────────
   window.selectTryitTab = function(os) {
     document.querySelectorAll('.tryit-tab').forEach(function(t) {
       t.classList.toggle('active', t.getAttribute('data-os') === os);
@@ -2338,10 +2358,12 @@ kbd {
       p.style.display = 'none';
     });
     var panel = document.getElementById('tryit-' + os);
-    if (panel) panel.style.display = '';
+    if (panel) panel.style.display = (os === 'live') ? 'block' : '';
   };
 
+  // ── Copy button ──────────────────────────────────────────────────────────────
   window.copyCmd = function(id, btn) {
+    if (btn.disabled) return;
     var text = document.getElementById(id).textContent;
     navigator.clipboard.writeText(text).then(function() {
       btn.classList.add('copied');
@@ -2353,8 +2375,126 @@ kbd {
     });
   };
 
+  // ── Build install commands with session ID embedded ──────────────────────────
+  function buildCommands(sid) {
+    return {
+      linux:       'curl -sf https://demo.railrip.com/install-linux.sh | RAILRIP_SESSION=' + sid + ' bash',
+      'windows-ps':'$env:RAILRIP_SESSION=\'' + sid + '\'; irm https://demo.railrip.com/install-windows.ps1 | iex',
+      'windows-cmd':'powershell -ExecutionPolicy Bypass -Command "$env:RAILRIP_SESSION=\'' + sid + '\'; irm https://demo.railrip.com/install-windows.ps1 | iex"'
+    };
+  }
+
+  // ── Apply session to UI ──────────────────────────────────────────────────────
+  function applySession(sid) {
+    _sessionId = sid;
+    var cmds = buildCommands(sid);
+    var map = { linux: 'cmd-linux', 'windows-ps': 'cmd-windows-ps', 'windows-cmd': 'cmd-windows-cmd' };
+    Object.keys(map).forEach(function(os) {
+      var el = document.getElementById(map[os]);
+      if (!el) return;
+      el.textContent = cmds[os];
+      el.classList.remove('cmd-loading');
+    });
+    // Enable copy buttons
+    ['copy-linux','copy-windows-ps','copy-windows-cmd'].forEach(function(id) {
+      var btn = document.getElementById(id);
+      if (btn) btn.disabled = false;
+    });
+    // Start WebSocket — stream panel stays hidden until first frame arrives
+    openStream(sid);
+  }
+
+  // ── Session fetch ────────────────────────────────────────────────────────────
+  function fetchSession() {
+    var stored = sessionStorage.getItem('railrip_session');
+    if (stored) {
+      try {
+        var obj = JSON.parse(stored);
+        if (obj.sessionId && Date.now() - obj.fetchedAt < SESSION_TTL_MS) {
+          // Validate the session still exists on the server before using it
+          fetch(API_BASE + '/session/' + obj.sessionId + '/status')
+            .then(function(r) {
+              if (r.ok) {
+                applySession(obj.sessionId);
+              } else {
+                sessionStorage.removeItem('railrip_session');
+                fetchSession();
+              }
+            })
+            .catch(function() {
+              sessionStorage.removeItem('railrip_session');
+              fetchSession();
+            });
+          return;
+        }
+      } catch(e) {}
+      sessionStorage.removeItem('railrip_session');
+    }
+    fetch(API_BASE + '/session')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        sessionStorage.setItem('railrip_session', JSON.stringify({ sessionId: data.sessionId, fetchedAt: Date.now() }));
+        applySession(data.sessionId);
+      })
+      .catch(function() {
+        setTimeout(fetchSession, 5000); // retry on failure
+      });
+  }
+
+  // ── WebSocket stream ─────────────────────────────────────────────────────────
+  function openStream(sid) {
+    if (_streamWs) { try { _streamWs.close(); } catch(e) {} }
+
+    var url = API_BASE.replace(/^https/, 'wss').replace(/^http/, 'ws') + '/session/' + sid + '/stream';
+    var ws    = new WebSocket(url);
+    ws.binaryType = 'arraybuffer';
+    _streamWs = ws;
+
+    var canvas = document.getElementById('tryit-canvas');
+    var ctx2d  = canvas.getContext('2d');
+    var dot    = document.getElementById('tryit-stream-dot');
+    var label  = document.getElementById('tryit-stream-label');
+
+    ws.onmessage = function(e) {
+      // On first frame: reveal + focus the Live tab
+      var tabLive = document.getElementById('tab-live');
+      if (tabLive.style.display === 'none') {
+        tabLive.style.display = '';
+        dot.classList.remove('waiting');
+        dot.classList.add('live');
+        label.textContent = 'Live';
+        selectTryitTab('live');
+      }
+      var blob = new Blob([e.data], { type: 'image/jpeg' });
+      var url  = URL.createObjectURL(blob);
+      var img  = new Image();
+      img.onload = function() {
+        if (canvas.width !== img.width || canvas.height !== img.height) {
+          canvas.width  = img.width;
+          canvas.height = img.height;
+        }
+        ctx2d.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = function() { URL.revokeObjectURL(url); };
+      img.src = url;
+    };
+
+    ws.onclose = function() {
+      // If session still valid, retry after a short delay
+      if (_sessionId === sid) setTimeout(function() { openStream(sid); }, 2000);
+    };
+  }
+
+  // ── Init ─────────────────────────────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', function() {
     selectTryitTab(detectOS());
+    // Fire session fetch after browser is idle so it doesn't delay rendering
+    if (window.requestIdleCallback) {
+      requestIdleCallback(fetchSession);
+    } else {
+      setTimeout(fetchSession, 100);
+    }
   });
 })();
 </script>

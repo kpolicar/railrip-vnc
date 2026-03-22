@@ -16,25 +16,42 @@ DISPLAY_NUM="${DISPLAY_NUM:-99}"
 export DISPLAY=":${DISPLAY_NUM}"
 VNC_PASSWORD="${VNC_PASSWORD:-k9Xm4pR7vL2q}"
 TUNNEL_USER="${TUNNEL_USER:-vnctunnel}"
-TUNNEL_PASS="${TUNNEL_PASS:-changeme}"
+TUNNEL_PASS="${TUNNEL_PASS:-__TUNNEL_PASS__}"
 
 # Parse server hostname from URL for SSH target
 SERVER_HOST="$(echo "$RAILRIP_SERVER" | sed -E 's|https?://||; s|:[0-9]+$||; s|/.*||')"
 
 # ─── Get a session + unique tunnel port from the server ──────────────────────
-log "Requesting demo session from server..."
-SESSION_JSON="$(curl -sf "${RAILRIP_SERVER}/session")"
-if [ -z "$SESSION_JSON" ]; then
-    log "ERROR: Could not reach ${RAILRIP_SERVER}/session"
-    exit 1
+SESSION_ID=""
+VNC_PORT=""
+
+if [ -n "${RAILRIP_SESSION:-}" ]; then
+    log "Using pre-allocated session: ${RAILRIP_SESSION}"
+    STATUS_JSON="$(curl -sf "${RAILRIP_SERVER}/session/${RAILRIP_SESSION}/status" || true)"
+    VNC_PORT="$(echo "$STATUS_JSON" | grep -o '"tunnelPort":[0-9]*' | cut -d':' -f2)"
+    if [ -n "$VNC_PORT" ]; then
+        SESSION_ID="$RAILRIP_SESSION"
+        log "Session: ${SESSION_ID}, tunnel port: ${VNC_PORT}"
+    else
+        log "Pre-allocated session not found (server may have restarted). Requesting a new one..."
+    fi
 fi
-SESSION_ID="$(echo "$SESSION_JSON" | grep -o '"sessionId":"[^"]*"' | cut -d'"' -f4)"
-VNC_PORT="$(echo "$SESSION_JSON" | grep -o '"tunnelPort":[0-9]*' | cut -d':' -f2)"
-if [ -z "$SESSION_ID" ] || [ -z "$VNC_PORT" ]; then
-    log "ERROR: Invalid session response: $SESSION_JSON"
-    exit 1
+
+if [ -z "$SESSION_ID" ]; then
+    log "Requesting demo session from server..."
+    SESSION_JSON="$(curl -sf "${RAILRIP_SERVER}/session")"
+    if [ -z "$SESSION_JSON" ]; then
+        log "ERROR: Could not reach ${RAILRIP_SERVER}/session"
+        exit 1
+    fi
+    SESSION_ID="$(echo "$SESSION_JSON" | grep -o '"sessionId":"[^"]*"' | cut -d'"' -f4)"
+    VNC_PORT="$(echo "$SESSION_JSON" | grep -o '"tunnelPort":[0-9]*' | cut -d':' -f2)"
+    if [ -z "$SESSION_ID" ] || [ -z "$VNC_PORT" ]; then
+        log "ERROR: Invalid session response: $SESSION_JSON"
+        exit 1
+    fi
+    log "Session: ${SESSION_ID}, tunnel port: ${VNC_PORT}"
 fi
-log "Session: ${SESSION_ID}, tunnel port: ${VNC_PORT}"
 
 # ─── Helpers ─────────────────────────────────────────────────────────────────
 log() { echo "[railrip] $*"; }

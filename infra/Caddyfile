@@ -1,4 +1,19 @@
 demo.railrip.com {
-    encode gzip
-    reverse_proxy localhost:5159
+	@notstream not path /session/*/stream
+	encode @notstream gzip
+
+	@cors_preflight method OPTIONS
+	handle @cors_preflight {
+		header Access-Control-Allow-Origin "https://railrip.com"
+		header Access-Control-Allow-Methods "GET, POST, DELETE, OPTIONS"
+		header Access-Control-Allow-Headers "Content-Type"
+		header Access-Control-Max-Age "86400"
+		respond 204
+	}
+
+	header Access-Control-Allow-Origin "https://railrip.com"
+
+	reverse_proxy localhost:5159 {
+		flush_interval -1
+	}
 }
