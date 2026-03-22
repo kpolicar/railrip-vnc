@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — RailRip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg-primary: #07070d;
+  --bg-secondary: #0e0e1a;
+  --accent: #ff6b35;
+  --text-primary: #e8e8f0;
+  --text-secondary: #9999b0;
+  --text-muted: #666680;
+  --border: #1e1e35;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.7;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(7,7,13,0.9);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-logo {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-logo i { color: var(--accent); }
+.nav-logo span { color: var(--accent); }
+.nav-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-back:hover { color: var(--text-primary); }
+
+.page-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 24px 100px;
+}
+.page-header {
+  margin-bottom: 52px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+}
+.page-header h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+.page-header h1 span { color: var(--accent); }
+.page-meta {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+.page-meta strong { color: var(--text-secondary); }
+
+section { margin-bottom: 40px; }
+section h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+section h2 i { color: var(--accent); font-size: 0.9rem; }
+section p, section li {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+section ul { padding-left: 20px; }
+section li { margin-bottom: 6px; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.info-box {
+  background: rgba(255,107,53,0.06);
+  border: 1px solid rgba(255,107,53,0.18);
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 36px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.info-box i { color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+
+.rights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.right-card {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.right-card i { color: var(--accent); margin-top: 1px; font-size: 0.85rem; flex-shrink: 0; }
+
+footer {
+  text-align: center;
+  padding: 32px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+footer a { color: var(--text-muted); }
+footer a:hover { color: var(--text-primary); }
+
+.train-stripe {
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0, var(--accent) 24px, transparent 24px, transparent 32px);
+  opacity: 0.35;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;flex-shrink:0;position:relative;top:-2px"><line x1="2" y1="54" x2="62" y2="54" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="0" to="12" dur="0.4s" repeatCount="indefinite"/></line><g stroke-width="2"><circle cx="41" cy="12" r="1" opacity="0"><animate attributeName="cy" values="12;2" dur="1.2s" begin="0s" repeatCount="indefinite"/><animate attributeName="r" values="1;5" dur="1.2s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.2s" begin="0s" repeatCount="indefinite"/></circle><circle cx="41" cy="12" r="1" opacity="0"><animate attributeName="cy" values="12;2" dur="1.2s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="r" values="1;5" dur="1.2s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.2s" begin="-0.4s" repeatCount="indefinite"/></circle><circle cx="41" cy="12" r="1" opacity="0"><animate attributeName="cy" values="12;2" dur="1.2s" begin="-0.8s" repeatCount="indefinite"/><animate attributeName="r" values="1;5" dur="1.2s" begin="-0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.2s" begin="-0.8s" repeatCount="indefinite"/></circle></g><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-1;0,0" dur="0.4s" repeatCount="indefinite"/><rect x="12" y="20" width="16" height="26" rx="2"/><rect x="18" y="26" width="6" height="8" rx="1"/><path d="M28 32 H 46 A 4 4 0 0 1 50 36 V 46 H 28 Z"/><path d="M38 32 V 20 H 44 V 32"/><path d="M36 20 H 46"/><path d="M50 46 L 55 52 H 49 Z"/><circle cx="18" cy="50" r="4"/><circle cx="32" cy="50" r="4"/><circle cx="44" cy="50" r="4"/><line x1="18" y1="50" x2="44" y2="50"/></g></svg>
+    Rail<span>Rip</span>
+  </a>
+  <a href="index.html" class="nav-back">
+    <i class="fas fa-arrow-left"></i>
+    Back to home
+  </a>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Privacy <span>Policy</span></h1>
+    <div class="page-meta">
+      Effective date: <strong>1 January 2025</strong> &nbsp;&middot;&nbsp; Last updated: <strong>1 June 2025</strong>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <i class="fas fa-shield-halved"></i>
+    <div>
+      RailRip is committed to protecting your personal data in accordance with the EU General Data Protection Regulation (GDPR, Regulation (EU) 2016/679). This policy explains what data we collect, why, and your rights.
+    </div>
+  </div>
+
+  <section>
+    <h2><i class="fas fa-building"></i> 1. Data Controller</h2>
+    <p>
+      The data controller responsible for your personal data is RailRip (contact: <a href="mailto:privacy@railrip.cloud">privacy@railrip.cloud</a>). For data protection queries or to exercise your rights, please use this address.
+    </p>
+  </section>
+
+  <section>
+    <h2><i class="fas fa-database"></i> 2. Data We Collect</h2>
+    <p>We collect only the minimum data necessary to provide our service:</p>
+    <ul>
+      <li><strong>Account data</strong> — email address, password hash, plan details, billing address;</li>
+      <li><strong>Payment data</strong> — processed by our PCI-DSS-compliant payment processor; we do not store full card numbers;</li>
+      <li><strong>Usage data</strong> — API call logs, session timestamps, error reports, IP address;</li>
+      <li><strong>Technical data</strong> — browser type, operating system, referrer URL (collected automatically for security and analytics).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><i class="fas fa-scale-balanced"></i> 3. Legal Basis &amp; Purposes</h2>
+    <p>We process your personal data on the following legal bases:</p>
+    <ul>
+      <li><strong>Contract performance (Art. 6(1)(b) GDPR)</strong> — to provide and operate the RailRip service, process payments, and send transactional emails;</li>
+      <li><strong>Legitimate interests (Art. 6(1)(f) GDPR)</strong> — for fraud prevention, security monitoring, and service improvement;</li>
+      <li><strong>Legal obligation (Art. 6(1)(c) GDPR)</strong> — to comply with tax, accounting, and other legal requirements;</li>
+      <li><strong>Consent (Art. 6(1)(a) GDPR)</strong> — for optional marketing communications you opt in to.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><i class="fas fa-share-nodes"></i> 4. Data Sharing</h2>
+    <p>
+      We do not sell your personal data. We may share data with trusted third-party processors strictly necessary to operate the service (payment processors, cloud hosting providers, email delivery services). All processors are bound by data processing agreements and operate under adequate data protection guarantees.
+    </p>
+    <p>
+      Where processors are located outside the EEA, appropriate safeguards (such as EU Standard Contractual Clauses) are in place.
+    </p>
+  </section>
+
+  <section>
+    <h2><i class="fas fa-clock-rotate-left"></i> 5. Retention</h2>
+    <p>
+      Account data is retained for the duration of your subscription and for up to 3 years thereafter to comply with legal obligations. Usage logs are retained for 90 days. You may request deletion of your account data at any time (subject to legal retention requirements).
+    </p>
+  </section>
+
+  <section>
+    <h2><i class="fas fa-user-shield"></i> 6. Your Rights Under GDPR</h2>
+    <p>As a data subject you have the following rights:</p>
+    <div class="rights-grid">
+      <div class="right-card"><i class="fas fa-eye"></i> Right of access to your data</div>
+      <div class="right-card"><i class="fas fa-pen-to-square"></i> Right to rectification</div>
+      <div class="right-card"><i class="fas fa-trash"></i> Right to erasure ("right to be forgotten")</div>
+      <div class="right-card"><i class="fas fa-pause"></i> Right to restriction of processing</div>
+      <div class="right-card"><i class="fas fa-file-export"></i> Right to data portability</div>
+      <div class="right-card"><i class="fas fa-hand"></i> Right to object to processing</div>
+    </div>
+    <p style="margin-top:16px">
+      To exercise any right, contact us at <a href="mailto:privacy@railrip.cloud">privacy@railrip.cloud</a>. We will respond within 30 days. You also have the right to lodge a complaint with your national supervisory authority.
+    </p>
+  </section>
+
+  <section>
+    <h2><i class="fas fa-cookie-bite"></i> 7. Cookies</h2>
+    <p>
+      We use strictly necessary cookies for authentication and session management. No third-party advertising or tracking cookies are used. Analytics cookies (if any) are anonymised and require your consent.
+    </p>
+  </section>
+
+  <section>
+    <h2><i class="fas fa-lock"></i> 8. Security</h2>
+    <p>
+      We implement appropriate technical and organisational measures to protect your data, including TLS encryption in transit, bcrypt password hashing, and regular security audits. No method of transmission over the internet is 100% secure; we cannot guarantee absolute security.
+    </p>
+  </section>
+
+  <section>
+    <h2><i class="fas fa-pen"></i> 9. Changes to This Policy</h2>
+    <p>
+      Material changes will be communicated by email or via your dashboard at least 30 days before taking effect. The latest version is always available at this URL.
+    </p>
+  </section>
+
+  <section>
+    <h2><i class="fas fa-envelope"></i> 10. Contact</h2>
+    <p>
+      For privacy-related queries: <a href="mailto:privacy@railrip.cloud">privacy@railrip.cloud</a>
+    </p>
+  </section>
+</div>
+
+<footer>
+  <div style="margin-bottom:8px">
+    <a href="index.html">Home</a> &nbsp;&middot;&nbsp;
+    <a href="tos.html">Terms of Service</a> &nbsp;&middot;&nbsp;
+    <a href="docs.html">Docs</a> &nbsp;&middot;&nbsp;
+    <a href="register.html">Get Started</a>
+  </div>
+  &copy; 2025 RailRip. All rights reserved.
+</footer>
+<div class="train-stripe"></div>
+</body>
+</html>

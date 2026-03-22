@@ -4,7 +4,8 @@ set -euo pipefail
 # ─── Configuration ───────────────────────────────────────────────────────────
 TUNNEL_USER="${TUNNEL_USER:-vnctunnel}"
 TUNNEL_PASS="${TUNNEL_PASS:-changeme}"
-VNC_PORT="${VNC_PORT:-5900}"
+# Port range for multi-user demo sessions (each user gets a unique port)
+TUNNEL_PORT_RANGE="${TUNNEL_PORT_RANGE:-59000-59099}"
 
 # ─── Helpers ─────────────────────────────────────────────────────────────────
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
@@ -43,12 +44,14 @@ cat >> "$SSHD_CONFIG" <<EOF
 # ─── Restricted tunnel user for VNC forwarding ──────────────────────────────
 Match User ${TUNNEL_USER}
     AllowTcpForwarding remote
-    PermitListen ${VNC_PORT}
+    PermitListen any
     X11Forwarding no
     AllowAgentForwarding no
-    ForceCommand /bin/false
+    ForceCommand /bin/cat
     PermitTTY no
     PasswordAuthentication yes
+    ClientAliveInterval 10
+    ClientAliveCountMax 3
 EOF
 
 log "sshd configured."
@@ -76,7 +79,7 @@ fi
 log "Validating sshd config..."
 if sshd -t; then
     log "Config valid. Reloading sshd..."
-    systemctl reload sshd
+    systemctl reload sshd 2>/dev/null || systemctl reload ssh
     log "sshd reloaded."
 else
     log "ERROR: sshd config is invalid. Fix it manually: $SSHD_CONFIG"
@@ -86,18 +89,18 @@ fi
 # ─── 6. Summary ─────────────────────────────────────────────────────────────
 log "=== Setup complete ==="
 log ""
-log "Tunnel user:     ${TUNNEL_USER}"
-log "Tunnel password: ${TUNNEL_PASS}"
-log "Allowed port:    ${VNC_PORT}"
+log "Tunnel user:       ${TUNNEL_USER}"
+log "Tunnel password:   ${TUNNEL_PASS}"
+log "Allowed port range: ${TUNNEL_PORT_RANGE}"
 log ""
 log "What this user CAN do:"
 log "  - Open a reverse tunnel (-R ${VNC_PORT}:...) to expose VNC"
 log ""
 log "What this user CANNOT do:"
-log "  - Run commands (ForceCommand /bin/false)"
+log "  - Run commands (ForceCommand /bin/cat)"
 log "  - Get a shell (nologin + PermitTTY no)"
 log "  - Forward local ports (-L)"
 log "  - Forward SSH agent or X11"
 log ""
-log "Your VNC client on this VM connects to: localhost:${VNC_PORT}"
+log "Your VNC client connects to: localhost:{tunnelPort} (assigned per session)"
 

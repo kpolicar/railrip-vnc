@@ -263,12 +263,31 @@ public sealed class VncClient : IAsyncDisposable
         for (int i = 0; i < 8; i++)
             key[i] = ReverseBits(key[i]);
 
-        // Encrypt two 8-byte blocks with DES-ECB
+        // Encrypt two 8-byte blocks with DES-ECB.
+        // .NET rejects weak/semi-weak DES keys, but VNC passwords can produce these
+        // (e.g. short passwords padded with nulls). We adjust parity bits to satisfy
+        // .NET's check while preserving the effective 56-bit key (DES ignores parity).
+        var desKey = new byte[8];
+        Array.Copy(key, desKey, 8);
+        // Adjust parity bits (LSB of each byte) to make odd parity
+        for (int i = 0; i < 8; i++)
+        {
+            int bits = 0;
+            for (int j = 1; j < 8; j++)
+                bits += (desKey[i] >> j) & 1;
+            desKey[i] = (byte)((desKey[i] & 0xFE) | ((bits % 2 == 0) ? 1 : 0));
+        }
+        // If still detected as weak, flip a parity bit to escape the weak key set
+        if (DES.IsWeakKey(desKey) || DES.IsSemiWeakKey(desKey))
+        {
+            desKey[0] ^= 0x01; // flip parity bit — doesn't affect the 56-bit cipher key
+        }
+
         var response = new byte[16];
         using var des = DES.Create();
         des.Mode = CipherMode.ECB;
         des.Padding = PaddingMode.None;
-        des.Key = key;
+        des.Key = desKey;
 
         using var encryptor = des.CreateEncryptor();
         encryptor.TransformBlock(challenge, 0, 8, response, 0);

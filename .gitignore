@@ -29,6 +29,10 @@ out/
 # User secrets
 secrets.json
 
+# Web
+web/dist/
+web/.env
+
 # OS
 .DS_Store
 Thumbs.db

@@ -1,0 +1,56 @@
+# ── Build stage ───────────────────────────────────────────────────────────────
+FROM mcr.microsoft.com/dotnet/sdk:10.0-preview AS build
+WORKDIR /src
+
+COPY api/RailRip/RailRip.csproj api/RailRip/
+RUN dotnet restore api/RailRip/RailRip.csproj
+
+COPY api/RailRip/ api/RailRip/
+RUN dotnet publish api/RailRip/RailRip.csproj -c Release -o /app
+
+# ── Runtime stage ─────────────────────────────────────────────────────────────
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-preview AS runtime
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        openssh-server curl && \
+    rm -rf /var/lib/apt/lists/* && \
+    mkdir -p /run/sshd
+
+# Generate SSH host keys
+RUN ssh-keygen -A
+
+# Create restricted tunnel user (inline version of setup-vnc-server.sh for Docker)
+ARG TUNNEL_USER=vnctunnel
+ARG TUNNEL_PASS=changeme
+
+RUN useradd -m -s /usr/sbin/nologin "$TUNNEL_USER" && \
+    echo "${TUNNEL_USER}:${TUNNEL_PASS}" | chpasswd
+
+# Configure sshd: allow only reverse tunnel forwarding for the tunnel user
+RUN echo "" >> /etc/ssh/sshd_config && \
+    echo "# Restricted tunnel user for VNC forwarding" >> /etc/ssh/sshd_config && \
+    echo "Match User ${TUNNEL_USER}" >> /etc/ssh/sshd_config && \
+    echo "    AllowTcpForwarding remote" >> /etc/ssh/sshd_config && \
+    echo "    PermitListen 5900" >> /etc/ssh/sshd_config && \
+    echo "    X11Forwarding no" >> /etc/ssh/sshd_config && \
+    echo "    AllowAgentForwarding no" >> /etc/ssh/sshd_config && \
+    echo "    ForceCommand /bin/cat" >> /etc/ssh/sshd_config && \
+    echo "    PermitTTY no" >> /etc/ssh/sshd_config && \
+    echo "    PasswordAuthentication yes" >> /etc/ssh/sshd_config && \
+    echo "    ClientAliveInterval 15" >> /etc/ssh/sshd_config && \
+    echo "    ClientAliveCountMax 3" >> /etc/ssh/sshd_config && \
+    echo "    MaxSessions 1" >> /etc/ssh/sshd_config
+
+WORKDIR /app
+COPY --from=build /app .
+COPY web/scripts/install-linux.sh /app/install-linux.sh
+
+ENV ASPNETCORE_URLS=http://+:5159
+EXPOSE 5159 22
+
+HEALTHCHECK --interval=2s --timeout=3s --start-period=10s --retries=15 \
+    CMD curl -sf http://localhost:5159/health || exit 1
+
+# Start sshd + .NET app
+CMD /usr/sbin/sshd && exec dotnet RailRip.dll
