@@ -1,0 +1,4 @@
+demo.railrip.com {
+    encode gzip
+    reverse_proxy localhost:5159
+}

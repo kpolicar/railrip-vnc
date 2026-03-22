@@ -5,20 +5,44 @@ var app = builder.Build();
 
 // Read VNC connection settings from configuration
 var config = app.Configuration;
-var vncHost = config["Vnc:Host"] ?? "localhost";
+var vncHost = config["Vnc:Host"] ?? "127.0.0.1";
 var vncPort = int.Parse(config["Vnc:Port"] ?? "5900");
 var vncPassword = config["Vnc:Password"];
+var awaitSignal = config.GetValue<bool>("Vnc:AwaitSignal");
 
 var vnc = new VncClient(vncHost, vncPort, vncPassword);
+var connectLock = new SemaphoreSlim(1, 1);
+
+async Task ConnectVncIfNeededAsync(CancellationToken ct)
+{
+    await connectLock.WaitAsync(ct);
+    try
+    {
+        if (vnc.IsConnected)
+            return;
+
+        await vnc.ConnectAsync(ct);
+        Console.WriteLine("VNC client ready. Accepting HTTP commands.");
+    }
+    finally
+    {
+        connectLock.Release();
+    }
+}
 
 app.Lifetime.ApplicationStarted.Register(() =>
 {
+    if (awaitSignal)
+    {
+        Console.WriteLine("Vnc:AwaitSignal=true. HTTP server is ready and waiting for POST /signal to start VNC connection.");
+        return;
+    }
+
     _ = Task.Run(async () =>
     {
         try
         {
-            await vnc.ConnectAsync(app.Lifetime.ApplicationStopping);
-            Console.WriteLine("VNC client ready. Accepting HTTP commands.");
+            await ConnectVncIfNeededAsync(app.Lifetime.ApplicationStopping);
         }
         catch (Exception ex)
         {
@@ -36,13 +60,31 @@ app.Lifetime.ApplicationStopping.Register(() =>
 app.MapGet("/status", () =>
 {
     if (!vnc.IsConnected)
-        return Results.Json(new { connected = false }, statusCode: 503);
+        return Results.Json(new { connected = false, awaitingSignal = awaitSignal }, statusCode: 503);
 
     return Results.Ok(new
     {
         connected = true,
+        awaitingSignal = awaitSignal,
         framebuffer = new { width = vnc.FramebufferWidth, height = vnc.FramebufferHeight }
     });
+});
+
+app.MapPost("/signal", async () =>
+{
+    try
+    {
+        await ConnectVncIfNeededAsync(app.Lifetime.ApplicationStopping);
+        return Results.Ok(new { connected = true });
+    }
+    catch (OperationCanceledException)
+    {
+        return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+    }
+    catch (Exception ex)
+    {
+        return Results.Json(new { error = $"Failed to connect to VNC server: {ex.Message}" }, statusCode: 502);
+    }
 });
 
 app.MapPost("/mouse/move", (MouseMoveRequest req) =>
