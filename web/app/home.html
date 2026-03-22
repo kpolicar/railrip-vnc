@@ -1328,6 +1328,7 @@ ul { list-style: none; }
       <a href="#hero">Try It</a>
       <a href="#pricing">Pricing</a>
       <a href="docs.html">Docs</a>
+      <a href="https://discord.gg/ZnjEDjj6tK" target="_blank" rel="noopener">Discord</a>
       <a href="login.html" style="opacity:0.75">Sign In</a>
       <a href="register.html" class="nav-cta">Get API Key</a>
     </div>
@@ -1482,6 +1483,10 @@ ul { list-style: none; }
       <!-- Live stream tab panel — hidden until first frame arrives -->
       <div class="tryit-panel tryit-panel-live" id="tryit-live" style="display:none">
         <canvas id="tryit-canvas"></canvas>
+        <div id="stream-countdown-bar">
+          <span id="stream-countdown-dot" class="stream-dot live"></span>
+          <span>Live — disconnects in <strong id="stream-countdown-secs">30</strong>s</span>
+        </div>
       </div>
     </div>
     </div><!-- hero-right -->
@@ -2327,6 +2332,16 @@ kbd {
   object-fit: contain;
   background: #0a0a0a;
 }
+#stream-countdown-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(0,0,0,0.4);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
 @media (max-width: 600px) {
   .tryit-panel { padding: 24px 18px; }
   .tryit-tabs { gap: 2px; }
@@ -2456,7 +2471,7 @@ kbd {
     var label  = document.getElementById('tryit-stream-label');
 
     ws.onmessage = function(e) {
-      // On first frame: reveal + focus the Live tab
+      // On first frame: reveal + focus the Live tab, start countdown
       var tabLive = document.getElementById('tab-live');
       if (tabLive.style.display === 'none') {
         tabLive.style.display = '';
@@ -2464,6 +2479,14 @@ kbd {
         dot.classList.add('live');
         label.textContent = 'Live';
         selectTryitTab('live');
+        // Start 30-second countdown
+        var secsEl = document.getElementById('stream-countdown-secs');
+        var secs = 30;
+        var _cdTimer = setInterval(function() {
+          secs--;
+          if (secsEl) secsEl.textContent = secs;
+          if (secs <= 0) clearInterval(_cdTimer);
+        }, 1000);
       }
       var blob = new Blob([e.data], { type: 'image/jpeg' });
       var url  = URL.createObjectURL(blob);
@@ -2569,7 +2592,7 @@ kbd {
       <a href="docs.html">Docs</a>
       <a href="#restricted" onclick="showPage('restricted');return false">API Reference</a>
       <a href="#restricted" onclick="showPage('restricted');return false">GitHub</a>
-      <a href="#restricted" onclick="showPage('restricted');return false">Discord</a>
+      <a href="https://discord.gg/ZnjEDjj6tK" target="_blank" rel="noopener">Discord</a>
       <a href="tos.html">Terms of Service</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="#">Contact</a>

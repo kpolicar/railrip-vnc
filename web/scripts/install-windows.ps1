@@ -22,16 +22,18 @@ function Fail {
     exit 1
 }
 
-# Animate dots while a Process object is running
+# Animate dots while a Process object is running, returns exit code
 function Wait-WithDots {
     param([string]$Label, [System.Diagnostics.Process]$Process)
     $i = 0
-    while (-not $Process.HasExited) {
+    # WaitForExit(ms) returns $true when done — more reliable than polling HasExited
+    while (-not $Process.WaitForExit(300)) {
         $d = '.' * (($i % 3) + 1)
         Write-Host ("`r[railrip] $Label$d   ") -NoNewline -ForegroundColor Cyan
-        Start-Sleep -Milliseconds 300
         $i++
     }
+    # Call WaitForExit() with no timeout to flush exit code on Windows
+    $Process.WaitForExit()
     Write-Host ""
 }
 
@@ -151,7 +153,7 @@ if ($TightVncPath) {
     try {
         $dlJob = Start-Job -ScriptBlock {
             param($u, $p)
-            Invoke-WebRequest -Uri $u -OutFile $p -UseBasicParsing
+            Invoke-WebRequest -Uri $u -OutFile $p -UseBasicParsing -TimeoutSec 120
         } -ArgumentList $InstallerUrl, $InstallerPath
         $i = 0
         while ($dlJob.State -eq 'Running') {
@@ -172,7 +174,7 @@ if ($TightVncPath) {
             "SET_ALLOWLOOPBACK=1",          "VALUE_OF_ALLOWLOOPBACK=1",
             "ADDLOCAL=Server"
         )
-        $msiProcess = Start-Process msiexec.exe -ArgumentList $msiArgs -NoNewWindow -PassThru
+        $msiProcess = Start-Process msiexec.exe -ArgumentList $msiArgs -PassThru
         Wait-WithDots "Installing TightVNC" $msiProcess
         Log "MSI exited with code $($msiProcess.ExitCode)"
         if ($msiProcess.ExitCode -ne 0) {

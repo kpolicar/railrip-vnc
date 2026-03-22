@@ -213,18 +213,29 @@ async Task RunDemoSequenceAsync(VncClient vnc, string sessionId)
         const int TotalMs = 2000;
         int delayMs = TotalMs / Steps;     // ≈ 16 ms per step
 
-        for (int i = 0; i <= Steps; i++)
+        for (int repeat = 0; repeat < 2; repeat++)
         {
+            for (int i = 0; i <= Steps; i++)
+            {
+                if (!vnc.IsConnected) break;
+                double t  = 2 * Math.PI * i / Steps;
+                double hx = 16 * Math.Pow(Math.Sin(t), 3);
+                double hy = 13 * Math.Cos(t) - 5 * Math.Cos(2 * t) - 2 * Math.Cos(3 * t) - Math.Cos(4 * t);
+                int x = (int)Math.Clamp(cx + scale * hx,        0, w - 1);
+                int y = (int)Math.Clamp(cy - scale * hy + yBias, 0, h - 1);
+                vnc.SendPointerEvent((ushort)x, (ushort)y);
+                await Task.Delay(delayMs);
+            }
             if (!vnc.IsConnected) break;
-            double t  = 2 * Math.PI * i / Steps;
-            double hx = 16 * Math.Pow(Math.Sin(t), 3);
-            double hy = 13 * Math.Cos(t) - 5 * Math.Cos(2 * t) - 2 * Math.Cos(3 * t) - Math.Cos(4 * t);
-            int x = (int)Math.Clamp(cx + scale * hx,        0, w - 1);
-            int y = (int)Math.Clamp(cy - scale * hy + yBias, 0, h - 1);
-            vnc.SendPointerEvent((ushort)x, (ushort)y);
-            await Task.Delay(delayMs);
+            await Task.Delay(400); // brief pause between repetitions
         }
-        Console.WriteLine($"Session {sessionId} demo complete — disconnecting VNC.");
+
+        Console.WriteLine($"Session {sessionId} demo complete — keeping VNC alive for stream.");
+
+        // Keep VNC connected so the browser stream stays live for 30 seconds.
+        var deadline = DateTime.UtcNow.AddSeconds(30);
+        while (vnc.IsConnected && DateTime.UtcNow < deadline)
+            await Task.Delay(500);
     }
     catch (Exception ex)
     {
