@@ -1,0 +1,15 @@
+FROM alpine:3.21
+
+RUN apk add --no-cache openssh
+
+# Create restricted tunnel user (password set at runtime from TUNNEL_PASS env var)
+RUN adduser -D -s /sbin/nologin vnctunnel
+
+COPY infra/sshd_tunnel.conf /etc/ssh/sshd_config
+
+COPY infra/tunnel-entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+EXPOSE 22
+
+ENTRYPOINT ["/entrypoint.sh"]

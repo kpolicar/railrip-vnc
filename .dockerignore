@@ -1,0 +1,27 @@
+# Git
+.git
+.gitignore
+
+# Rider / VS / VSCode
+.idea
+.vs
+.vscode
+
+# Local secrets
+.env
+.env.local
+infra/.env
+
+# Node
+web/node_modules
+**/node_modules
+
+# Compiled web output (not needed in container)
+web/dist
+
+# Test projects
+e2e
+
+# Dotnet local build artifacts
+**/bin
+**/obj

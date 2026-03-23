@@ -113,18 +113,29 @@ app.Lifetime.ApplicationStopping.Register(() =>
 // ── Session endpoints ────────────────────────────────────────────────────────
 
 // GET /session — allocate a session and return the tunnel port
-app.MapGet("/session", () =>
+app.MapGet("/session", (HttpContext ctx) =>
 {
+    var ip = ctx.Request.Headers["X-Forwarded-For"].FirstOrDefault()?.Split(',')[0].Trim()
+             ?? ctx.Connection.RemoteIpAddress?.ToString()
+             ?? "unknown";
+
+    const int MaxSessionsPerIp = 3;
+    var activeForIp = sessions.Values.Count(s =>
+        s.IpAddress == ip &&
+        DateTime.UtcNow - s.CreatedAt < TimeSpan.FromMinutes(SessionTtlMins));
+    if (activeForIp >= MaxSessionsPerIp)
+        return Results.Json(new { error = "Too many active sessions. Try again later." }, statusCode: 429);
+
     var port = TryAllocatePort();
     if (port is null)
         return Results.Json(new { error = "No ports available. Try again later." }, statusCode: 503);
 
     var id = Guid.NewGuid().ToString("N")[..12];
-    var session = new DemoSession(id, port.Value, DateTime.UtcNow);
+    var session = new DemoSession(id, port.Value, DateTime.UtcNow, ip);
     sessions[id] = session;
     usedPorts[port.Value] = id;
 
-    Console.WriteLine($"Session {id} created, port {port}.");
+    Console.WriteLine($"Session {id} created, port {port} (ip={ip}).");
     return Results.Ok(new { sessionId = id, tunnelPort = port });
 });
 
@@ -435,11 +446,12 @@ record MouseClickRequest(int X, int Y, string? Button = "left");
 record KeyboardRequest(uint Keysym, bool? Down = null);
 record TypeTextRequest(string? Text);
 
-class DemoSession(string Id, int Port, DateTime CreatedAt)
+class DemoSession(string Id, int Port, DateTime CreatedAt, string IpAddress)
 {
     public string Id { get; } = Id;
     public int Port { get; } = Port;
     public DateTime CreatedAt { get; } = CreatedAt;
+    public string IpAddress { get; } = IpAddress;
     public VncClient? Vnc { get; set; }
     public SemaphoreSlim Lock { get; } = new(1, 1);
 }

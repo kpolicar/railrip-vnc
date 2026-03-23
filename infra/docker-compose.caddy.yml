@@ -1,8 +1,0 @@
-services:
-  caddy:
-    image: caddy:2
-    container_name: railrip-caddy
-    restart: unless-stopped
-    network_mode: host
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro

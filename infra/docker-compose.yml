@@ -1,0 +1,69 @@
+networks:
+  railrip:           # Caddy ↔ API
+    driver: bridge
+  railrip-internal:  # API ↔ Tunnel only (isolated from everything else)
+    driver: bridge
+
+services:
+  caddy:
+    image: caddy:2
+    container_name: railrip-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "127.0.0.1:2019:2019"  # Admin API for hot-reload (localhost only)
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - railrip
+
+  railrip-api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: railrip-api:latest
+    container_name: railrip-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:5159
+      - ASPNETCORE_ENVIRONMENT=Production
+      - Tunnel__Password=${TUNNEL_PASS}
+      - Vnc__Host=railrip-tunnel   # reach VNC tunnels via the tunnel container
+    env_file:
+      - .env
+    networks:
+      - railrip
+      - railrip-internal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  railrip-tunnel:
+    build:
+      context: ..
+      dockerfile: Dockerfile.tunnel
+    image: railrip-tunnel:latest
+    container_name: railrip-tunnel
+    restart: unless-stopped
+    ports:
+      - "2222:22"   # User machines SSH here to establish reverse tunnels
+    env_file:
+      - .env
+    networks:
+      - railrip-internal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID       # privsep: switch to unprivileged uid
+      - SETGID       # privsep: switch to unprivileged gid
+      - SYS_CHROOT   # privsep: chroot into /var/empty sandbox
+
+volumes:
+  caddy_data:
+  caddy_config:

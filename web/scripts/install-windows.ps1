@@ -258,7 +258,7 @@ $SshPath = $SshExe.Source
 Log "SSH client: $SshPath"
 try { $sshVer = & $SshPath -V 2>&1 | Out-String; Log "SSH version: $($sshVer.Trim())" } catch { Log "SSH version: (could not determine)" }
 
-Log "Opening tunnel: ssh -N -R ${VncPort}:127.0.0.1:5900 ${TunnelUser}@${ServerHost}"
+Log "Opening tunnel: ssh -N -p 2222 -R ${VncPort}:127.0.0.1:5900 ${TunnelUser}@${ServerHost}"
 
 # SSH_ASKPASS approach for non-interactive password auth
 $AskPassScript = "$env:TEMP\railrip_askpass.cmd"
@@ -271,6 +271,7 @@ $env:DISPLAY = "dummy"
 $SshArgs = @(
     "-N",
     "-v",
+    "-p", "2222",
     "-o", "StrictHostKeyChecking=no",
     "-o", "UserKnownHostsFile=NUL",
     "-o", "ServerAliveInterval=30",
@@ -309,11 +310,11 @@ if ($SshProcess.HasExited) {
 
     Err ""
     Err "Common issues:"
-    Err "  - Firewall blocking outbound SSH (port 22) to $ServerHost"
+    Err "  - Firewall blocking outbound SSH (port 2222) to $ServerHost"
     Err "  - Wrong credentials (TUNNEL_PASS env var)"
     Err "  - Server SSH not running or not reachable"
     Err ""
-    Err "Try manually: ssh -v -N -R ${VncPort}:127.0.0.1:5900 ${TunnelUser}@${ServerHost}"
+    Err "Try manually: ssh -v -N -p 2222 -R ${VncPort}:127.0.0.1:5900 ${TunnelUser}@${ServerHost}"
     Fail
 }
 

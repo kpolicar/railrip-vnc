@@ -125,7 +125,7 @@ log "VNC server running on port ${VNC_PORT}"
 # ─── 4. Open SSH reverse tunnel ─────────────────────────────────────────────
 log "Opening SSH reverse tunnel to ${SERVER_HOST}..."
 sshpass -p "${TUNNEL_PASS}" \
-    ssh -N -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+    ssh -N -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
         -R "${VNC_PORT}:127.0.0.1:5900" \
         "${TUNNEL_USER}@${SERVER_HOST}" &
 SSH_PID=$!

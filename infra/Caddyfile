@@ -13,7 +13,8 @@ demo.railrip.com {
 
 	header Access-Control-Allow-Origin "https://railrip.com"
 
-	reverse_proxy localhost:5159 {
+	reverse_proxy railrip-api:5159 {
 		flush_interval -1
+		header_up X-Forwarded-For {remote_host}
 	}
 }
