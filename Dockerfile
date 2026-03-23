@@ -18,6 +18,8 @@ COPY --from=build /app/publish ./
 COPY web/scripts/install-linux.sh   ./
 COPY web/scripts/install-windows.ps1 ./
 
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+
 ENV ASPNETCORE_URLS=http://0.0.0.0:5159
 ENV ASPNETCORE_ENVIRONMENT=Production
 
