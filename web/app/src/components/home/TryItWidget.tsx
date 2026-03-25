@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 
 const API_BASE = 'https://demo.railrip.com'
 
@@ -30,6 +31,7 @@ function saveSessionToStorage(sid: string, ttlMs: number) {
 }
 
 export default function TryItWidget() {
+  const { t } = useTranslation()
   const [activeTab, setActiveTab] = useState<TabId>('linux')
   const [sid, setSid] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -193,7 +195,7 @@ export default function TryItWidget() {
     : ''
 
   const loadingPlaceholder = (
-    <code className="cmd-loading" style={{ display: 'block', height: '1.2em', width: '100%' }}>
+    <code className="cmd-loading block h-[1.2em] w-full">
       &nbsp;
     </code>
   )
@@ -239,7 +241,7 @@ export default function TryItWidget() {
       {activeTab === 'linux' && (
         <div className="tryit-panel">
           {error ? (
-            <div style={{ color: 'var(--red)', fontSize: '0.9rem' }}>
+            <div className="text-rr-red text-[0.9rem]">
               <i className="fas fa-exclamation-triangle" /> {error}
             </div>
           ) : (
@@ -248,7 +250,7 @@ export default function TryItWidget() {
                 <div className="step-num">1</div>
                 <div className="step-body">
                   <div className="step-label">
-                    <strong>Run the installer</strong> — paste into any terminal
+                    <strong>{t('tryit.runInstaller')}</strong> {t('tryit.pasteInTerminal')}
                   </div>
                   <div className="code-block">
                     {loading ? (
@@ -274,8 +276,8 @@ export default function TryItWidget() {
                 <div className="step-num">2</div>
                 <div className="step-body">
                   <div className="step-label">
-                    <strong>Watch the stream</strong> — frames appear in the{' '}
-                    <strong>Live</strong> tab once connected
+                    <strong>{t('tryit.watchStream')}</strong> — {t('tryit.watchStreamDesc')}{' '}
+                    <strong>{t('tryit.liveTab')}</strong> {t('tryit.tabOnceConnected')}
                   </div>
                 </div>
               </div>
@@ -284,8 +286,7 @@ export default function TryItWidget() {
           <div className="tryit-note">
             <i className="fas fa-info-circle" />
             <span>
-              This creates a temporary demo session. No account needed. Session
-              expires in 5 minutes.
+              {t('tryit.note')}
             </span>
           </div>
         </div>
@@ -295,7 +296,7 @@ export default function TryItWidget() {
       {activeTab === 'windows-ps' && (
         <div className="tryit-panel">
           {error ? (
-            <div style={{ color: 'var(--red)', fontSize: '0.9rem' }}>
+            <div className="text-rr-red text-[0.9rem]">
               <i className="fas fa-exclamation-triangle" /> {error}
             </div>
           ) : (
@@ -304,8 +305,8 @@ export default function TryItWidget() {
                 <div className="step-num">1</div>
                 <div className="step-body">
                   <div className="step-label">
-                    <strong>Open PowerShell</strong> — press <kbd>Win+X</kbd> then
-                    select <strong>Terminal</strong>
+                    <strong>{t('tryit.openPowerShell')}</strong> — {t('tryit.openPowerShellDesc')} <kbd>Win+X</kbd> {t('tryit.openPowerShellDesc2')}{' '}
+                    <strong>{t('tryit.terminal')}</strong>
                   </div>
                 </div>
               </div>
@@ -313,7 +314,7 @@ export default function TryItWidget() {
                 <div className="step-num">2</div>
                 <div className="step-body">
                   <div className="step-label">
-                    <strong>Run the installer</strong>
+                    <strong>{t('tryit.runInstaller')}</strong>
                   </div>
                   <div className="code-block">
                     {loading ? (
@@ -339,8 +340,8 @@ export default function TryItWidget() {
                 <div className="step-num">3</div>
                 <div className="step-body">
                   <div className="step-label">
-                    <strong>Watch the stream</strong> — frames appear in the{' '}
-                    <strong>Live</strong> tab once connected
+                    <strong>{t('tryit.watchStream')}</strong> — {t('tryit.watchStreamDesc')}{' '}
+                    <strong>{t('tryit.liveTab')}</strong> {t('tryit.tabOnceConnected')}
                   </div>
                 </div>
               </div>
@@ -349,8 +350,7 @@ export default function TryItWidget() {
           <div className="tryit-note">
             <i className="fas fa-info-circle" />
             <span>
-              This creates a temporary demo session. No account needed. Session
-              expires in 5 minutes.
+              {t('tryit.note')}
             </span>
           </div>
         </div>
@@ -360,7 +360,7 @@ export default function TryItWidget() {
       {activeTab === 'windows-cmd' && (
         <div className="tryit-panel">
           {error ? (
-            <div style={{ color: 'var(--red)', fontSize: '0.9rem' }}>
+            <div className="text-rr-red text-[0.9rem]">
               <i className="fas fa-exclamation-triangle" /> {error}
             </div>
           ) : (
@@ -369,8 +369,8 @@ export default function TryItWidget() {
                 <div className="step-num">1</div>
                 <div className="step-body">
                   <div className="step-label">
-                    <strong>Open Command Prompt</strong> — press <kbd>Win+R</kbd>,
-                    type <kbd>cmd</kbd>, hit Enter
+                    <strong>{t('tryit.openCmd')}</strong> — {t('tryit.openCmdDesc')} <kbd>Win+R</kbd>,
+                    {t('tryit.openCmdDesc2')} <kbd>cmd</kbd>, {t('tryit.openCmdDesc3')}
                   </div>
                 </div>
               </div>
@@ -378,7 +378,7 @@ export default function TryItWidget() {
                 <div className="step-num">2</div>
                 <div className="step-body">
                   <div className="step-label">
-                    <strong>Run the installer</strong>
+                    <strong>{t('tryit.runInstaller')}</strong>
                   </div>
                   <div className="code-block">
                     {loading ? (
@@ -404,8 +404,8 @@ export default function TryItWidget() {
                 <div className="step-num">3</div>
                 <div className="step-body">
                   <div className="step-label">
-                    <strong>Watch the stream</strong> — frames appear in the{' '}
-                    <strong>Live</strong> tab once connected
+                    <strong>{t('tryit.watchStream')}</strong> — {t('tryit.watchStreamDesc')}{' '}
+                    <strong>{t('tryit.liveTab')}</strong> {t('tryit.tabOnceConnected')}
                   </div>
                 </div>
               </div>
@@ -414,8 +414,7 @@ export default function TryItWidget() {
           <div className="tryit-note">
             <i className="fas fa-info-circle" />
             <span>
-              This creates a temporary demo session. No account needed. Session
-              expires in 5 minutes.
+              {t('tryit.note')}
             </span>
           </div>
         </div>
@@ -426,23 +425,22 @@ export default function TryItWidget() {
         <div className="tryit-panel">
           <div className="tryit-coming-soon">
             <i
-              className="fab fa-apple"
-              style={{ fontSize: '2.5rem', color: 'var(--text-muted)', marginBottom: '16px', display: 'block' }}
+              className="fab fa-apple text-[2.5rem] text-text-muted mb-4 block"
             />
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', fontWeight: 600, marginBottom: '8px' }}>
-              macOS support coming soon
+            <p className="text-text-secondary text-base font-semibold mb-2">
+              {t('tryit.macComingSoon')}
             </p>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-              Join our{' '}
+            <p className="text-text-muted text-[0.85rem]">
+              {t('tryit.macJoinDiscord')}{' '}
               <a
                 href="https://discord.gg/ZnjEDjj6tK"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'var(--accent)' }}
+                className="text-accent"
               >
                 Discord
               </a>{' '}
-              to get notified when it drops.
+              {t('tryit.macNotified')}
             </p>
           </div>
         </div>
@@ -454,35 +452,19 @@ export default function TryItWidget() {
           <canvas
             ref={canvasRef}
             id="tryit-canvas"
-            style={{
-              display: 'block',
-              width: '100%',
-              height: 'auto',
-              maxHeight: '480px',
-              objectFit: 'contain',
-              background: '#0a0a0a',
-            }}
+            className="block w-full h-auto max-h-[480px] object-contain bg-[#0a0a0a]"
           />
           <div
             id="stream-countdown-bar"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '8px 14px',
-              background: 'rgba(0,0,0,0.4)',
-              fontSize: '0.8rem',
-              color: 'var(--text-secondary)',
-              borderTop: '1px solid var(--border)',
-            }}
+            className="flex items-center gap-2 px-[14px] py-2 bg-black/40 text-[0.8rem] text-text-secondary border-t border-border"
           >
             <span
               className={`stream-dot ${streamStatus === 'live' ? 'live' : 'waiting'}`}
             />
-            {streamStatus === 'waiting' && 'Waiting for connection...'}
+            {streamStatus === 'waiting' && t('tryit.waitingConnection')}
             {streamStatus === 'live' &&
-              `Streaming${countdown !== null ? ` — ${countdown}s remaining` : ''}`}
-            {streamStatus === 'ended' && 'Stream ended'}
+              `${t('tryit.streaming')}${countdown !== null ? ` — ${countdown}s ${t('tryit.remaining')}` : ''}`}
+            {streamStatus === 'ended' && t('tryit.streamEnded')}
           </div>
         </div>
       )}

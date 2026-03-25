@@ -1,135 +1,67 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useLocalePath } from '../hooks/useLocalePath'
 import SimpleNav from '../components/SimpleNav'
 
 export default function TosPage() {
+  const { t } = useTranslation()
+  const prefix = useLocalePath()
+
   const sections = [
     {
       icon: 'fas fa-file-contract',
-      title: '1. Service Description',
-      content: (
-        <p>
-          RailRip ("we", "us", "our") provides an API-based service that enables
-          remote execution of software on our cloud infrastructure, delivered to
-          end users via encrypted VPN and VNC tunnelling technology. The service is
-          intended for software developers and integrators.
-        </p>
-      ),
+      title: t('tos.s1Title'),
+      content: <p>{t('tos.s1Content')}</p>,
     },
     {
       icon: 'fas fa-user-check',
-      title: '2. Eligibility & Account',
-      content: (
-        <p>
-          You must be at least 18 years old and legally capable of entering into a
-          binding contract to use this service. You are responsible for maintaining
-          the confidentiality of your API key and account credentials. You must
-          notify us immediately of any unauthorised use.
-        </p>
-      ),
+      title: t('tos.s2Title'),
+      content: <p>{t('tos.s2Content')}</p>,
     },
     {
       icon: 'fas fa-circle-xmark',
-      title: '3. Acceptable Use',
+      title: t('tos.s3Title'),
       content: (
         <>
-          <p>You agree not to use RailRip to:</p>
-          <ul
-            style={{
-              paddingLeft: '20px',
-              listStyle: 'disc',
-            }}
-          >
-            <li>
-              Violate any applicable local, national, or European Union law or
-              regulation;
-            </li>
-            <li>
-              Distribute malicious software or conduct cyberattacks against any
-              third party;
-            </li>
-            <li>
-              Infringe the intellectual property rights of any person or entity;
-            </li>
-            <li>Harass, harm, or threaten any individual;</li>
-            <li>
-              Attempt to reverse-engineer, decompile, or circumvent our
-              infrastructure.
-            </li>
+          <p>{t('tos.s3Intro')}</p>
+          <ul className="pl-5 list-disc">
+            <li>{t('tos.s3Li1')}</li>
+            <li>{t('tos.s3Li2')}</li>
+            <li>{t('tos.s3Li3')}</li>
+            <li>{t('tos.s3Li4')}</li>
+            <li>{t('tos.s3Li5')}</li>
           </ul>
-          <p>
-            We reserve the right to suspend or terminate your account immediately
-            for any breach of this section.
-          </p>
+          <p>{t('tos.s3Outro')}</p>
         </>
       ),
     },
     {
       icon: 'fas fa-credit-card',
-      title: '4. Subscription & Payment',
-      content: (
-        <p>
-          Subscriptions are billed monthly or annually as chosen at registration.
-          All prices are stated in EUR and inclusive of applicable VAT for EU
-          customers. Recurring payments are processed automatically at the start of
-          each billing period. You may cancel your subscription at any time;
-          cancellation takes effect at the end of the current period with no
-          partial refunds unless required by law.
-        </p>
-      ),
+      title: t('tos.s4Title'),
+      content: <p>{t('tos.s4Content')}</p>,
     },
     {
       icon: 'fas fa-rotate-left',
-      title: '5. Refund Policy',
-      content: (
-        <p>
-          Under EU consumer law, if you are a consumer (not purchasing for business
-          purposes) you have a 14-day right of withdrawal from the date of
-          purchase, provided you have not made significant use of the service.
-          Requests must be submitted via our support channel within this period.
-        </p>
-      ),
+      title: t('tos.s5Title'),
+      content: <p>{t('tos.s5Content')}</p>,
     },
     {
       icon: 'fas fa-shield-halved',
-      title: '6. Limitation of Liability',
-      content: (
-        <p>
-          To the maximum extent permitted by applicable law, RailRip shall not be
-          liable for any indirect, incidental, special, or consequential damages
-          arising from your use of, or inability to use, the service. Our total
-          aggregate liability to you shall not exceed the amount paid by you to
-          RailRip in the three months preceding the event giving rise to the claim.
-        </p>
-      ),
+      title: t('tos.s6Title'),
+      content: <p>{t('tos.s6Content')}</p>,
     },
     {
       icon: 'fas fa-screwdriver-wrench',
-      title: '7. Service Availability',
-      content: (
-        <p>
-          We target 99.5% monthly uptime but do not provide a guaranteed SLA on
-          Standard plans. Planned maintenance will be announced at least 24 hours
-          in advance. We reserve the right to modify, suspend, or discontinue any
-          aspect of the service with reasonable notice.
-        </p>
-      ),
+      title: t('tos.s7Title'),
+      content: <p>{t('tos.s7Content')}</p>,
     },
     {
       icon: 'fas fa-gavel',
-      title: '8. Governing Law',
+      title: t('tos.s8Title'),
       content: (
         <p>
-          These Terms are governed by the laws of the European Union and the member
-          state in which RailRip is registered. Any disputes shall be subject to
-          the exclusive jurisdiction of the competent courts of that member state.
-          EU consumers retain the right to bring proceedings before the courts of
-          their country of domicile and to use the EU Online Dispute Resolution
-          platform at{' '}
-          <a
-            href="https://ec.europa.eu/consumers/odr"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          {t('tos.s8Content')}{' '}
+          <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">
             ec.europa.eu/consumers/odr
           </a>
           .
@@ -138,182 +70,73 @@ export default function TosPage() {
     },
     {
       icon: 'fas fa-pen',
-      title: '9. Amendments',
-      content: (
-        <p>
-          We may update these Terms from time to time. Material changes will be
-          notified by email or via a notice in your dashboard at least 30 days
-          before taking effect. Continued use of the service after the effective
-          date constitutes acceptance.
-        </p>
-      ),
+      title: t('tos.s9Title'),
+      content: <p>{t('tos.s9Content')}</p>,
     },
     {
       icon: 'fas fa-envelope',
-      title: '10. Contact',
+      title: t('tos.s10Title'),
       content: (
         <p>
-          For questions regarding these Terms please contact us at{' '}
+          {t('tos.s10Content')}{' '}
           <a href="mailto:legal@railrip.cloud">legal@railrip.cloud</a>.
         </p>
       ),
     },
   ]
 
-  const sectionH2Style: React.CSSProperties = {
-    fontSize: '1.05rem',
-    fontWeight: 700,
-    color: 'var(--text-primary)',
-    marginBottom: '12px',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-  }
-
-  const sectionPStyle: React.CSSProperties = {
-    fontSize: '0.93rem',
-    color: 'var(--text-secondary)',
-    marginBottom: '10px',
-  }
-
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--bg-primary)',
-        color: 'var(--text-primary)',
-        lineHeight: 1.7,
-      }}
-    >
+    <div className="min-h-screen bg-bg-primary text-text-primary leading-[1.7]">
       <SimpleNav />
 
-      <div
-        style={{
-          maxWidth: '760px',
-          margin: '0 auto',
-          padding: '64px 24px 100px',
-        }}
-      >
+      <div className="max-w-[760px] mx-auto px-6 pt-16 pb-[100px]">
         {/* Page header */}
-        <div
-          style={{
-            marginBottom: '52px',
-            paddingBottom: '36px',
-            borderBottom: '1px solid var(--border)',
-          }}
-        >
-          <h1
-            style={{
-              fontSize: 'clamp(2rem, 4vw, 2.8rem)',
-              fontWeight: 900,
-              letterSpacing: '-1.5px',
-              color: 'var(--text-primary)',
-              marginBottom: '10px',
-            }}
-          >
-            Terms of <span style={{ color: 'var(--accent)' }}>Service</span>
+        <div className="mb-[52px] pb-9 border-b border-border">
+          <h1 className="text-[clamp(2rem,4vw,2.8rem)] font-black tracking-[-1.5px] text-text-primary mb-[10px]">
+            {t('tos.title')} <span className="text-accent">{t('tos.titleAccent')}</span>
           </h1>
-          <div
-            style={{
-              fontSize: '0.83rem',
-              color: 'var(--text-muted)',
-            }}
-          >
-            Effective date:{' '}
-            <strong style={{ color: 'var(--text-secondary)' }}>
-              1 January 2025
-            </strong>{' '}
-            &nbsp;&middot;&nbsp; Last updated:{' '}
-            <strong style={{ color: 'var(--text-secondary)' }}>
-              1 June 2025
-            </strong>
+          <div className="text-[0.83rem] text-text-muted">
+            {t('tos.effectiveDate')}{' '}
+            <strong className="text-text-secondary">{t('tos.effectiveDateValue')}</strong>
+            {' '}&nbsp;&middot;&nbsp; {t('tos.lastUpdated')}{' '}
+            <strong className="text-text-secondary">{t('tos.lastUpdatedValue')}</strong>
           </div>
         </div>
 
         {/* Info box */}
-        <div
-          style={{
-            background: 'rgba(255,107,53,0.06)',
-            border: '1px solid rgba(255,107,53,0.18)',
-            borderRadius: '10px',
-            padding: '16px 20px',
-            fontSize: '0.88rem',
-            color: 'var(--text-secondary)',
-            marginBottom: '36px',
-            display: 'flex',
-            gap: '12px',
-            alignItems: 'flex-start',
-          }}
-        >
-          <i
-            className="fas fa-circle-info"
-            style={{
-              color: 'var(--accent)',
-              marginTop: '2px',
-              flexShrink: 0,
-            }}
-          />
-          <div>
-            These Terms govern your use of the RailRip platform and API. By
-            accessing or using our services, you agree to be bound by these Terms.
-            If you do not agree, do not use our services.
-          </div>
+        <div className="bg-[rgba(255,107,53,0.06)] border border-[rgba(255,107,53,0.18)] rounded-[10px] px-5 py-4 text-[0.88rem] text-text-secondary mb-9 flex gap-3 items-start">
+          <i className="fas fa-circle-info text-accent mt-[2px] shrink-0" />
+          <div>{t('tos.infoBox')}</div>
         </div>
 
         {/* Sections */}
         {sections.map((s) => (
-          <section key={s.title} style={{ marginBottom: '40px' }}>
-            <h2 style={sectionH2Style}>
-              <i
-                className={s.icon}
-                style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-              />
+          <section key={s.title} className="mb-10">
+            <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]">
+              <i className={`${s.icon} text-accent text-[0.9rem]`} />
               {s.title}
             </h2>
-            <div style={sectionPStyle}>{s.content}</div>
+            <div className="text-[0.93rem] text-text-secondary mb-[10px]">{s.content}</div>
           </section>
         ))}
       </div>
 
       {/* Footer */}
-      <footer
-        style={{
-          textAlign: 'center',
-          padding: '32px 24px',
-          borderTop: '1px solid var(--border)',
-          fontSize: '0.8rem',
-          color: 'var(--text-muted)',
-        }}
-      >
-        <div style={{ marginBottom: '8px' }}>
-          <Link to="/" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-            Home
-          </Link>{' '}
-          &nbsp;&middot;&nbsp;{' '}
-          <Link to="/privacy" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-            Privacy Policy
-          </Link>{' '}
-          &nbsp;&middot;&nbsp;{' '}
-          <Link to="/docs" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-            Docs
-          </Link>{' '}
-          &nbsp;&middot;&nbsp;{' '}
-          <Link to="/register" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
-            Get Started
-          </Link>
+      <footer className="text-center px-6 py-8 border-t border-border text-[0.8rem] text-text-muted">
+        <div className="mb-2">
+          <Link to={prefix + '/'} className="text-text-muted no-underline">{t('tos.footerHome')}</Link>
+          {' '}&nbsp;&middot;&nbsp;{' '}
+          <Link to={prefix + '/privacy'} className="text-text-muted no-underline">{t('tos.footerPrivacy')}</Link>
+          {' '}&nbsp;&middot;&nbsp;{' '}
+          <Link to={prefix + '/docs'} className="text-text-muted no-underline">{t('tos.footerDocs')}</Link>
+          {' '}&nbsp;&middot;&nbsp;{' '}
+          <Link to={prefix + '/register'} className="text-text-muted no-underline">{t('tos.footerGetStarted')}</Link>
         </div>
-        &copy; 2025 RailRip. All rights reserved.
+        {t('tos.footerCopyright')}
       </footer>
 
       {/* Train stripe */}
-      <div
-        style={{
-          height: '3px',
-          background:
-            'repeating-linear-gradient(90deg, var(--accent) 0, var(--accent) 24px, transparent 24px, transparent 32px)',
-          opacity: 0.35,
-        }}
-      />
+      <div className="h-[3px] opacity-35 train-stripe" />
     </div>
   )
 }

@@ -1,8 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useLocalePath } from '../hooks/useLocalePath'
 import TrainLogo from '../components/TrainLogo'
 
 export default function LoginPage() {
+  const { t } = useTranslation()
+  const prefix = useLocalePath()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -27,146 +31,52 @@ export default function LoginPage() {
   }
 
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        minHeight: '100vh',
-      }}
-    >
+    <div className="grid grid-cols-2 min-h-screen">
       {/* LEFT PANEL */}
       <div
-        className="login-left-panel"
-        style={{
-          background: 'var(--bg-secondary)',
-          borderRight: '1px solid var(--border)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: '40px',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
+        className="login-left-panel bg-bg-secondary border-r border-border flex flex-col justify-between p-10 relative overflow-hidden"
       >
         {/* Radial glow */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '-30%',
-            left: '-20%',
-            width: '80%',
-            height: '80%',
-            background:
-              'radial-gradient(ellipse, rgba(255,107,53,0.06) 0%, transparent 70%)',
-            pointerEvents: 'none',
-          }}
-        />
+        <div className="absolute top-[-30%] left-[-20%] w-[80%] h-[80%] pointer-events-none bg-glow-accent-strong" />
         {/* Grid background */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px)',
-            backgroundSize: '50px 50px',
-            pointerEvents: 'none',
-          }}
-        />
+        <div className="absolute inset-0 pointer-events-none bg-grid-pattern-sm" />
 
         {/* Logo */}
         <Link
-          to="/"
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            fontSize: '1.5rem',
-            fontWeight: 800,
-            color: 'var(--text-primary)',
-            textDecoration: 'none',
-          }}
+          to={prefix + '/'}
+          className="relative z-[2] flex items-center gap-[10px] text-2xl font-extrabold text-text-primary no-underline"
         >
           <TrainLogo />
-          Rail<span style={{ color: 'var(--accent)' }}>Rip</span>
+          Rail<span className="text-accent">Rip</span>
         </Link>
 
         {/* Content */}
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-          }}
-        >
-          <div
-            style={{
-              fontSize: 'clamp(1.8rem, 3vw, 2.8rem)',
-              fontWeight: 900,
-              lineHeight: 1.15,
-              letterSpacing: '-1px',
-              marginBottom: '20px',
-            }}
-          >
-            Your cloud.
+        <div className="relative z-[2] flex-1 flex flex-col justify-center">
+          <div className="text-[clamp(1.8rem,3vw,2.8rem)] font-black leading-[1.15] tracking-[-1px] mb-5">
+            {t('login.heroTitle1')}
             <br />
-            Their{' '}
-            <span style={{ color: 'var(--accent)', fontStyle: 'italic' }}>
-              anticheat
+            {t('login.heroTitle2')}{' '}
+            <span className="text-accent italic">
+              {t('login.heroTitle2Accent')}
             </span>
             .
             <br />
-            Your win.
+            {t('login.heroTitle3')}
           </div>
-          <p
-            style={{
-              color: 'var(--text-secondary)',
-              fontSize: '1rem',
-              lineHeight: 1.7,
-              maxWidth: '380px',
-              marginBottom: '36px',
-            }}
-          >
-            Sign in to manage your API keys, monitor usage, view session logs,
-            and configure your RailRip deployment.
+          <p className="text-text-secondary text-base leading-[1.7] max-w-[380px] mb-9">
+            {t('login.heroDesc')}
           </p>
-          <div
-            style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
-          >
+          <div className="flex flex-col gap-[14px]">
             {[
-              { icon: 'fas fa-key', text: 'API key management' },
-              { icon: 'fas fa-chart-bar', text: 'Real-time session analytics' },
-              { icon: 'fas fa-book', text: 'Full documentation access' },
+              { icon: 'fas fa-key', text: t('login.perkKeys') },
+              { icon: 'fas fa-chart-bar', text: t('login.perkAnalytics') },
+              { icon: 'fas fa-book', text: t('login.perkDocs') },
             ].map((perk) => (
               <div
-                key={perk.text}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  fontSize: '0.9rem',
-                  color: 'var(--text-secondary)',
-                }}
+                key={perk.icon}
+                className="flex items-center gap-3 text-[0.9rem] text-text-secondary"
               >
-                <div
-                  style={{
-                    width: '32px',
-                    height: '32px',
-                    background: 'rgba(255,107,53,0.1)',
-                    border: '1px solid rgba(255,107,53,0.2)',
-                    borderRadius: '8px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '0.9rem',
-                    color: 'var(--accent)',
-                    flexShrink: 0,
-                  }}
-                >
+                <div className="w-8 h-8 bg-[rgba(255,107,53,0.1)] border border-[rgba(255,107,53,0.2)] rounded-lg flex items-center justify-center text-[0.9rem] text-accent shrink-0">
                   <i className={perk.icon} />
                 </div>
                 {perk.text}
@@ -176,80 +86,36 @@ export default function LoginPage() {
         </div>
 
         {/* Footer */}
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            fontSize: '0.78rem',
-            color: 'var(--text-muted)',
-          }}
-        >
+        <div className="relative z-[2] text-[0.78rem] text-text-muted">
           &copy; 2025 RailRip &mdash;{' '}
-          <Link to="/tos" style={{ color: 'inherit' }}>
-            Terms
+          <Link to={prefix + '/tos'} className="text-inherit">
+            {t('login.terms')}
           </Link>{' '}
           &middot;{' '}
-          <Link to="/privacy" style={{ color: 'inherit' }}>
-            Privacy
+          <Link to={prefix + '/privacy'} className="text-inherit">
+            {t('login.privacy')}
           </Link>
         </div>
 
         {/* Train stripe */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: '4px',
-            background:
-              'repeating-linear-gradient(90deg, var(--accent) 0, var(--accent) 24px, transparent 24px, transparent 32px)',
-            opacity: 0.4,
-          }}
-        />
+        <div className="absolute bottom-0 left-0 right-0 h-1 opacity-40 train-stripe" />
       </div>
 
       {/* RIGHT PANEL */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '40px',
-          overflowY: 'auto',
-        }}
-      >
-        <div style={{ width: '100%', maxWidth: '420px' }}>
+      <div className="flex items-center justify-center p-10 overflow-y-auto">
+        <div className="w-full max-w-[420px]">
           {/* Heading */}
-          <div style={{ marginBottom: '8px' }}>
-            <h1
-              style={{
-                fontSize: '1.9rem',
-                fontWeight: 800,
-                letterSpacing: '-0.5px',
-                color: 'var(--text-primary)',
-                marginBottom: '6px',
-              }}
-            >
-              Welcome back
+          <div className="mb-2">
+            <h1 className="text-[1.9rem] font-extrabold tracking-[-0.5px] text-text-primary mb-[6px]">
+              {t('login.welcomeBack')}
             </h1>
-            <p
-              style={{
-                fontSize: '0.9rem',
-                color: 'var(--text-secondary)',
-                marginBottom: '36px',
-              }}
-            >
-              Don't have an account?{' '}
+            <p className="text-[0.9rem] text-text-secondary mb-9">
+              {t('login.noAccount')}{' '}
               <Link
-                to="/register"
-                style={{
-                  color: 'var(--accent)',
-                  textDecoration: 'none',
-                  fontWeight: 600,
-                }}
+                to={prefix + '/register'}
+                className="text-accent no-underline font-semibold"
               >
-                Create one free &rarr;
+                {t('login.createOneFree')}
               </Link>
             </p>
           </div>
@@ -258,28 +124,13 @@ export default function LoginPage() {
           {showError && (
             <div
               key={shakeKey}
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: '12px',
-                background: 'rgba(248,113,113,0.08)',
-                border: '1px solid rgba(248,113,113,0.3)',
-                borderRadius: '10px',
-                padding: '14px 16px',
-                marginBottom: '24px',
-                fontSize: '0.88rem',
-                color: 'var(--red)',
-                lineHeight: 1.5,
-                animation: 'shake 0.4s ease',
-              }}
+              className="flex items-start gap-3 bg-[rgba(248,113,113,0.08)] border border-[rgba(248,113,113,0.3)] rounded-[10px] px-4 py-[14px] mb-6 text-[0.88rem] text-rr-red leading-[1.5] animate-[shake_0.4s_ease]"
             >
               <i
-                className="fas fa-circle-exclamation"
-                style={{ marginTop: '1px', flexShrink: 0 }}
+                className="fas fa-circle-exclamation mt-[1px] shrink-0"
               />
               <span>
-                Invalid credentials. Please check your email and password and
-                try again.
+                {t('login.errorInvalid')}
               </span>
             </div>
           )}
@@ -287,38 +138,16 @@ export default function LoginPage() {
           {/* Form */}
           <form onSubmit={handleSubmit} autoComplete="off" noValidate>
             {/* Email */}
-            <div style={{ marginBottom: '20px' }}>
+            <div className="mb-5">
               <label
                 htmlFor="login-email"
-                style={{
-                  display: 'block',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                  color: 'var(--text-secondary)',
-                  marginBottom: '8px',
-                  letterSpacing: '0.04em',
-                  textTransform: 'uppercase',
-                }}
+                className="block text-[0.82rem] font-semibold text-text-secondary mb-2 tracking-[0.04em] uppercase"
               >
-                Email address
+                {t('login.emailLabel')}
               </label>
-              <div
-                style={{
-                  position: 'relative',
-                  display: 'flex',
-                  alignItems: 'center',
-                }}
-              >
+              <div className="relative flex items-center">
                 <i
-                  className="fas fa-envelope"
-                  style={{
-                    position: 'absolute',
-                    left: '14px',
-                    color: 'var(--text-muted)',
-                    fontSize: '0.85rem',
-                    pointerEvents: 'none',
-                    zIndex: 2,
-                  }}
+                  className="fas fa-envelope absolute left-[14px] text-text-muted text-[0.85rem] pointer-events-none z-[2]"
                 />
                 <input
                   type="email"
@@ -328,17 +157,9 @@ export default function LoginPage() {
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-input-bg rounded-[10px] pl-10 pr-[14px] py-[13px] font-sans text-[0.95rem] text-text-primary transition-[border-color,box-shadow] duration-200 outline-none"
                   style={{
-                    width: '100%',
-                    background: 'var(--input-bg)',
                     border: `1px solid ${fieldError ? 'rgba(248,113,113,0.5)' : 'var(--input-border)'}`,
-                    borderRadius: '10px',
-                    padding: '13px 14px 13px 40px',
-                    fontFamily: 'inherit',
-                    fontSize: '0.95rem',
-                    color: 'var(--text-primary)',
-                    transition: 'border-color 0.2s, box-shadow 0.2s',
-                    outline: 'none',
                     boxShadow: fieldError
                       ? '0 0 0 3px rgba(248,113,113,0.1)'
                       : 'none',
@@ -348,38 +169,16 @@ export default function LoginPage() {
             </div>
 
             {/* Password */}
-            <div style={{ marginBottom: '20px' }}>
+            <div className="mb-5">
               <label
                 htmlFor="login-password"
-                style={{
-                  display: 'block',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                  color: 'var(--text-secondary)',
-                  marginBottom: '8px',
-                  letterSpacing: '0.04em',
-                  textTransform: 'uppercase',
-                }}
+                className="block text-[0.82rem] font-semibold text-text-secondary mb-2 tracking-[0.04em] uppercase"
               >
-                Password
+                {t('login.passwordLabel')}
               </label>
-              <div
-                style={{
-                  position: 'relative',
-                  display: 'flex',
-                  alignItems: 'center',
-                }}
-              >
+              <div className="relative flex items-center">
                 <i
-                  className="fas fa-lock"
-                  style={{
-                    position: 'absolute',
-                    left: '14px',
-                    color: 'var(--text-muted)',
-                    fontSize: '0.85rem',
-                    pointerEvents: 'none',
-                    zIndex: 2,
-                  }}
+                  className="fas fa-lock absolute left-[14px] text-text-muted text-[0.85rem] pointer-events-none z-[2]"
                 />
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -389,17 +188,9 @@ export default function LoginPage() {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  className="w-full bg-input-bg rounded-[10px] pl-10 pr-[14px] py-[13px] font-sans text-[0.95rem] text-text-primary transition-[border-color,box-shadow] duration-200 outline-none"
                   style={{
-                    width: '100%',
-                    background: 'var(--input-bg)',
                     border: `1px solid ${fieldError ? 'rgba(248,113,113,0.5)' : 'var(--input-border)'}`,
-                    borderRadius: '10px',
-                    padding: '13px 14px 13px 40px',
-                    fontFamily: 'inherit',
-                    fontSize: '0.95rem',
-                    color: 'var(--text-primary)',
-                    transition: 'border-color 0.2s, box-shadow 0.2s',
-                    outline: 'none',
                     boxShadow: fieldError
                       ? '0 0 0 3px rgba(248,113,113,0.1)'
                       : 'none',
@@ -409,18 +200,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   title="Toggle password visibility"
-                  style={{
-                    position: 'absolute',
-                    right: '14px',
-                    background: 'none',
-                    border: 'none',
-                    color: 'var(--text-muted)',
-                    cursor: 'pointer',
-                    fontSize: '0.85rem',
-                    padding: '4px',
-                    transition: 'color 0.2s',
-                    zIndex: 2,
-                  }}
+                  className="absolute right-[14px] bg-none border-none text-text-muted cursor-pointer text-[0.85rem] p-1 transition-colors duration-200 z-[2]"
                 >
                   <i
                     className={
@@ -432,48 +212,21 @@ export default function LoginPage() {
             </div>
 
             {/* Remember me + Forgot */}
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '20px',
-              }}
-            >
-              <label
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  fontSize: '0.85rem',
-                  color: 'var(--text-secondary)',
-                  cursor: 'pointer',
-                  userSelect: 'none',
-                }}
-              >
+            <div className="flex justify-between items-center mb-5">
+              <label className="flex items-center gap-2 text-[0.85rem] text-text-secondary cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={remember}
                   onChange={(e) => setRemember(e.target.checked)}
-                  style={{
-                    width: '16px',
-                    height: '16px',
-                    accentColor: 'var(--accent)',
-                    cursor: 'pointer',
-                  }}
+                  className="w-4 h-4 cursor-pointer accent-accent"
                 />
-                Remember me
+                {t('login.rememberMe')}
               </label>
               <a
                 href="#"
-                style={{
-                  fontSize: '0.85rem',
-                  color: 'var(--accent)',
-                  textDecoration: 'none',
-                  fontWeight: 600,
-                }}
+                className="text-[0.85rem] text-accent no-underline font-semibold"
               >
-                Forgot password?
+                {t('login.forgotPassword')}
               </a>
             </div>
 
@@ -481,84 +234,32 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              style={{
-                width: '100%',
-                background: 'var(--accent)',
-                color: '#fff',
-                fontFamily: 'inherit',
-                fontSize: '1rem',
-                fontWeight: 700,
-                padding: '15px 24px',
-                borderRadius: '10px',
-                border: 'none',
-                cursor: loading ? 'not-allowed' : 'pointer',
-                transition: 'opacity 0.2s, box-shadow 0.2s',
-                boxShadow: '0 4px 20px rgba(255,107,53,0.3)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '10px',
-                position: 'relative',
-                overflow: 'hidden',
-                opacity: loading ? 0.6 : 1,
-              }}
+              className={`w-full bg-accent text-white font-sans text-base font-bold px-6 py-[15px] rounded-[10px] border-none transition-[opacity,box-shadow] duration-200 shadow-[0_4px_20px_rgba(255,107,53,0.3)] flex items-center justify-center gap-[10px] relative overflow-hidden ${loading ? 'cursor-not-allowed opacity-60' : 'cursor-pointer opacity-100'}`}
             >
               {loading && (
-                <div
-                  style={{
-                    width: '18px',
-                    height: '18px',
-                    border: '2px solid rgba(255,255,255,0.3)',
-                    borderTopColor: '#fff',
-                    borderRadius: '50%',
-                    animation: 'spin 0.7s linear infinite',
-                  }}
-                />
+                <div className="w-[18px] h-[18px] border-2 border-[rgba(255,255,255,0.3)] border-t-white rounded-full animate-[spin_0.7s_linear_infinite]" />
               )}
-              <span style={{ opacity: loading ? 0.7 : 1 }}>
-                {loading ? 'Signing in\u2026' : 'Sign In \u2192'}
+              <span className={loading ? 'opacity-70' : 'opacity-100'}>
+                {loading ? t('login.signingIn') : t('login.signInArrow')}
               </span>
             </button>
           </form>
 
           {/* Divider */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              margin: '28px 0',
-              color: 'var(--text-muted)',
-              fontSize: '0.8rem',
-            }}
-          >
-            <span
-              style={{ flex: 1, height: '1px', background: 'var(--border)' }}
-            />
-            or
-            <span
-              style={{ flex: 1, height: '1px', background: 'var(--border)' }}
-            />
+          <div className="flex items-center gap-3 my-7 text-text-muted text-[0.8rem]">
+            <span className="flex-1 h-px bg-border" />
+            {t('login.or')}
+            <span className="flex-1 h-px bg-border" />
           </div>
 
           {/* Signup link */}
-          <div
-            style={{
-              textAlign: 'center',
-              fontSize: '0.88rem',
-              color: 'var(--text-secondary)',
-            }}
-          >
-            New to RailRip?{' '}
+          <div className="text-center text-[0.88rem] text-text-secondary">
+            {t('login.newToRailrip')}{' '}
             <Link
-              to="/register"
-              style={{
-                color: 'var(--accent)',
-                fontWeight: 700,
-                textDecoration: 'none',
-              }}
+              to={prefix + '/register'}
+              className="text-accent font-bold no-underline"
             >
-              Create a free account
+              {t('login.createFreeAccount')}
             </Link>
           </div>
         </div>
@@ -568,7 +269,7 @@ export default function LoginPage() {
       <style>{`
         @media (max-width: 700px) {
           .login-left-panel { display: none !important; }
-          div[style*="grid-template-columns: 1fr 1fr"] {
+          div[class*="grid-cols-2"] {
             grid-template-columns: 1fr !important;
           }
         }

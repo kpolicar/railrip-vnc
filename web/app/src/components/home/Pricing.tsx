@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useLocalePath } from '../../hooks/useLocalePath'
 import ScrollReveal from '../ScrollReveal'
 
 /* ------------------------------------------------------------------ */
@@ -15,196 +17,136 @@ interface Plan {
   featured?: boolean
 }
 
-const plans: Plan[] = [
-  {
-    name: 'Free',
-    price: '\u20AC0',
-    period: 'forever',
-    features: [
-      '1 hour per day',
-      'Packet sniffing',
-      'Input injection',
-      'Community support',
-    ],
-    cta: 'Get Started',
-    ctaLink: '/register',
-  },
-  {
-    name: 'Standard',
-    price: '\u20AC5',
-    period: 'per connection/month',
-    features: [
-      'Unlimited requests',
-      'All data streams',
-      'Priority support',
-    ],
-    accentFeature: 2,
-    cta: 'Get Started \u2192',
-    ctaLink: '/register',
-    featured: true,
-  },
-  {
-    name: 'Enterprise',
-    price: 'Custom',
-    period: 'negotiable',
-    features: [
-      'Volume discounts',
-      'Dedicated infrastructure',
-      'Bring your own hardware',
-      'Direct engineering support',
-    ],
-    cta: 'Contact Us',
-    ctaLink: '/docs',
-  },
-]
-
 /* ------------------------------------------------------------------ */
 /*  Pricing Component                                                  */
 /* ------------------------------------------------------------------ */
 export default function Pricing() {
+  const { t } = useTranslation()
+  const prefix = useLocalePath()
+
+  const plans: Plan[] = [
+    {
+      name: t('pricing.free'),
+      price: '\u20AC0',
+      period: t('pricing.forever'),
+      features: [
+        t('pricing.feat1Hour'),
+        t('pricing.featPacketSniffing'),
+        t('pricing.featInputInjection'),
+        t('pricing.featCommunitySupport'),
+      ],
+      cta: t('pricing.getStarted'),
+      ctaLink: prefix + '/register',
+    },
+    {
+      name: t('pricing.standard'),
+      price: '\u20AC5',
+      period: t('pricing.perConnection'),
+      features: [
+        t('pricing.featUnlimited'),
+        t('pricing.featAllStreams'),
+        t('pricing.featPriority'),
+      ],
+      accentFeature: 2,
+      cta: t('pricing.getStartedArrow'),
+      ctaLink: prefix + '/register',
+      featured: true,
+    },
+    {
+      name: t('pricing.enterprise'),
+      price: t('pricing.custom'),
+      period: t('pricing.negotiable'),
+      features: [
+        t('pricing.featVolume'),
+        t('pricing.featDedicated'),
+        t('pricing.featBYOH'),
+        t('pricing.featDirectSupport'),
+      ],
+      cta: t('pricing.contactUs'),
+      ctaLink: prefix + '/docs',
+    },
+  ]
+
   return (
     <section
       id="pricing"
-      className="section"
-      style={{ position: 'relative' }}
+      className="section relative"
     >
-      <div className="container" style={{ maxWidth: 'var(--max-width)', margin: '0 auto', padding: '0 24px' }}>
+      <div className="container max-w-[var(--max-width)] mx-auto px-6">
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-          <p className="section-label">Pricing</p>
+        <div className="text-center mb-16">
+          <p className="section-label">{t('pricing.label')}</p>
           <h2 className="section-title">
-            Simple, transparent <span className="highlight">pricing</span>
+            {t('pricing.title')} <span className="highlight">{t('pricing.titleHighlight')}</span>
           </h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            Try for free, scale when you need to. No hidden fees.
+          <p className="section-subtitle mx-auto">
+            {t('pricing.subtitle')}
           </p>
         </div>
 
         {/* Cards grid */}
         <div
-          className="stagger-children"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '28px',
-            alignItems: 'start',
-          }}
+          className="stagger-children grid grid-cols-3 gap-7 items-start"
         >
           {plans.map((plan, i) => (
             <ScrollReveal key={plan.name} style={{ '--i': i } as React.CSSProperties}>
               <div
-                className={`pricing-card${plan.featured ? ' pricing-card-featured' : ''}`}
-                style={{
-                  background: plan.featured
-                    ? 'linear-gradient(168deg, rgba(255,107,53,0.12) 0%, var(--bg-card) 40%, var(--bg-card) 100%)'
-                    : 'var(--bg-card)',
-                  border: `1.5px solid ${plan.featured ? 'var(--accent)' : 'var(--border)'}`,
-                  borderRadius: '20px',
-                  padding: '40px 32px 36px',
-                  position: 'relative',
-                  transition: 'border-color 0.3s, transform 0.3s',
-                  overflow: 'visible',
-                }}
+                className={`pricing-card${plan.featured ? ' pricing-card-featured' : ''} ${
+                  plan.featured ? 'border-[1.5px] border-accent' : 'border-[1.5px] border-border'
+                } rounded-[20px] px-8 pt-10 pb-9 relative transition-[border-color,transform] duration-300 overflow-visible`}
+                style={
+                  plan.featured
+                    ? { background: 'linear-gradient(168deg, rgba(255,107,53,0.12) 0%, var(--bg-card) 40%, var(--bg-card) 100%)' }
+                    : { background: 'var(--bg-card)' }
+                }
               >
                 {/* POPULAR badge */}
                 {plan.featured && (
                   <div
-                    style={{
-                      position: 'absolute',
-                      top: '-13px',
-                      left: '50%',
-                      transform: 'translateX(-50%)',
-                      background: 'var(--accent)',
-                      color: '#fff',
-                      fontSize: '0.68rem',
-                      fontWeight: 800,
-                      letterSpacing: '1.5px',
-                      padding: '4px 18px',
-                      borderRadius: '100px',
-                      textTransform: 'uppercase',
-                      boxShadow: '0 4px 16px rgba(255,107,53,0.35)',
-                      whiteSpace: 'nowrap',
-                    }}
+                    className="absolute -top-[13px] left-1/2 -translate-x-1/2 bg-accent text-white text-[0.68rem] font-[800] tracking-[1.5px] px-[18px] py-1 rounded-full uppercase whitespace-nowrap shadow-[0_4px_16px_rgba(255,107,53,0.35)]"
                   >
-                    Popular
+                    {t('pricing.popular')}
                   </div>
                 )}
 
                 {/* Plan name */}
                 <h3
-                  style={{
-                    fontSize: '1.1rem',
-                    fontWeight: 700,
-                    color: 'var(--text-secondary)',
-                    marginBottom: '8px',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px',
-                  }}
+                  className="text-[1.1rem] font-bold text-text-secondary mb-2 uppercase tracking-[1px]"
                 >
                   {plan.name}
                 </h3>
 
                 {/* Price */}
-                <div style={{ marginBottom: '6px' }}>
+                <div className="mb-[6px]">
                   <span
-                    style={{
-                      fontSize: '2.8rem',
-                      fontWeight: 900,
-                      color: 'var(--text-primary)',
-                      lineHeight: 1,
-                    }}
+                    className="text-[2.8rem] font-black text-text-primary leading-none"
                   >
                     {plan.price}
                   </span>
                 </div>
                 <p
-                  style={{
-                    fontSize: '0.85rem',
-                    color: 'var(--text-muted)',
-                    marginBottom: '28px',
-                  }}
+                  className="text-[0.85rem] text-text-muted mb-7"
                 >
                   {plan.period}
                 </p>
 
                 {/* Divider */}
                 <div
-                  style={{
-                    height: '1px',
-                    background: 'var(--border)',
-                    marginBottom: '24px',
-                  }}
+                  className="h-px bg-border mb-6"
                 />
 
                 {/* Features */}
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 32px' }}>
+                <ul className="list-none p-0 mt-0 mb-8">
                   {plan.features.map((feat, fi) => (
                     <li
                       key={fi}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '10px',
-                        fontSize: '0.9rem',
-                        color:
-                          plan.accentFeature === fi
-                            ? 'var(--accent)'
-                            : 'var(--text-secondary)',
-                        fontWeight: plan.accentFeature === fi ? 600 : 400,
-                        marginBottom: '14px',
-                        lineHeight: 1.4,
-                      }}
+                      className={`flex items-center gap-[10px] text-[0.9rem] leading-[1.4] mb-[14px] ${
+                        plan.accentFeature === fi
+                          ? 'text-accent font-semibold'
+                          : 'text-text-secondary font-normal'
+                      }`}
                     >
-                      <span
-                        style={{
-                          color: 'var(--green)',
-                          fontWeight: 700,
-                          fontSize: '1rem',
-                          flexShrink: 0,
-                        }}
-                      >
-                        &#10003;
-                      </span>
+                      <i className="fas fa-check text-rr-green text-[0.75rem] shrink-0" />
                       {feat}
                     </li>
                   ))}
@@ -213,29 +155,11 @@ export default function Pricing() {
                 {/* CTA button */}
                 <Link
                   to={plan.ctaLink}
-                  className={plan.featured ? 'btn-accent' : 'btn-ghost'}
-                  style={{
-                    display: 'block',
-                    textAlign: 'center',
-                    padding: '14px 0',
-                    borderRadius: '12px',
-                    fontWeight: 700,
-                    fontSize: '0.95rem',
-                    textDecoration: 'none',
-                    transition: 'background 0.2s, border-color 0.2s, transform 0.15s',
-                    ...(plan.featured
-                      ? {
-                          background: 'var(--accent)',
-                          color: '#fff',
-                          border: 'none',
-                          boxShadow: '0 4px 20px rgba(255,107,53,0.3)',
-                        }
-                      : {
-                          background: 'transparent',
-                          color: 'var(--text-primary)',
-                          border: '1.5px solid var(--border)',
-                        }),
-                  }}
+                  className={`${plan.featured ? 'btn-accent' : 'btn-ghost'} block text-center py-[14px] rounded-xl font-bold text-[0.95rem] no-underline transition-[background,border-color,transform] duration-200 ${
+                    plan.featured
+                      ? 'bg-accent text-white border-none shadow-[0_4px_20px_rgba(255,107,53,0.3)]'
+                      : 'bg-transparent text-text-primary border-[1.5px] border-border'
+                  }`}
                 >
                   {plan.cta}
                 </Link>

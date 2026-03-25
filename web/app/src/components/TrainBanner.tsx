@@ -1,24 +1,24 @@
 const sceneryItems = [
-  { left: '5%', emoji: '\u{1F332}' },
-  { left: '14%', emoji: '\u{1F33F}' },
-  { left: '28%', emoji: '\u{1F332}' },
-  { left: '38%', emoji: '\u{1F3E0}' },
-  { left: '50%', emoji: '\u{1F332}' },
-  { left: '55%', emoji: '\u{1F332}' },
-  { left: '68%', emoji: '\u{1F33F}' },
-  { left: '78%', emoji: '\u{1F332}' },
-  { left: '88%', emoji: '\u{1F3E0}' },
-  { left: '95%', emoji: '\u{1F332}' },
-  { left: '105%', emoji: '\u{1F332}' },
-  { left: '114%', emoji: '\u{1F33F}' },
-  { left: '128%', emoji: '\u{1F332}' },
-  { left: '138%', emoji: '\u{1F3E0}' },
-  { left: '150%', emoji: '\u{1F332}' },
-  { left: '155%', emoji: '\u{1F332}' },
-  { left: '168%', emoji: '\u{1F33F}' },
-  { left: '178%', emoji: '\u{1F332}' },
-  { left: '188%', emoji: '\u{1F3E0}' },
-  { left: '195%', emoji: '\u{1F332}' },
+  { left: '5%', icon: 'fas fa-tree' },
+  { left: '14%', icon: 'fas fa-seedling' },
+  { left: '28%', icon: 'fas fa-tree' },
+  { left: '38%', icon: 'fas fa-house' },
+  { left: '50%', icon: 'fas fa-tree' },
+  { left: '55%', icon: 'fas fa-tree' },
+  { left: '68%', icon: 'fas fa-seedling' },
+  { left: '78%', icon: 'fas fa-tree' },
+  { left: '88%', icon: 'fas fa-house' },
+  { left: '95%', icon: 'fas fa-tree' },
+  { left: '105%', icon: 'fas fa-tree' },
+  { left: '114%', icon: 'fas fa-seedling' },
+  { left: '128%', icon: 'fas fa-tree' },
+  { left: '138%', icon: 'fas fa-house' },
+  { left: '150%', icon: 'fas fa-tree' },
+  { left: '155%', icon: 'fas fa-tree' },
+  { left: '168%', icon: 'fas fa-seedling' },
+  { left: '178%', icon: 'fas fa-tree' },
+  { left: '188%', icon: 'fas fa-house' },
+  { left: '195%', icon: 'fas fa-tree' },
 ]
 
 export default function TrainBanner() {
@@ -27,7 +27,7 @@ export default function TrainBanner() {
       <div className="scenery">
         {sceneryItems.map((item, i) => (
           <span key={i} className="scenery-item" style={{ left: item.left }}>
-            {item.emoji}
+            <i className={item.icon} />
           </span>
         ))}
       </div>
@@ -48,11 +48,11 @@ export default function TrainBanner() {
             <div className="train-wheel w1" />
             <div className="train-wheel w2" />
           </div>
-          <div className="train-car" style={{ background: '#e67e22' }}>
+          <div className="train-car bg-[#e67e22]">
             <div className="train-wheel w1" />
             <div className="train-wheel w2" />
           </div>
-          <div className="train-car" style={{ background: '#e74c3c' }}>
+          <div className="train-car bg-[#e74c3c]">
             <div className="train-wheel w1" />
             <div className="train-wheel w2" />
           </div>

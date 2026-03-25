@@ -1,93 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import ScrollReveal from '../ScrollReveal'
-
-const styles = {
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '32px',
-    marginTop: '48px',
-  } as React.CSSProperties,
-  card: {
-    background: 'var(--bg-card)',
-    border: '1px solid var(--border)',
-    borderRadius: '16px',
-    padding: '36px 32px',
-  } as React.CSSProperties,
-  cardIcon: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '48px',
-    height: '48px',
-    borderRadius: '12px',
-    background: 'rgba(255,107,53,0.1)',
-    border: '1px solid rgba(255,107,53,0.25)',
-    color: 'var(--accent)',
-    fontSize: '1.2rem',
-    marginBottom: '18px',
-  } as React.CSSProperties,
-  cardTitle: {
-    fontSize: '1.3rem',
-    fontWeight: 700,
-    color: 'var(--text-primary)',
-    marginBottom: '16px',
-  } as React.CSSProperties,
-  cardDesc: {
-    fontSize: '0.92rem',
-    color: 'var(--text-secondary)',
-    lineHeight: 1.7,
-    marginBottom: '20px',
-  } as React.CSSProperties,
-  warningBox: {
-    background: 'rgba(248,113,113,0.06)',
-    border: '1px solid rgba(248,113,113,0.2)',
-    borderRadius: '10px',
-    padding: '14px 18px',
-    marginBottom: '20px',
-  } as React.CSSProperties,
-  warningTitle: {
-    fontSize: '0.8rem',
-    fontWeight: 700,
-    color: 'var(--red)',
-    marginBottom: '6px',
-    textTransform: 'uppercase',
-    letterSpacing: '0.5px',
-  } as React.CSSProperties,
-  warningDesc: {
-    fontSize: '0.82rem',
-    color: 'var(--text-muted)',
-    lineHeight: 1.5,
-  } as React.CSSProperties,
-  tagWrap: {
-    marginTop: '4px',
-  } as React.CSSProperties,
-  tagLabel: {
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    color: 'var(--text-muted)',
-    marginBottom: '10px',
-    textTransform: 'uppercase',
-    letterSpacing: '1px',
-  } as React.CSSProperties,
-  tagList: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '8px',
-  } as React.CSSProperties,
-  tag: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '5px',
-    padding: '5px 12px',
-    borderRadius: '100px',
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    background: 'rgba(74,222,128,0.08)',
-    border: '1px solid rgba(74,222,128,0.25)',
-    color: 'var(--green)',
-  } as React.CSSProperties,
-}
 
 const antiCheats = [
   'EasyAntiCheat',
@@ -103,6 +16,7 @@ const swapPairs = [
 ]
 
 export default function Audience() {
+  const { t } = useTranslation()
   const [showRailrip, setShowRailrip] = useState(false)
   const line1Ref = useRef<HTMLSpanElement>(null)
   const line2Ref = useRef<HTMLSpanElement>(null)
@@ -137,51 +51,46 @@ export default function Audience() {
     <section className="section" id="audience">
       <div className="container">
         <ScrollReveal>
-          <div style={{ textAlign: 'center' }}>
-            <p className="section-label">Who Is It For</p>
+          <div className="text-center">
+            <p className="section-label">{t('audience.label')}</p>
             <h2 className="section-title">
-              Built for <span className="highlight">cheat developers</span>
+              {t('audience.title')} <span className="highlight">{t('audience.titleHighlight')}</span>
             </h2>
-            <p className="section-subtitle" style={{ margin: '0 auto' }}>
-              If you're tired of fighting anticheat updates, RailRip gives you a plug-and-play bypass
-              so you can focus on what you do best — writing cheat logic.
+            <p className="section-subtitle mx-auto">
+              {t('audience.subtitle')}
             </p>
           </div>
         </ScrollReveal>
 
-        <div style={styles.grid}>
+        <div className="grid grid-cols-2 gap-8 mt-12 max-[900px]:grid-cols-1">
           {/* Left card: Cheat Developers */}
           <ScrollReveal direction="left">
-            <div style={styles.card}>
-              <div style={styles.cardIcon}>
+            <div className="bg-bg-card border border-border rounded-2xl px-8 py-9">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[rgba(255,107,53,0.1)] border border-[rgba(255,107,53,0.25)] text-accent text-[1.2rem] mb-[18px]">
                 <i className="fas fa-code" />
               </div>
-              <div style={styles.cardTitle}>Cheat Developers</div>
-              <div style={styles.cardDesc}>
-                You want a reliable, ready-made anticheat bypass without having to reverse-engineer
-                kernel drivers, maintain injected DLLs, or worry about signature detection. RailRip is
-                a fully server-side, drop-in alternative to detectable Win32 API hacks — the entire bypass
-                layer runs in our cloud. You just write your exploit or hack logic against our API. Ship faster, update less.
+              <div className="text-[1.3rem] font-bold text-text-primary mb-4">{t('audience.cheatDevTitle')}</div>
+              <div className="text-[0.92rem] text-text-secondary leading-[1.7] mb-5">
+                {t('audience.cheatDevDesc')}
               </div>
 
-              <div style={styles.warningBox}>
-                <div style={styles.warningTitle as React.CSSProperties}>
-                  <span style={{ marginRight: '4px' }}>⚠️</span> Inherent network delay
+              <div className="bg-[rgba(248,113,113,0.06)] border border-[rgba(248,113,113,0.2)] rounded-[10px] px-[18px] py-[14px] mb-5">
+                <div className="text-[0.8rem] font-bold text-rr-red mb-1.5 uppercase tracking-[0.5px]">
+                  <i className="fas fa-exclamation-triangle mr-1.5" /> {t('audience.warningTitle')}
                 </div>
-                <div style={styles.warningDesc}>
-                  Because all traffic routes through the cloud, expect 10-30ms
-                  additional latency. Best suited for cheats where sub-10ms reaction time isn't critical.
+                <div className="text-[0.82rem] text-text-muted leading-normal">
+                  {t('audience.warningDesc')}
                 </div>
               </div>
 
-              <div style={styles.tagWrap}>
-                <div style={styles.tagLabel as React.CSSProperties}>
-                  Works against
+              <div className="mt-1">
+                <div className="text-[0.75rem] font-semibold text-text-muted mb-2.5 uppercase tracking-[1px]">
+                  {t('audience.worksAgainst')}
                 </div>
-                <div style={styles.tagList as React.CSSProperties}>
+                <div className="flex flex-wrap gap-2">
                   {antiCheats.map((ac) => (
-                    <span key={ac} style={styles.tag}>
-                      <span style={{ color: 'var(--green)' }}>{'\u2713'}</span>
+                    <span key={ac} className="inline-flex items-center gap-[5px] px-3 py-[5px] rounded-full text-[0.75rem] font-semibold bg-[rgba(74,222,128,0.08)] border border-[rgba(74,222,128,0.25)] text-rr-green">
+                      <i className="fas fa-check text-rr-green text-[0.65rem]" />
                       {ac}
                     </span>
                   ))}
@@ -192,13 +101,13 @@ export default function Audience() {
 
           {/* Right card: Plug-and-Play Integration */}
           <ScrollReveal direction="right">
-            <div style={styles.card}>
-              <div style={styles.cardIcon}>
+            <div className="bg-bg-card border border-border rounded-2xl px-8 py-9">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[rgba(255,107,53,0.1)] border border-[rgba(255,107,53,0.25)] text-accent text-[1.2rem] mb-[18px]">
                 <i className="fas fa-plug" />
               </div>
-              <div style={styles.cardTitle}>Plug-and-Play Integration</div>
-              <div style={{ ...styles.cardDesc, marginBottom: '16px' }}>
-                Effortless migration for commonly used Win32 APIs and popular packet sniffing libraries.
+              <div className="text-[1.3rem] font-bold text-text-primary mb-4">{t('audience.plugPlayTitle')}</div>
+              <div className="text-[0.92rem] text-text-secondary leading-[1.7] mb-4">
+                {t('audience.plugPlayDesc')}
               </div>
 
               <div className="code-editor">
@@ -206,15 +115,12 @@ export default function Audience() {
                   <span className="code-dot red" />
                   <span className="code-dot yellow" />
                   <span className="code-dot green" />
-                  <span className="code-filename">bot.py — drop-in replacements</span>
+                  <span className="code-filename">{t('audience.codeFilename')}</span>
                 </div>
-                <div
-                  className="code-body"
-                  style={{ minHeight: 'auto', padding: '16px 20px' }}
-                >
+                <div className="code-body min-h-0 px-5 py-4">
                   {/* Comment */}
                   <div className="line typed">
-                    <span className="code-comment"># Swap the namespace — your code stays the same</span>
+                    <span className="code-comment">{t('audience.codeComment')}</span>
                   </div>
                   {/* Blank */}
                   <div className="line typed">&nbsp;</div>
@@ -256,7 +162,7 @@ export default function Audience() {
                   <div className="line typed">&nbsp;</div>
                   {/* Comment */}
                   <div className="line typed">
-                    <span className="code-comment"># Your existing code runs completely unchanged:</span>
+                    <span className="code-comment">{t('audience.codeComment2')}</span>
                   </div>
                   {/* win32.SendMessage(...) */}
                   <div className="line typed">
@@ -296,14 +202,6 @@ export default function Audience() {
           </ScrollReveal>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 900px) {
-          #audience div[style*="grid-template-columns"] {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
     </section>
   )
 }

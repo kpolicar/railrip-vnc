@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 import ScrollReveal from '../ScrollReveal'
 
 /* ------------------------------------------------------------------ */
@@ -137,6 +138,7 @@ interface Particle {
 /*  DemoSection Component                                              */
 /* ------------------------------------------------------------------ */
 export default function DemoSection() {
+  const { t } = useTranslation()
   /* ---------- typing animation state ---------- */
   const [typedCount, setTypedCount] = useState(0)
   const [typing, setTyping] = useState(false)
@@ -433,33 +435,22 @@ export default function DemoSection() {
     <section
       ref={sectionRef}
       id="demo"
-      style={{
-        background: 'var(--bg-secondary)',
-        padding: 'var(--section-gap) 0',
-        position: 'relative',
-      }}
+      className="bg-bg-secondary py-[var(--section-gap)] relative"
     >
-      <div className="container" style={{ maxWidth: 'var(--max-width)', margin: '0 auto', padding: '0 24px' }}>
+      <div className="container max-w-[var(--max-width)] mx-auto px-6">
         {/* Section header */}
-        <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-          <p className="section-label">Example</p>
+        <div className="text-center mb-16">
+          <p className="section-label">{t('demo.label')}</p>
           <h2 className="section-title">
-            See it in <span className="highlight">action</span>
+            {t('demo.title')} <span className="highlight">{t('demo.titleHighlight')}</span>
           </h2>
-          <p className="section-subtitle" style={{ margin: '0 auto' }}>
-            Subscribe to game events, detect the player's movement, and inject corrective mouse input — all through the RailRip API.
+          <p className="section-subtitle mx-auto">
+            {t('demo.subtitle')}
           </p>
         </div>
 
         {/* Two-column grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '40px',
-            alignItems: 'start',
-          }}
-        >
+        <div className="grid grid-cols-2 gap-10 items-start max-[900px]:grid-cols-1">
           {/* Left: code editor */}
           <ScrollReveal direction="left">
             <div className="code-editor">
@@ -467,7 +458,7 @@ export default function DemoSection() {
                 <span className="code-dot red" />
                 <span className="code-dot yellow" />
                 <span className="code-dot green" />
-                <span className="code-filename">cheat.py — RailRip SDK</span>
+                <span className="code-filename">{t('demo.codeFilename')}</span>
               </div>
               <div className="code-body">
                 {codeLines.map((line, i) => (
@@ -495,13 +486,13 @@ export default function DemoSection() {
               {/* Win11 title bar */}
               <div className="win11-titlebar">
                 <div className="win11-title">
-                  <i className="fas fa-gamepad" style={{ fontSize: '12px', color: '#60a5fa' }} />
-                  Road Runner
+                  <i className="fas fa-gamepad text-xs text-rr-blue" />
+                  {t('demo.gameTitle')}
                 </div>
                 <div className="win11-controls">
                   <div className="win11-btn">&#x2013;</div>
                   <div className="win11-btn">&#9723;</div>
-                  <div className="win11-btn" style={{ borderRadius: '0 14px 0 0' }}>&#10005;</div>
+                  <div className="win11-btn rounded-none rounded-tr-[14px]">&#10005;</div>
                 </div>
               </div>
 
@@ -529,15 +520,6 @@ export default function DemoSection() {
           </ScrollReveal>
         </div>
       </div>
-
-      {/* Responsive */}
-      <style>{`
-        @media (max-width: 900px) {
-          #demo .container > div:last-child {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
     </section>
   )
 }

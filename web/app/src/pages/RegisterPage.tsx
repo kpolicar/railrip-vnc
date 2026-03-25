@@ -1,5 +1,7 @@
 import { useState, useCallback, type ChangeEvent } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useLocalePath } from '../hooks/useLocalePath'
 import TrainLogo from '../components/TrainLogo'
 
 /* ---------- password strength helper ---------- */
@@ -56,6 +58,9 @@ function isCaptchaFailure(error: any): boolean {
 }
 
 export default function RegisterPage() {
+  const { t } = useTranslation()
+  const prefix = useLocalePath()
+
   /* ---------- state ---------- */
   const [step, setStep] = useState<1 | 2>(1)
   const [showSuccess, setShowSuccess] = useState(false)
@@ -212,177 +217,50 @@ export default function RegisterPage() {
     }, 1200)
   }
 
-  /* ---------- input styles ---------- */
-  const inputStyle = (hasError: boolean): React.CSSProperties => ({
-    width: '100%',
-    background: 'var(--input-bg)',
-    border: `1.5px solid ${hasError ? 'var(--red)' : 'var(--input-border)'}`,
-    borderRadius: '10px',
-    padding: '11px 16px',
-    fontSize: '0.9rem',
-    color: 'var(--text-primary)',
-    fontFamily: 'inherit',
-    transition: 'border-color 0.2s, box-shadow 0.2s',
-    outline: 'none',
-    appearance: 'none' as const,
-  })
-
-  const labelStyle: React.CSSProperties = {
-    display: 'block',
-    fontSize: '0.83rem',
-    fontWeight: 600,
-    color: 'var(--text-secondary)',
-    marginBottom: '7px',
-    letterSpacing: '0.2px',
-  }
-
-  const errorTextStyle: React.CSSProperties = {
-    fontSize: '0.75rem',
-    color: 'var(--red)',
-    marginTop: '5px',
-  }
+  /* ---------- input class helper ---------- */
+  const inputCls = (hasError: boolean) =>
+    `w-full bg-input-bg rounded-[10px] px-4 py-[11px] text-[0.9rem] text-text-primary font-sans transition-[border-color,box-shadow] duration-200 outline-none appearance-none border-[1.5px] ${hasError ? 'border-rr-red' : 'border-input-border'}`
 
   /* ---------- render ---------- */
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        minHeight: '100vh',
-      }}
-    >
+    <div className="grid grid-cols-2 min-h-screen">
       {/* LEFT PANEL */}
       <div
-        className="register-left-panel"
-        style={{
-          background: 'var(--bg-secondary)',
-          borderRight: '1px solid var(--border)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: '40px',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
+        className="register-left-panel bg-bg-secondary border-r border-border flex flex-col justify-between p-10 relative overflow-hidden"
       >
-        <div
-          style={{
-            position: 'absolute',
-            top: '-30%',
-            left: '-20%',
-            width: '80%',
-            height: '80%',
-            background: 'radial-gradient(ellipse, rgba(255,107,53,0.06) 0%, transparent 70%)',
-            pointerEvents: 'none',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px)',
-            backgroundSize: '50px 50px',
-            pointerEvents: 'none',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            height: '4px',
-            background: 'repeating-linear-gradient(90deg, var(--accent) 0, var(--accent) 24px, transparent 24px, transparent 32px)',
-            opacity: 0.4,
-          }}
-        />
+        <div className="absolute top-[-30%] left-[-20%] w-[80%] h-[80%] pointer-events-none bg-glow-accent-strong" />
+        <div className="absolute inset-0 pointer-events-none bg-grid-pattern-sm" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 opacity-40 train-stripe" />
 
         <Link
-          to="/"
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            fontSize: '1.5rem',
-            fontWeight: 800,
-            color: 'var(--text-primary)',
-            textDecoration: 'none',
-          }}
+          to={prefix + '/'}
+          className="relative z-[2] flex items-center gap-[10px] text-2xl font-extrabold text-text-primary no-underline"
         >
           <TrainLogo />
-          Rail<span style={{ color: 'var(--accent)' }}>Rip</span>
+          Rail<span className="text-accent">Rip</span>
         </Link>
 
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-          }}
-        >
-          <div
-            style={{
-              fontSize: 'clamp(1.8rem, 3vw, 2.8rem)',
-              fontWeight: 900,
-              lineHeight: 1.15,
-              letterSpacing: '-1px',
-              marginBottom: '20px',
-            }}
-          >
-            Get started in
+        <div className="relative z-[2] flex-1 flex flex-col justify-center">
+          <div className="text-[clamp(1.8rem,3vw,2.8rem)] font-black leading-[1.15] tracking-[-1px] mb-5">
+            {t('register.heroTitle1')}
             <br />
-            <span style={{ color: 'var(--accent)', fontStyle: 'italic' }}>minutes.</span>
+            <span className="text-accent italic">{t('register.heroTitle2')}</span>
           </div>
-          <p
-            style={{
-              color: 'var(--text-secondary)',
-              fontSize: '1rem',
-              lineHeight: 1.7,
-              maxWidth: '380px',
-              marginBottom: '36px',
-            }}
-          >
-            Create your free RailRip account and start building
-            anticheat-bypassed cheats today. No card charge until you upgrade
-            — your free tier activates immediately.
+          <p className="text-text-secondary text-base leading-[1.7] max-w-[380px] mb-9">
+            {t('register.heroDesc')}
           </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div className="flex flex-col gap-[14px]">
             {[
-              { icon: '\u26A1', text: '1,000 free API requests per hour, forever' },
-              { icon: '\uD83D\uDCE6', text: 'Full packet stream + input injection on free tier' },
-              { icon: '\uD83D\uDD12', text: "Zero illegitimate software on your users' machines" },
-              { icon: '\uD83D\uDE80', text: 'Scale to standard billing automatically as you grow' },
-            ].map((perk) => (
+              { icon: '\u26A1', text: t('register.perk1') },
+              { icon: '\uD83D\uDCE6', text: t('register.perk2') },
+              { icon: '\uD83D\uDD12', text: t('register.perk3') },
+              { icon: '\uD83D\uDE80', text: t('register.perk4') },
+            ].map((perk, i) => (
               <div
-                key={perk.text}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  fontSize: '0.9rem',
-                  color: 'var(--text-secondary)',
-                }}
+                key={i}
+                className="flex items-center gap-3 text-[0.9rem] text-text-secondary"
               >
-                <div
-                  style={{
-                    width: '32px',
-                    height: '32px',
-                    background: 'rgba(255,107,53,0.1)',
-                    border: '1px solid rgba(255,107,53,0.2)',
-                    borderRadius: '8px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '0.9rem',
-                    flexShrink: 0,
-                  }}
-                >
+                <div className="w-8 h-8 bg-[rgba(255,107,53,0.1)] border border-[rgba(255,107,53,0.2)] rounded-lg flex items-center justify-center text-[0.9rem] shrink-0">
                   {perk.icon}
                 </div>
                 <span>{perk.text}</span>
@@ -391,120 +269,48 @@ export default function RegisterPage() {
           </div>
         </div>
 
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            fontSize: '0.78rem',
-            color: 'var(--text-muted)',
-          }}
-        >
-          Already have an account?{' '}
-          <Link to="/login" style={{ color: 'var(--accent)' }}>
-            Sign in
+        <div className="relative z-[2] text-[0.78rem] text-text-muted">
+          {t('register.alreadyHaveAccount')}{' '}
+          <Link to={prefix + '/login'} className="text-accent">
+            {t('register.signIn')}
           </Link>
         </div>
       </div>
 
       {/* RIGHT PANEL */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '40px',
-          overflowY: 'auto',
-        }}
-      >
-        <div style={{ width: '100%', maxWidth: '440px' }}>
+      <div className="flex items-center justify-center p-10 overflow-y-auto">
+        <div className="w-full max-w-[440px]">
           {!showSuccess && (
             <>
               {/* Step progress */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  marginBottom: '36px',
-                }}
-              >
+              <div className="flex items-center gap-2 mb-9">
                 <div
-                  style={{
-                    width: '28px',
-                    height: '28px',
-                    borderRadius: '50%',
-                    border: `2px solid ${step === 1 ? 'var(--accent)' : 'var(--green)'}`,
-                    background: step === 1 ? 'var(--accent)' : 'var(--green)',
-                    color: '#fff',
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    transition: 'all 0.4s',
-                    boxShadow: step === 1 ? '0 0 12px rgba(255,107,53,0.25)' : 'none',
-                  }}
+                  className={`w-7 h-7 rounded-full text-white text-[0.78rem] font-bold flex items-center justify-center transition-all duration-[400ms] ${step === 1 ? 'border-2 border-accent bg-accent shadow-[0_0_12px_rgba(255,107,53,0.25)]' : 'border-2 border-rr-green bg-rr-green shadow-none'}`}
                 >
                   {step === 1 ? '1' : '\u2713'}
                 </div>
-                <div
-                  style={{
-                    flex: 1,
-                    height: '2px',
-                    background: 'var(--border)',
-                    borderRadius: '1px',
-                    overflow: 'hidden',
-                    position: 'relative',
-                  }}
-                >
+                <div className="flex-1 h-[2px] bg-border rounded-[1px] overflow-hidden relative">
                   <div
-                    style={{
-                      height: '100%',
-                      background: 'var(--accent)',
-                      borderRadius: '1px',
-                      width: step === 2 ? '100%' : '0%',
-                      transition: 'width 0.6s cubic-bezier(0.16,1,0.3,1)',
-                    }}
+                    className="h-full bg-accent rounded-[1px] transition-[width] duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    style={{ width: step === 2 ? '100%' : '0%' }}
                   />
                 </div>
                 <div
-                  style={{
-                    width: '28px',
-                    height: '28px',
-                    borderRadius: '50%',
-                    border: `2px solid ${step === 2 ? 'var(--accent)' : 'var(--border)'}`,
-                    background: step === 2 ? 'var(--accent)' : 'transparent',
-                    color: step === 2 ? '#fff' : 'var(--text-muted)',
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    transition: 'all 0.4s',
-                    boxShadow: step === 2 ? '0 0 12px rgba(255,107,53,0.25)' : 'none',
-                  }}
+                  className={`w-7 h-7 rounded-full text-[0.78rem] font-bold flex items-center justify-center transition-all duration-[400ms] ${step === 2 ? 'border-2 border-accent bg-accent text-white shadow-[0_0_12px_rgba(255,107,53,0.25)]' : 'border-2 border-border bg-transparent text-text-muted shadow-none'}`}
                 >
                   2
                 </div>
-                <span
-                  style={{
-                    fontSize: '0.72rem',
-                    color: 'var(--text-muted)',
-                    marginLeft: '4px',
-                    fontWeight: 500,
-                  }}
-                >
-                  {step === 1 ? 'Account Details' : 'Payment Details'}
+                <span className="text-[0.72rem] text-text-muted ml-1 font-medium">
+                  {step === 1 ? t('register.accountDetails') : t('register.paymentDetails')}
                 </span>
               </div>
 
               {/* Forms viewport */}
-              <div style={{ position: 'relative', overflow: 'hidden' }}>
+              <div className="relative overflow-hidden">
                 {/* STEP 1 */}
                 <div
+                  className="w-full transition-[transform,opacity] duration-[550ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
                   style={{
-                    width: '100%',
-                    transition: 'transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease',
                     opacity: step === 1 ? 1 : 0,
                     transform: step === 1 ? 'translateX(0)' : 'translateX(-110%)',
                     position: step === 1 ? 'relative' : 'absolute',
@@ -513,126 +319,97 @@ export default function RegisterPage() {
                     pointerEvents: step === 1 ? 'auto' : 'none',
                   }}
                 >
-                  <div style={{ marginBottom: '28px' }}>
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        fontSize: '0.78rem',
-                        color: 'var(--accent)',
-                        fontWeight: 600,
-                        marginBottom: '8px',
-                      }}
-                    >
-                      {'\uD83D\uDE82'} Step 1 of 2
+                  <div className="mb-7">
+                    <div className="inline-flex items-center gap-[6px] text-[0.78rem] text-accent font-semibold mb-2">
+                      {'\uD83D\uDE82'} {t('register.step1of2')}
                     </div>
-                    <h1
-                      style={{
-                        fontSize: '1.6rem',
-                        fontWeight: 800,
-                        letterSpacing: '-0.5px',
-                        marginBottom: '6px',
-                      }}
-                    >
-                      Create your account
+                    <h1 className="text-[1.6rem] font-extrabold tracking-[-0.5px] mb-[6px]">
+                      {t('register.createAccount')}
                     </h1>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                      Start your free trial — no charge required to get started.
+                    <p className="text-[0.9rem] text-text-secondary leading-[1.6]">
+                      {t('register.step1Desc')}
                     </p>
                   </div>
 
                   {/* Email */}
-                  <div style={{ marginBottom: '18px' }}>
-                    <label htmlFor="reg-email" style={labelStyle}>
-                      Email address
+                  <div className="mb-[18px]">
+                    <label htmlFor="reg-email" className="block text-[0.83rem] font-semibold text-text-secondary mb-[7px] tracking-[0.2px]">
+                      {t('register.emailLabel')}
                     </label>
                     <input
                       type="email"
                       id="reg-email"
-                      placeholder="you@example.com"
+                      placeholder={t('register.emailPlaceholder')}
                       autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      style={inputStyle(emailError)}
+                      className={inputCls(emailError)}
                     />
                     {emailError && (
-                      <div style={errorTextStyle}>Please enter a valid email address.</div>
+                      <div className="text-[0.75rem] text-rr-red mt-[5px]">{t('register.emailError')}</div>
                     )}
                   </div>
 
                   {/* Password */}
-                  <div style={{ marginBottom: '18px' }}>
-                    <label htmlFor="reg-password" style={labelStyle}>
-                      Password
+                  <div className="mb-[18px]">
+                    <label htmlFor="reg-password" className="block text-[0.83rem] font-semibold text-text-secondary mb-[7px] tracking-[0.2px]">
+                      {t('register.passwordLabel')}
                     </label>
                     <input
                       type="password"
                       id="reg-password"
-                      placeholder="At least 8 characters"
+                      placeholder={t('register.passwordPlaceholder')}
                       autoComplete="new-password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      style={inputStyle(passwordError)}
+                      className={inputCls(passwordError)}
                     />
                     {/* Strength meter */}
-                    <div style={{ marginTop: '8px', display: 'flex', gap: '4px' }}>
+                    <div className="mt-2 flex gap-1">
                       {[0, 1, 2, 3].map((i) => (
                         <div
                           key={i}
+                          className="flex-1 h-[3px] rounded-[2px] transition-[background] duration-300"
                           style={{
-                            flex: 1,
-                            height: '3px',
-                            borderRadius: '2px',
                             background: i < pwStrength ? barColor(pwStrength) : 'var(--border)',
-                            transition: 'background 0.3s',
                           }}
                         />
                       ))}
                     </div>
                     {passwordError && (
-                      <div style={errorTextStyle}>Password must be at least 8 characters.</div>
+                      <div className="text-[0.75rem] text-rr-red mt-[5px]">{t('register.passwordError')}</div>
                     )}
                   </div>
 
                   {/* User count */}
-                  <div style={{ marginBottom: '18px' }}>
-                    <label htmlFor="reg-usercount" style={labelStyle}>
-                      Expected active user count
+                  <div className="mb-[18px]">
+                    <label htmlFor="reg-usercount" className="block text-[0.83rem] font-semibold text-text-secondary mb-[7px] tracking-[0.2px]">
+                      {t('register.userCountLabel')}
                     </label>
                     <select
                       id="reg-usercount"
                       value={userCount}
                       onChange={(e) => setUserCount(e.target.value)}
+                      className={`${inputCls(userCountError)} cursor-pointer bg-no-repeat bg-[right_14px_center]`}
                       style={{
-                        ...inputStyle(userCountError),
                         backgroundImage:
                           "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23666680' stroke-width='1.5'/%3E%3C/svg%3E\")",
-                        backgroundRepeat: 'no-repeat',
-                        backgroundPosition: 'right 14px center',
-                        cursor: 'pointer',
                       }}
                     >
                       <option value="" disabled>
-                        Select expected users...
+                        {t('register.userCountPlaceholder')}
                       </option>
-                      <option value="1-10">1 - 10 users (hobby / testing)</option>
-                      <option value="10-100">10 - 100 users (small release)</option>
-                      <option value="100-1000">100 - 1,000 users (growing product)</option>
-                      <option value="1000-10000">1,000 - 10,000 users (large deployment)</option>
-                      <option value="10000+">10,000+ users (enterprise)</option>
+                      <option value="1-10">{t('register.userCountOption1')}</option>
+                      <option value="10-100">{t('register.userCountOption2')}</option>
+                      <option value="100-1000">{t('register.userCountOption3')}</option>
+                      <option value="1000-10000">{t('register.userCountOption4')}</option>
+                      <option value="10000+">{t('register.userCountOption5')}</option>
                     </select>
-                    <div
-                      style={{
-                        fontSize: '0.75rem',
-                        color: 'var(--text-muted)',
-                        marginTop: '5px',
-                      }}
-                    >
-                      Helps us allocate cloud resources for your sessions.
+                    <div className="text-[0.75rem] text-text-muted mt-[5px]">
+                      {t('register.userCountHelp')}
                     </div>
                     {userCountError && (
-                      <div style={errorTextStyle}>Please select an expected user count.</div>
+                      <div className="text-[0.75rem] text-rr-red mt-[5px]">{t('register.userCountError')}</div>
                     )}
                   </div>
 
@@ -641,7 +418,7 @@ export default function RegisterPage() {
                     id="clerk-captcha"
                     data-cl-theme="dark"
                     data-cl-size="flexible"
-                    style={{ marginTop: '8px' }}
+                    className="mt-2"
                   />
 
                   {/* Continue button */}
@@ -649,66 +426,29 @@ export default function RegisterPage() {
                     type="button"
                     onClick={submitStep1}
                     disabled={step1Loading}
-                    style={{
-                      width: '100%',
-                      padding: '14px 0',
-                      background: 'var(--accent)',
-                      color: '#fff',
-                      border: 'none',
-                      borderRadius: '12px',
-                      fontSize: '0.95rem',
-                      fontWeight: 700,
-                      fontFamily: 'inherit',
-                      cursor: step1Loading ? 'not-allowed' : 'pointer',
-                      transition: 'background 0.2s, transform 0.15s, box-shadow 0.2s',
-                      boxShadow: '0 4px 20px rgba(255,107,53,0.25)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      marginTop: '24px',
-                      opacity: step1Loading ? 0.7 : 1,
-                      pointerEvents: step1Loading ? 'none' : 'auto',
-                    }}
+                    className={`w-full py-[14px] bg-accent text-white border-none rounded-xl text-[0.95rem] font-bold font-sans transition-[background,transform,box-shadow] duration-200 shadow-[0_4px_20px_rgba(255,107,53,0.25)] flex items-center justify-center gap-2 mt-6 ${step1Loading ? 'cursor-not-allowed opacity-70 pointer-events-none' : 'cursor-pointer opacity-100'}`}
                   >
                     {step1Loading ? (
-                      <div
-                        style={{
-                          width: '16px',
-                          height: '16px',
-                          border: '2px solid rgba(255,255,255,0.3)',
-                          borderTopColor: '#fff',
-                          borderRadius: '50%',
-                          animation: 'spin 0.7s linear infinite',
-                        }}
-                      />
+                      <div className="w-4 h-4 border-2 border-[rgba(255,255,255,0.3)] border-t-white rounded-full animate-[spin_0.7s_linear_infinite]" />
                     ) : (
-                      <span>Continue &rarr;</span>
+                      <span>{t('register.continue')}</span>
                     )}
                   </button>
 
                   {step1ServerError && (
-                    <div style={{ ...errorTextStyle, marginTop: '10px' }}>
+                    <div className="text-[0.75rem] text-rr-red mt-[10px]">
                       {step1ServerError}
                     </div>
                   )}
 
-                  <p
-                    style={{
-                      textAlign: 'center',
-                      fontSize: '0.75rem',
-                      color: 'var(--text-muted)',
-                      marginTop: '16px',
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    By continuing you agree to our{' '}
-                    <Link to="/tos" style={{ color: 'var(--accent)', textDecoration: 'none' }}>
-                      Terms of Service
+                  <p className="text-center text-[0.75rem] text-text-muted mt-4 leading-[1.5]">
+                    {t('register.agreeTerms')}{' '}
+                    <Link to={prefix + '/tos'} className="text-accent no-underline">
+                      {t('register.termsOfService')}
                     </Link>{' '}
-                    and{' '}
-                    <Link to="/privacy" style={{ color: 'var(--accent)', textDecoration: 'none' }}>
-                      Privacy Policy
+                    {t('register.and')}{' '}
+                    <Link to={prefix + '/privacy'} className="text-accent no-underline">
+                      {t('register.privacyPolicy')}
                     </Link>
                     .
                   </p>
@@ -716,9 +456,8 @@ export default function RegisterPage() {
 
                 {/* STEP 2 */}
                 <div
+                  className="w-full transition-[transform,opacity] duration-[550ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
                   style={{
-                    width: '100%',
-                    transition: 'transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease',
                     opacity: step === 2 ? 1 : 0,
                     transform: step === 2 ? 'translateX(0)' : 'translateX(110%)',
                     position: step === 2 ? 'relative' : 'absolute',
@@ -727,96 +466,38 @@ export default function RegisterPage() {
                     pointerEvents: step === 2 ? 'auto' : 'none',
                   }}
                 >
-                  <div style={{ marginBottom: '28px' }}>
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        fontSize: '0.78rem',
-                        color: 'var(--accent)',
-                        fontWeight: 600,
-                        marginBottom: '8px',
-                      }}
-                    >
-                      {'\uD83D\uDCB3'} Step 2 of 2
+                  <div className="mb-7">
+                    <div className="inline-flex items-center gap-[6px] text-[0.78rem] text-accent font-semibold mb-2">
+                      {'\uD83D\uDCB3'} {t('register.step2of2')}
                     </div>
-                    <h1
-                      style={{
-                        fontSize: '1.6rem',
-                        fontWeight: 800,
-                        letterSpacing: '-0.5px',
-                        marginBottom: '6px',
-                      }}
-                    >
-                      Activate free trial
+                    <h1 className="text-[1.6rem] font-extrabold tracking-[-0.5px] mb-[6px]">
+                      {t('register.activateTrial')}
                     </h1>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                      Your card is saved for future billing. You won't be charged today.
+                    <p className="text-[0.9rem] text-text-secondary leading-[1.6]">
+                      {t('register.step2Desc')}
                     </p>
                   </div>
 
                   {/* Trial banner */}
-                  <div
-                    style={{
-                      background: 'rgba(74,222,128,0.06)',
-                      border: '1px solid rgba(74,222,128,0.2)',
-                      borderRadius: '10px',
-                      padding: '14px 18px',
-                      marginBottom: '22px',
-                      display: 'flex',
-                      gap: '12px',
-                      alignItems: 'flex-start',
-                    }}
-                  >
-                    <div style={{ fontSize: '1.1rem', flexShrink: 0, paddingTop: '1px' }}>
+                  <div className="bg-[rgba(74,222,128,0.06)] border border-[rgba(74,222,128,0.2)] rounded-[10px] px-[18px] py-[14px] mb-[22px] flex gap-3 items-start">
+                    <div className="text-[1.1rem] shrink-0 pt-[1px]">
                       {'\u2705'}
                     </div>
-                    <div style={{ flex: 1 }}>
-                      <div
-                        style={{
-                          fontSize: '0.85rem',
-                          fontWeight: 700,
-                          color: 'var(--green)',
-                          marginBottom: '3px',
-                        }}
-                      >
-                        Free trial — no charge today
+                    <div className="flex-1">
+                      <div className="text-[0.85rem] font-bold text-rr-green mb-[3px]">
+                        {t('register.trialBannerTitle')}
                       </div>
-                      <div
-                        style={{
-                          fontSize: '0.8rem',
-                          color: 'var(--text-secondary)',
-                          lineHeight: 1.5,
-                        }}
-                      >
-                        You get full access for free during your trial. After the trial, Standard
-                        plan is {'\u20AC'}5 per user / month.
+                      <div className="text-[0.8rem] text-text-secondary leading-[1.5]">
+                        {t('register.trialBannerDesc')}
                       </div>
-                      <div
-                        style={{
-                          fontSize: '0.72rem',
-                          color: 'var(--text-muted)',
-                          marginTop: '5px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                        }}
-                      >
-                        {'\uD83D\uDD12'} Secured with 256-bit TLS encryption
+                      <div className="text-[0.72rem] text-text-muted mt-[5px] flex items-center gap-1">
+                        {'\uD83D\uDD12'} {t('register.trialBannerSecure')}
                       </div>
                     </div>
                   </div>
 
                   {/* Card logos */}
-                  <div
-                    style={{
-                      display: 'flex',
-                      gap: '8px',
-                      marginBottom: '16px',
-                      alignItems: 'center',
-                    }}
-                  >
+                  <div className="flex gap-2 mb-4 items-center">
                     {[
                       { label: 'VISA', color: '#1a1fe8' },
                       { label: 'MC', color: '#eb001b' },
@@ -824,63 +505,45 @@ export default function RegisterPage() {
                     ].map((c) => (
                       <div
                         key={c.label}
-                        style={{
-                          height: '24px',
-                          padding: '2px 8px',
-                          background: '#fff',
-                          border: '1px solid var(--border)',
-                          borderRadius: '5px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontSize: '0.7rem',
-                          color: c.color,
-                          fontWeight: 700,
-                          letterSpacing: '0.5px',
-                        }}
+                        className="h-6 px-2 py-[2px] bg-white border border-border rounded-[5px] flex items-center justify-center text-[0.7rem] font-bold tracking-[0.5px]"
+                        style={{ color: c.color }}
                       >
                         {c.label}
                       </div>
                     ))}
-                    <span
-                      style={{
-                        fontSize: '0.72rem',
-                        color: 'var(--text-muted)',
-                        marginLeft: '4px',
-                      }}
-                    >
-                      Debit cards accepted
+                    <span className="text-[0.72rem] text-text-muted ml-1">
+                      {t('register.debitAccepted')}
                     </span>
                   </div>
 
                   {/* Cardholder name */}
-                  <div style={{ marginBottom: '18px' }}>
-                    <label htmlFor="reg-cardname" style={labelStyle}>
-                      Cardholder name
+                  <div className="mb-[18px]">
+                    <label htmlFor="reg-cardname" className="block text-[0.83rem] font-semibold text-text-secondary mb-[7px] tracking-[0.2px]">
+                      {t('register.cardholderName')}
                     </label>
                     <input
                       type="text"
                       id="reg-cardname"
-                      placeholder="Name as on card"
+                      placeholder={t('register.cardholderPlaceholder')}
                       autoComplete="cc-name"
                       value={cardName}
                       onChange={(e) => setCardName(e.target.value)}
-                      style={inputStyle(cardNameError)}
+                      className={inputCls(cardNameError)}
                     />
                     {cardNameError && (
-                      <div style={errorTextStyle}>Please enter the cardholder name.</div>
+                      <div className="text-[0.75rem] text-rr-red mt-[5px]">{t('register.cardholderError')}</div>
                     )}
                   </div>
 
                   {/* Card number */}
-                  <div style={{ marginBottom: '18px' }}>
-                    <label htmlFor="reg-cardnum" style={labelStyle}>
-                      Card number
+                  <div className="mb-[18px]">
+                    <label htmlFor="reg-cardnum" className="block text-[0.83rem] font-semibold text-text-secondary mb-[7px] tracking-[0.2px]">
+                      {t('register.cardNumber')}
                     </label>
                     <input
                       type="text"
                       id="reg-cardnum"
-                      placeholder="1234 5678 9012 3456"
+                      placeholder={t('register.cardNumberPlaceholder')}
                       maxLength={19}
                       autoComplete="cc-number"
                       inputMode="numeric"
@@ -888,29 +551,23 @@ export default function RegisterPage() {
                       onChange={(e: ChangeEvent<HTMLInputElement>) =>
                         setCardNum(formatCardNumber(e.target.value))
                       }
-                      style={inputStyle(cardNumError)}
+                      className={inputCls(cardNumError)}
                     />
                     {cardNumError && (
-                      <div style={errorTextStyle}>Please enter a valid 16-digit card number.</div>
+                      <div className="text-[0.75rem] text-rr-red mt-[5px]">{t('register.cardNumberError')}</div>
                     )}
                   </div>
 
                   {/* Expiry + CVC */}
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: '1fr 1fr',
-                      gap: '14px',
-                    }}
-                  >
-                    <div style={{ marginBottom: '18px' }}>
-                      <label htmlFor="reg-cardexp" style={labelStyle}>
-                        Expiry
+                  <div className="grid grid-cols-2 gap-[14px]">
+                    <div className="mb-[18px]">
+                      <label htmlFor="reg-cardexp" className="block text-[0.83rem] font-semibold text-text-secondary mb-[7px] tracking-[0.2px]">
+                        {t('register.expiry')}
                       </label>
                       <input
                         type="text"
                         id="reg-cardexp"
-                        placeholder="MM / YY"
+                        placeholder={t('register.expiryPlaceholder')}
                         maxLength={7}
                         autoComplete="cc-exp"
                         inputMode="numeric"
@@ -918,15 +575,15 @@ export default function RegisterPage() {
                         onChange={(e: ChangeEvent<HTMLInputElement>) =>
                           setCardExp(formatExpiry(e.target.value))
                         }
-                        style={inputStyle(cardExpError)}
+                        className={inputCls(cardExpError)}
                       />
                       {cardExpError && (
-                        <div style={errorTextStyle}>Invalid expiry date.</div>
+                        <div className="text-[0.75rem] text-rr-red mt-[5px]">{t('register.expiryError')}</div>
                       )}
                     </div>
-                    <div style={{ marginBottom: '18px' }}>
-                      <label htmlFor="reg-cardcvc" style={labelStyle}>
-                        CVC
+                    <div className="mb-[18px]">
+                      <label htmlFor="reg-cardcvc" className="block text-[0.83rem] font-semibold text-text-secondary mb-[7px] tracking-[0.2px]">
+                        {t('register.cvc')}
                       </label>
                       <input
                         type="text"
@@ -939,10 +596,10 @@ export default function RegisterPage() {
                         onChange={(e: ChangeEvent<HTMLInputElement>) =>
                           setCardCvc(e.target.value.replace(/\D/g, '').substring(0, 4))
                         }
-                        style={inputStyle(cardCvcError)}
+                        className={inputCls(cardCvcError)}
                       />
                       {cardCvcError && (
-                        <div style={errorTextStyle}>Invalid CVC.</div>
+                        <div className="text-[0.75rem] text-rr-red mt-[5px]">{t('register.cvcError')}</div>
                       )}
                     </div>
                   </div>
@@ -952,55 +609,17 @@ export default function RegisterPage() {
                     type="button"
                     onClick={submitStep2}
                     disabled={step2Loading}
-                    style={{
-                      width: '100%',
-                      padding: '14px 0',
-                      background: 'var(--accent)',
-                      color: '#fff',
-                      border: 'none',
-                      borderRadius: '12px',
-                      fontSize: '0.95rem',
-                      fontWeight: 700,
-                      fontFamily: 'inherit',
-                      cursor: step2Loading ? 'not-allowed' : 'pointer',
-                      transition: 'background 0.2s, transform 0.15s, box-shadow 0.2s',
-                      boxShadow: '0 4px 20px rgba(255,107,53,0.25)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      marginTop: '24px',
-                      opacity: step2Loading ? 0.7 : 1,
-                      pointerEvents: step2Loading ? 'none' : 'auto',
-                    }}
+                    className={`w-full py-[14px] bg-accent text-white border-none rounded-xl text-[0.95rem] font-bold font-sans transition-[background,transform,box-shadow] duration-200 shadow-[0_4px_20px_rgba(255,107,53,0.25)] flex items-center justify-center gap-2 mt-6 ${step2Loading ? 'cursor-not-allowed opacity-70 pointer-events-none' : 'cursor-pointer opacity-100'}`}
                   >
                     {step2Loading ? (
-                      <div
-                        style={{
-                          width: '16px',
-                          height: '16px',
-                          border: '2px solid rgba(255,255,255,0.3)',
-                          borderTopColor: '#fff',
-                          borderRadius: '50%',
-                          animation: 'spin 0.7s linear infinite',
-                        }}
-                      />
+                      <div className="w-4 h-4 border-2 border-[rgba(255,255,255,0.3)] border-t-white rounded-full animate-[spin_0.7s_linear_infinite]" />
                     ) : (
-                      <span>Register &amp; activate free trial</span>
+                      <span>{t('register.registerButton')}</span>
                     )}
                   </button>
 
-                  <p
-                    style={{
-                      textAlign: 'center',
-                      fontSize: '0.75rem',
-                      color: 'var(--text-muted)',
-                      marginTop: '16px',
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    We're in market research. No payment will be taken — we're collecting
-                    payment intent only, not storing card details.
+                  <p className="text-center text-[0.75rem] text-text-muted mt-4 leading-[1.5]">
+                    {t('register.step2Note')}
                   </p>
                 </div>
               </div>
@@ -1009,62 +628,18 @@ export default function RegisterPage() {
 
           {/* Success overlay */}
           {showSuccess && (
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textAlign: 'center',
-                padding: '40px 24px',
-              }}
-            >
-              <div
-                style={{
-                  width: '72px',
-                  height: '72px',
-                  background: 'rgba(74,222,128,0.1)',
-                  border: '2px solid var(--green)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '2rem',
-                  marginBottom: '24px',
-                  animation: 'popIn 0.5s cubic-bezier(0.16,1,0.3,1)',
-                }}
-              >
+            <div className="flex flex-col items-center justify-center text-center px-6 py-10">
+              <div className="w-[72px] h-[72px] bg-[rgba(74,222,128,0.1)] border-2 border-rr-green rounded-full flex items-center justify-center text-[2rem] mb-6 animate-[popIn_0.5s_cubic-bezier(0.16,1,0.3,1)]">
                 {'\u2713'}
               </div>
-              <h2
-                style={{
-                  fontSize: '1.5rem',
-                  fontWeight: 800,
-                  marginBottom: '10px',
-                }}
-              >
-                You're on the waiting list.
+              <h2 className="text-2xl font-extrabold mb-[10px]">
+                {t('register.successTitle')}
               </h2>
-              <p
-                style={{
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.95rem',
-                  lineHeight: 1.7,
-                  maxWidth: '340px',
-                }}
-              >
-                We're being selective about who we let in. You've been added to
-                our waiting list — monitor your email for an update from us.
+              <p className="text-text-secondary text-[0.95rem] leading-[1.7] max-w-[340px]">
+                {t('register.successDesc')}
               </p>
-              <p
-                style={{
-                  marginTop: '12px',
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.85rem',
-                }}
-              >
-                No payment was taken. We only recorded your intent — your card
-                details have not been stored.
+              <p className="mt-3 text-text-secondary text-[0.85rem]">
+                {t('register.successNote')}
               </p>
             </div>
           )}

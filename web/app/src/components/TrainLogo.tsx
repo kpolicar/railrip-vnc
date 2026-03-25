@@ -10,7 +10,7 @@ export default function TrainLogo({ size = 22 }: { size?: number }) {
       strokeWidth="2.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      style={{ display: 'inline-block', verticalAlign: 'middle', flexShrink: 0, position: 'relative', top: '-2px' }}
+      className="inline-block align-middle shrink-0 relative top-[-2px]"
     >
       <line x1="2" y1="54" x2="62" y2="54" strokeDasharray="6 6">
         <animate attributeName="stroke-dashoffset" from="0" to="12" dur="0.4s" repeatCount="indefinite" />

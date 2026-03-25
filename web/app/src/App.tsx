@@ -1,7 +1,9 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom'
 import { ClerkProvider } from '@clerk/clerk-react'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import './i18n'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
@@ -19,17 +21,41 @@ function ScrollToTop() {
   return null
 }
 
+function LocaleLayout({ locale }: { locale: 'en' | 'ru' }) {
+  const { i18n } = useTranslation()
+  useEffect(() => {
+    if (i18n.language !== locale) {
+      i18n.changeLanguage(locale)
+    }
+    document.documentElement.lang = locale
+  }, [locale, i18n])
+  return <Outlet />
+}
+
 function AppRoutes() {
   return (
     <>
       <ScrollToTop />
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/tos" element={<TosPage />} />
-        <Route path="/privacy" element={<PrivacyPage />} />
-        <Route path="/docs" element={<DocsPage />} />
+        {/* English routes */}
+        <Route element={<LocaleLayout locale="en" />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/tos" element={<TosPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/docs" element={<DocsPage />} />
+        </Route>
+
+        {/* Russian routes */}
+        <Route element={<LocaleLayout locale="ru" />}>
+          <Route path="/ru" element={<HomePage />} />
+          <Route path="/ru/login" element={<LoginPage />} />
+          <Route path="/ru/register" element={<RegisterPage />} />
+          <Route path="/ru/tos" element={<TosPage />} />
+          <Route path="/ru/privacy" element={<PrivacyPage />} />
+          <Route path="/ru/docs" element={<DocsPage />} />
+        </Route>
       </Routes>
     </>
   )

@@ -1,268 +1,154 @@
+import { useTranslation } from 'react-i18next'
 import ScrollReveal from '../ScrollReveal'
 
-const styles = {
-  bgSecondary: {
-    background: 'var(--bg-secondary)',
-  } as React.CSSProperties,
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '48px',
-    marginTop: '48px',
-    alignItems: 'start',
-  } as React.CSSProperties,
-  diagramWrap: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '0',
-  } as React.CSSProperties,
-  diagramBox: {
-    padding: '18px 28px',
-    borderRadius: '12px',
-    background: 'var(--bg-card)',
-    border: '1.5px solid var(--border)',
-    textAlign: 'center',
-    fontWeight: 700,
-    fontSize: '0.9rem',
-    color: 'var(--text-primary)',
-    width: '100%',
-    maxWidth: '260px',
-  } as React.CSSProperties,
-  userBox: {
-    borderColor: 'var(--green)',
-    boxShadow: '0 0 20px rgba(74,222,128,0.1)',
-  } as React.CSSProperties,
-  cloudBox: {
-    borderColor: 'var(--accent)',
-    boxShadow: '0 0 20px rgba(255,107,53,0.1)',
-  } as React.CSSProperties,
-  gameBox: {
-    borderColor: 'var(--blue)',
-    boxShadow: '0 0 20px rgba(96,165,250,0.1)',
-  } as React.CSSProperties,
-  arrow: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    gap: '2px',
-    padding: '8px 0',
-    color: 'var(--text-muted)',
-    fontSize: '0.72rem',
-    fontWeight: 600,
-    letterSpacing: '0.5px',
-    textTransform: 'uppercase',
-  } as React.CSSProperties,
-  arrowIcon: {
-    fontSize: '1.2rem',
-    color: 'var(--text-muted)',
-    lineHeight: 1,
-  } as React.CSSProperties,
-  featureGrid: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '16px',
-    marginTop: '28px',
-  } as React.CSSProperties,
-  featureCard: {
-    background: 'var(--bg-card)',
-    border: '1px solid var(--border)',
-    borderRadius: '12px',
-    padding: '20px',
-  } as React.CSSProperties,
-  featureIcon: {
-    fontSize: '1.3rem',
-    marginBottom: '10px',
-    color: 'var(--accent)',
-  } as React.CSSProperties,
-  featureTitle: {
-    fontWeight: 700,
-    fontSize: '0.9rem',
-    color: 'var(--text-primary)',
-    marginBottom: '6px',
-  } as React.CSSProperties,
-  featureDesc: {
-    fontSize: '0.78rem',
-    color: 'var(--text-muted)',
-    lineHeight: 1.5,
-  } as React.CSSProperties,
-  subtitle: {
-    fontSize: '1.1rem',
-    color: 'var(--text-secondary)',
-    maxWidth: '600px',
-    lineHeight: 1.7,
-  } as React.CSSProperties,
-  boxSub: {
-    fontSize: '0.72rem',
-    color: 'var(--text-muted)',
-    fontWeight: 400,
-    marginTop: '4px',
-  } as React.CSSProperties,
-  bibWrap: {
-    marginTop: '18px',
-    fontSize: '0.85rem',
-    color: 'var(--text-secondary)',
-    lineHeight: 1.7,
-  } as React.CSSProperties,
-  bibLabel: {
-    marginBottom: '6px',
-  } as React.CSSProperties,
-  bibLink: {
-    display: 'block',
-    maxWidth: '520px',
-    background: 'var(--bg-card)',
-    border: '1px solid var(--border)',
-    borderRadius: '10px',
-    padding: '14px 18px',
-    fontFamily: "'JetBrains Mono', monospace",
-    fontSize: '0.78rem',
-    color: 'var(--text-secondary)',
-    lineHeight: 1.8,
-    transition: 'border-color 0.3s',
-    textDecoration: 'none',
-  } as React.CSSProperties,
-}
-
-const features = [
-  {
-    icon: 'fas fa-satellite-dish',
-    title: 'Traffic Rerouting',
-    desc: 'Automatic VPN tunneling and network rerouting for seamless packet flow.',
-  },
-  {
-    icon: 'fas fa-box-open',
-    title: 'Packet Management',
-    desc: 'Intercept, inspect, and manipulate game network packets in real time.',
-  },
-  {
-    icon: 'fas fa-mouse',
-    title: 'Input Injection',
-    desc: 'Mouse & keyboard input manipulation sent back to the user\'s game client.',
-  },
-  {
-    icon: 'fas fa-video',
-    title: 'Video Streaming',
-    desc: 'Receive the game\'s video stream for computer vision and analysis.',
-  },
-]
-
 export default function ResultSection() {
+  const { t } = useTranslation()
+
+  const features = [
+    {
+      icon: 'fas fa-satellite-dish',
+      title: t('result.featureTrafficTitle'),
+      desc: t('result.featureTrafficDesc'),
+    },
+    {
+      icon: 'fas fa-box-open',
+      title: t('result.featurePacketTitle'),
+      desc: t('result.featurePacketDesc'),
+    },
+    {
+      icon: 'fas fa-mouse',
+      title: t('result.featureInputTitle'),
+      desc: t('result.featureInputDesc'),
+    },
+    {
+      icon: 'fas fa-video',
+      title: t('result.featureVideoTitle'),
+      desc: t('result.featureVideoDesc'),
+    },
+  ]
+
   return (
     <section className="section" id="result">
       <div className="container">
         <ScrollReveal>
-          <p className="section-label">The Result</p>
+          <p className="section-label">{t('result.label')}</p>
           <h2 className="section-title">
-            Zero footprint. <span className="highlight">Full control.</span>
+            {t('result.title')} <span className="highlight">{t('result.titleHighlight')}</span>
           </h2>
-          <p style={styles.subtitle}>
-            The end user never runs any illegitimate software on their machine.
-            All cheat logic executes in our cloud — completely invisible to any anticheat.
+          <p className="text-[1.1rem] text-text-secondary max-w-[600px] leading-[1.7]">
+            {t('result.subtitle')}
           </p>
-          <div style={styles.bibWrap}>
-            <p style={styles.bibLabel}>
-              <i className="fas fa-graduation-cap" style={{ color: 'var(--accent)', marginRight: '6px' }} />
-              Backed by academic research:
+          <div className="mt-[18px] text-[0.85rem] text-text-secondary leading-[1.7]">
+            <p className="mb-1.5">
+              <i className="fas fa-graduation-cap text-accent mr-1.5" />
+              {t('result.backedByResearch')}
             </p>
             <a
               href="https://repozitorij.upr.si/IzpisGradiva.php?id=18642"
               target="_blank"
               rel="noopener noreferrer"
-              style={styles.bibLink}
+              className="block max-w-[520px] bg-bg-card border border-border rounded-[10px] p-[14px_18px] font-mono text-[0.78rem] text-text-secondary leading-[1.8] transition-[border-color] duration-300 no-underline"
             >
-              <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Poličar, K. J.</span> (2022).{' '}
-              <span style={{ fontStyle: 'italic', color: 'var(--accent)' }}>
-                Exploiting third-party software to bypass anti-cheat detection systems through network-driven development.
+              <span className="text-text-primary font-semibold">{t('result.bibAuthor')}</span> {t('result.bibYear')}{' '}
+              <span className="italic text-accent">
+                {t('result.bibTitle')}
               </span>
               <br />
-              Diploma thesis. University of Primorska, FAMNIT, Koper.
+              {t('result.bibSource')}
             </a>
           </div>
         </ScrollReveal>
 
-        <div style={styles.grid}>
+        <div className="grid grid-cols-2 gap-12 mt-12 items-start">
           <ScrollReveal direction="left">
-            <div style={styles.diagramWrap}>
+            <div className="bg-bg-card border border-border rounded-2xl p-8 flex flex-col items-center gap-0">
               {/* User's Machine */}
               <div
-                className="diagram-box user-box"
-                style={{ ...styles.diagramBox, ...styles.userBox }}
+                className="diagram-box user-box p-[18px_28px] rounded-xl bg-bg-card border-[1.5px] border-rr-green text-center font-bold text-[0.9rem] text-text-primary w-full max-w-[260px] shadow-[0_0_20px_rgba(74,222,128,0.1)]"
               >
-                <i className="fas fa-desktop" style={{ marginRight: '6px' }} />
-                User's Machine
-                <div style={styles.boxSub}>Game client + TightVNC server + EasyAntiCheat</div>
+                <i className="fas fa-desktop mr-1.5" />
+                {t('result.userMachine')}
+                <div className="text-[0.72rem] text-text-muted font-normal mt-1">{t('result.userMachineSub')}</div>
               </div>
 
-              {/* Arrow down: VPN tunnel */}
-              <div className="diagram-arrow-bi" style={styles.arrow}>
-                <span style={styles.arrowIcon}>{'\u2195'}</span>
-                <span>VPN tunnel + VNC input</span>
+              {/* Arrow: VPN tunnel */}
+              <div className="relative py-3 flex flex-col items-center">
+                <svg width="16" height="56" viewBox="0 0 16 56">
+                  <defs>
+                    <linearGradient id="arrowGrad1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#4ade80" />
+                      <stop offset="100%" stopColor="#ff6b35" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="7.5" y="8" width="1" height="40" fill="url(#arrowGrad1)" />
+                  <polygon points="5,10 8,3 11,10" fill="#4ade80" />
+                  <polygon points="5,46 8,53 11,46" fill="#ff6b35" />
+                </svg>
+                <span className="absolute left-[calc(50%+16px)] top-1/2 -translate-y-1/2 text-[0.5rem] font-semibold uppercase tracking-[0.5px] text-text-muted whitespace-nowrap">{t('result.vpnTunnel')}</span>
               </div>
 
               {/* RailRip Cloud */}
               <div
-                className="diagram-box cloud-box"
-                style={{ ...styles.diagramBox, ...styles.cloudBox }}
+                className="diagram-box cloud-box p-[18px_28px] rounded-xl bg-bg-card border-[1.5px] border-accent text-center font-bold text-[0.9rem] text-text-primary w-full max-w-[260px] shadow-[0_0_20px_rgba(255,107,53,0.1)]"
               >
-                <i className="fas fa-cloud" style={{ marginRight: '6px', color: 'var(--accent)' }} />
-                <span style={{ color: 'var(--accent)' }}>RailRip</span> Cloud
-                <div style={styles.boxSub}>Your cheat software + packet sniffer + TightVNC client</div>
+                <i className="fas fa-cloud mr-1.5 text-accent" />
+                <span className="text-accent">RailRip</span> {t('result.railripCloud')}
+                <div className="text-[0.72rem] text-text-muted font-normal mt-1">{t('result.railripCloudSub')}</div>
               </div>
 
-              {/* Arrow down: Game traffic */}
-              <div className="diagram-arrow-bi" style={styles.arrow}>
-                <span style={styles.arrowIcon}>{'\u2195'}</span>
-                <span>Game traffic (rerouted)</span>
+              {/* Arrow: Game traffic */}
+              <div className="relative py-3 flex flex-col items-center">
+                <svg width="16" height="56" viewBox="0 0 16 56">
+                  <defs>
+                    <linearGradient id="arrowGrad2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#ff6b35" />
+                      <stop offset="100%" stopColor="#60a5fa" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="7.5" y="8" width="1" height="40" fill="url(#arrowGrad2)" />
+                  <polygon points="5,10 8,3 11,10" fill="#ff6b35" />
+                  <polygon points="5,46 8,53 11,46" fill="#60a5fa" />
+                </svg>
+                <span className="absolute left-[calc(50%+16px)] top-1/2 -translate-y-1/2 text-[0.5rem] font-semibold uppercase tracking-[0.5px] text-text-muted whitespace-nowrap">{t('result.gameTraffic')}</span>
               </div>
 
               {/* Game Server */}
               <div
-                className="diagram-box game-box"
-                style={{ ...styles.diagramBox, ...styles.gameBox }}
+                className="diagram-box game-box p-[18px_28px] rounded-xl bg-bg-card border-[1.5px] border-rr-blue text-center font-bold text-[0.9rem] text-text-primary w-full max-w-[260px] shadow-[0_0_20px_rgba(96,165,250,0.1)]"
               >
-                <i className="fas fa-globe" style={{ marginRight: '6px' }} />
-                Game Server
-                <div style={styles.boxSub}>All traffic passes through RailRip — fully transparent</div>
+                <i className="fas fa-globe mr-1.5" />
+                {t('result.gameServer')}
+                <div className="text-[0.72rem] text-text-muted font-normal mt-1">{t('result.gameServerSub')}</div>
               </div>
             </div>
           </ScrollReveal>
 
           <ScrollReveal direction="right">
-            <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '16px' }}>
-              We handle the hard parts
+            <h3 className="text-[1.3rem] font-bold mb-4">
+              {t('result.weHandleHardParts')}
             </h3>
             <p
-              style={{
-                fontSize: '1rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.8,
-                marginBottom: '24px',
-              }}
+              className="text-base text-text-secondary leading-[1.8] mb-6"
             >
-              RailRip provides reverse-engineered networking protocols for VNC software interaction.
-              We manage traffic rerouting, packet management, mouse &amp; keyboard input manipulation,
-              and video stream delivery — so you can focus purely on your cheat logic. Your exploit or
-              hack runs <strong style={{ color: 'var(--text-primary)' }}>server-side</strong> in our
-              cloud — no injected DLLs, no kernel-level drivers, no detectable Win32 API calls.
+              {t('result.weHandleDesc1')}{' '}
+              <strong className="text-text-primary">{t('result.serverSide')}</strong>{' '}
+              {t('result.weHandleDesc1b')}
             </p>
             <p
-              style={{
-                color: 'var(--text-secondary)',
-                lineHeight: 1.8,
-                marginBottom: '32px',
-              }}
+              className="text-text-secondary leading-[1.8] mb-8"
             >
-              Users can also <strong style={{ color: 'var(--text-primary)' }}>bring their own hardware</strong> —
-              in that case, we stream all necessary data directly to their servers, giving full flexibility on deployment.
+              {t('result.weHandleDesc2')}{' '}
+              <strong className="text-text-primary">{t('result.bringOwnHardware')}</strong>{' '}
+              {t('result.weHandleDesc2b')}
             </p>
-            <div style={styles.featureGrid}>
+            <div className="grid grid-cols-2 gap-4 mt-7">
               {features.map((f, i) => (
-                <div key={i} style={styles.featureCard}>
-                  <div style={styles.featureIcon}>
+                <div key={i} className="bg-bg-card border border-border rounded-xl p-5">
+                  <div className="text-[1.3rem] mb-2.5 text-accent">
                     <i className={f.icon} />
                   </div>
-                  <div style={styles.featureTitle}>{f.title}</div>
-                  <div style={styles.featureDesc}>{f.desc}</div>
+                  <div className="font-bold text-[0.9rem] text-text-primary mb-1.5">{f.title}</div>
+                  <div className="text-[0.78rem] text-text-muted leading-normal">{f.desc}</div>
                 </div>
               ))}
             </div>
@@ -272,7 +158,7 @@ export default function ResultSection() {
 
       <style>{`
         @media (max-width: 900px) {
-          #result .container > div[style] {
+          #result .container > div[class*="grid"] {
             grid-template-columns: 1fr !important;
           }
         }

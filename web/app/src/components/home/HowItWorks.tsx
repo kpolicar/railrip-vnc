@@ -1,149 +1,76 @@
+import { useTranslation } from 'react-i18next'
 import ScrollReveal from '../ScrollReveal'
 
-const styles = {
-  section: {
-    background: 'var(--bg-secondary)',
-  } as React.CSSProperties,
-  stepsGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(3, 1fr)',
-    gap: '32px',
-    marginTop: '48px',
-  } as React.CSSProperties,
-  stepCard: {
-    background: 'var(--bg-card)',
-    border: '1px solid var(--border)',
-    borderRadius: '16px',
-    padding: '32px 28px',
-    position: 'relative',
-  } as React.CSSProperties,
-  stepNumber: {
-    fontSize: '3rem',
-    fontWeight: 900,
-    color: 'var(--accent)',
-    opacity: 0.15,
-    lineHeight: 1,
-    marginBottom: '16px',
-    fontFamily: "'JetBrains Mono', monospace",
-  } as React.CSSProperties,
-  stepTitle: {
-    fontSize: '1.2rem',
-    fontWeight: 700,
-    color: 'var(--text-primary)',
-    marginBottom: '12px',
-  } as React.CSSProperties,
-  stepDesc: {
-    fontSize: '0.9rem',
-    color: 'var(--text-secondary)',
-    lineHeight: 1.7,
-  } as React.CSSProperties,
-  apiTagWrap: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: '8px',
-    marginTop: '16px',
-  } as React.CSSProperties,
-  apiTag: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '6px',
-    padding: '6px 14px',
-    borderRadius: '100px',
-    fontSize: '0.75rem',
-    fontWeight: 600,
-    background: 'rgba(255,107,53,0.08)',
-    border: '1px solid rgba(255,107,53,0.2)',
-    color: 'var(--accent)',
-  } as React.CSSProperties,
-  stepLine: {
-    position: 'absolute',
-    top: '50%',
-    right: '-17px',
-    width: '34px',
-    height: '2px',
-    background: 'var(--border)',
-  } as React.CSSProperties,
-}
-
-const apiTags = [
-  'Packet Stream',
-  'Video/Image Stream',
-  'Audio Stream',
-  'Input Injection',
-]
-
-const steps = [
-  {
-    num: '01',
-    title: 'Deploy Your Software',
-    desc: 'Upload your bot, cheat, or analysis tool to the RailRip cloud. It runs in an isolated container separate from the game.',
-  },
-  {
-    num: '02',
-    title: 'Subscribe to Events',
-    desc: 'Choose which data streams you need. Subscribe to real-time packet flows, video frames, audio, or all of them at once.',
-    tags: apiTags,
-  },
-  {
-    num: '03',
-    title: 'React & Interact',
-    desc: 'Process the incoming data and respond: inject packets, send mouse/keyboard inputs, or manipulate game traffic on the fly.',
-  },
-]
-
 export default function HowItWorks() {
+  const { t } = useTranslation()
+
+  const apiTags = [
+    t('howItWorks.tagPacket'),
+    t('howItWorks.tagVideo'),
+    t('howItWorks.tagAudio'),
+    t('howItWorks.tagInput'),
+  ]
+
+  const steps = [
+    {
+      num: '01',
+      title: t('howItWorks.step1Title'),
+      desc: t('howItWorks.step1Desc'),
+    },
+    {
+      num: '02',
+      title: t('howItWorks.step2Title'),
+      desc: t('howItWorks.step2Desc'),
+      tags: apiTags,
+    },
+    {
+      num: '03',
+      title: t('howItWorks.step3Title'),
+      desc: t('howItWorks.step3Desc'),
+    },
+  ]
+
   return (
-    <section className="section" id="how-it-works" style={styles.section}>
+    <section className="section bg-bg-secondary" id="how-it-works">
       <div className="container">
         <ScrollReveal>
-          <p className="section-label">How It Works</p>
+          <p className="section-label">{t('howItWorks.label')}</p>
           <h2 className="section-title">
-            Three steps to <span className="highlight">undetectable</span>{' '}
-            automation.
+            {t('howItWorks.title')} <span className="highlight">{t('howItWorks.titleHighlight')}</span>{' '}
+            {t('howItWorks.titleEnd')}
           </h2>
           <p className="section-subtitle">
-            From deployment to interaction, everything stays in the cloud.
+            {t('howItWorks.subtitle')}
           </p>
         </ScrollReveal>
 
-        <div style={styles.stepsGrid}>
+        <div className="grid grid-cols-3 gap-8 mt-12 max-[900px]:grid-cols-1">
           {steps.map((step, i) => (
             <ScrollReveal
               key={step.num}
               style={{ '--i': i } as React.CSSProperties}
             >
-              <div style={styles.stepCard as React.CSSProperties}>
-                <div style={styles.stepNumber}>{step.num}</div>
-                <div style={styles.stepTitle}>{step.title}</div>
-                <div style={styles.stepDesc}>{step.desc}</div>
+              <div className="relative bg-bg-card border border-border rounded-2xl px-7 py-8">
+                <div className="text-[3rem] font-black text-accent opacity-15 leading-none mb-4 font-mono">{step.num}</div>
+                <div className="text-[1.2rem] font-bold text-text-primary mb-3">{step.title}</div>
+                <div className="text-[0.9rem] text-text-secondary leading-[1.7]">{step.desc}</div>
                 {step.tags && (
-                  <div className="api-tag-wrap" style={styles.apiTagWrap}>
+                  <div className="flex flex-wrap gap-2 mt-4">
                     {step.tags.map((tag) => (
-                      <span key={tag} className="api-tag" style={styles.apiTag}>
+                      <span key={tag} className="inline-flex items-center gap-1.5 px-[14px] py-1.5 rounded-full text-[0.75rem] font-semibold bg-[rgba(255,107,53,0.08)] border border-[rgba(255,107,53,0.2)] text-accent">
                         {tag}
                       </span>
                     ))}
                   </div>
                 )}
                 {i < steps.length - 1 && (
-                  <div style={styles.stepLine as React.CSSProperties} />
+                  <div className="absolute top-1/2 -right-[17px] w-[34px] h-0.5 bg-border max-[900px]:hidden" />
                 )}
               </div>
             </ScrollReveal>
           ))}
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 900px) {
-          #how-it-works div[style*="grid-template-columns"] {
-            grid-template-columns: 1fr !important;
-          }
-          #how-it-works div[style*="right: -17px"] {
-            display: none !important;
-          }
-        }
-      `}</style>
     </section>
   )
 }

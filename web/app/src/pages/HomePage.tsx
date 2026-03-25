@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import TrainBanner from '../components/TrainBanner'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -13,9 +14,11 @@ import CaseStudy from '../components/home/CaseStudy'
 import Pricing from '../components/home/Pricing'
 
 export default function HomePage() {
+  const { t } = useTranslation()
+
   useEffect(() => {
-    document.title = 'RailRip — Anticheat Bypass as a Service'
-  }, [])
+    document.title = t('home.title')
+  }, [t])
 
   return (
     <>

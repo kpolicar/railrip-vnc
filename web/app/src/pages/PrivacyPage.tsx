@@ -1,437 +1,166 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { useLocalePath } from '../hooks/useLocalePath'
 import SimpleNav from '../components/SimpleNav'
 
 export default function PrivacyPage() {
-  const sectionH2Style: React.CSSProperties = {
-    fontSize: '1.05rem',
-    fontWeight: 700,
-    color: 'var(--text-primary)',
-    marginBottom: '12px',
-    display: 'flex',
-    alignItems: 'center',
-    gap: '10px',
-  }
-
-  const sectionPStyle: React.CSSProperties = {
-    fontSize: '0.93rem',
-    color: 'var(--text-secondary)',
-    marginBottom: '10px',
-  }
-
-  const liStyle: React.CSSProperties = {
-    fontSize: '0.93rem',
-    color: 'var(--text-secondary)',
-    marginBottom: '6px',
-  }
+  const { t } = useTranslation()
+  const prefix = useLocalePath()
 
   const rightsCards = [
-    { icon: 'fas fa-eye', text: 'Right of access to your data' },
-    { icon: 'fas fa-pen-to-square', text: 'Right to rectification' },
-    {
-      icon: 'fas fa-trash',
-      text: 'Right to erasure ("right to be forgotten")',
-    },
-    {
-      icon: 'fas fa-pause',
-      text: 'Right to restriction of processing',
-    },
-    { icon: 'fas fa-file-export', text: 'Right to data portability' },
-    { icon: 'fas fa-hand', text: 'Right to object to processing' },
+    { icon: 'fas fa-eye', text: t('privacy.s6RightAccess') },
+    { icon: 'fas fa-pen-to-square', text: t('privacy.s6RightRectification') },
+    { icon: 'fas fa-trash', text: t('privacy.s6RightErasure') },
+    { icon: 'fas fa-pause', text: t('privacy.s6RightRestriction') },
+    { icon: 'fas fa-file-export', text: t('privacy.s6RightPortability') },
+    { icon: 'fas fa-hand', text: t('privacy.s6RightObject') },
   ]
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--bg-primary)',
-        color: 'var(--text-primary)',
-        lineHeight: 1.7,
-      }}
-    >
+    <div className="min-h-screen bg-bg-primary text-text-primary leading-[1.7]">
       <SimpleNav />
 
-      <div
-        style={{
-          maxWidth: '760px',
-          margin: '0 auto',
-          padding: '64px 24px 100px',
-        }}
-      >
+      <div className="max-w-[760px] mx-auto px-6 pt-16 pb-[100px]">
         {/* Page header */}
-        <div
-          style={{
-            marginBottom: '52px',
-            paddingBottom: '36px',
-            borderBottom: '1px solid var(--border)',
-          }}
-        >
-          <h1
-            style={{
-              fontSize: 'clamp(2rem, 4vw, 2.8rem)',
-              fontWeight: 900,
-              letterSpacing: '-1.5px',
-              color: 'var(--text-primary)',
-              marginBottom: '10px',
-            }}
-          >
-            Privacy <span style={{ color: 'var(--accent)' }}>Policy</span>
+        <div className="mb-[52px] pb-9 border-b border-border">
+          <h1 className="text-[clamp(2rem,4vw,2.8rem)] font-black tracking-[-1.5px] text-text-primary mb-[10px]">
+            {t('privacy.title')} <span className="text-accent">{t('privacy.titleAccent')}</span>
           </h1>
-          <div style={{ fontSize: '0.83rem', color: 'var(--text-muted)' }}>
-            Effective date:{' '}
-            <strong style={{ color: 'var(--text-secondary)' }}>
-              1 January 2025
-            </strong>{' '}
-            &nbsp;&middot;&nbsp; Last updated:{' '}
-            <strong style={{ color: 'var(--text-secondary)' }}>
-              1 June 2025
-            </strong>
+          <div className="text-[0.83rem] text-text-muted">
+            {t('privacy.effectiveDate')}{' '}
+            <strong className="text-text-secondary">{t('privacy.effectiveDateValue')}</strong>
+            {' '}&nbsp;&middot;&nbsp; {t('privacy.lastUpdated')}{' '}
+            <strong className="text-text-secondary">{t('privacy.lastUpdatedValue')}</strong>
           </div>
         </div>
 
         {/* Info box */}
-        <div
-          style={{
-            background: 'rgba(255,107,53,0.06)',
-            border: '1px solid rgba(255,107,53,0.18)',
-            borderRadius: '10px',
-            padding: '16px 20px',
-            fontSize: '0.88rem',
-            color: 'var(--text-secondary)',
-            marginBottom: '36px',
-            display: 'flex',
-            gap: '12px',
-            alignItems: 'flex-start',
-          }}
-        >
-          <i
-            className="fas fa-shield-halved"
-            style={{
-              color: 'var(--accent)',
-              marginTop: '2px',
-              flexShrink: 0,
-            }}
-          />
-          <div>
-            RailRip is committed to protecting your personal data in accordance
-            with the EU General Data Protection Regulation (GDPR, Regulation (EU)
-            2016/679). This policy explains what data we collect, why, and your
-            rights.
-          </div>
+        <div className="bg-[rgba(255,107,53,0.06)] border border-[rgba(255,107,53,0.18)] rounded-[10px] px-5 py-4 text-[0.88rem] text-text-secondary mb-9 flex gap-3 items-start">
+          <i className="fas fa-shield-halved text-accent mt-[2px] shrink-0" />
+          <div>{t('privacy.infoBox')}</div>
         </div>
 
         {/* 1. Data Controller */}
-        <section style={{ marginBottom: '40px' }}>
-          <h2 style={sectionH2Style}>
-            <i
-              className="fas fa-building"
-              style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-            />
-            1. Data Controller
+        <section className="mb-10">
+          <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]">
+            <i className="fas fa-building text-accent text-[0.9rem]" />
+            {t('privacy.s1Title')}
           </h2>
-          <p style={sectionPStyle}>
-            The data controller responsible for your personal data is RailRip
-            (contact:{' '}
-            <a href="mailto:privacy@railrip.cloud">privacy@railrip.cloud</a>).
-            For data protection queries or to exercise your rights, please use
-            this address.
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">
+            {t('privacy.s1Content')}{' '}
+            <a href="mailto:privacy@railrip.cloud">privacy@railrip.cloud</a>
+            {t('privacy.s1Content2')}
           </p>
         </section>
 
         {/* 2. Data We Collect */}
-        <section style={{ marginBottom: '40px' }}>
-          <h2 style={sectionH2Style}>
-            <i
-              className="fas fa-database"
-              style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-            />
-            2. Data We Collect
+        <section className="mb-10">
+          <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]">
+            <i className="fas fa-database text-accent text-[0.9rem]" />
+            {t('privacy.s2Title')}
           </h2>
-          <p style={sectionPStyle}>
-            We collect only the minimum data necessary to provide our service:
-          </p>
-          <ul style={{ paddingLeft: '20px', listStyle: 'disc' }}>
-            <li style={liStyle}>
-              <strong style={{ color: 'var(--text-primary)' }}>
-                Account data
-              </strong>{' '}
-              — email address, password hash, plan details, billing address;
-            </li>
-            <li style={liStyle}>
-              <strong style={{ color: 'var(--text-primary)' }}>
-                Payment data
-              </strong>{' '}
-              — processed by our PCI-DSS-compliant payment processor; we do not
-              store full card numbers;
-            </li>
-            <li style={liStyle}>
-              <strong style={{ color: 'var(--text-primary)' }}>
-                Usage data
-              </strong>{' '}
-              — API call logs, session timestamps, error reports, IP address;
-            </li>
-            <li style={liStyle}>
-              <strong style={{ color: 'var(--text-primary)' }}>
-                Technical data
-              </strong>{' '}
-              — browser type, operating system, referrer URL (collected
-              automatically for security and analytics).
-            </li>
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">{t('privacy.s2Intro')}</p>
+          <ul className="pl-5 list-disc">
+            <li className="text-[0.93rem] text-text-secondary mb-[6px]"><strong className="text-text-primary">{t('privacy.s2AccountData')}</strong> {t('privacy.s2AccountDataDesc')}</li>
+            <li className="text-[0.93rem] text-text-secondary mb-[6px]"><strong className="text-text-primary">{t('privacy.s2PaymentData')}</strong> {t('privacy.s2PaymentDataDesc')}</li>
+            <li className="text-[0.93rem] text-text-secondary mb-[6px]"><strong className="text-text-primary">{t('privacy.s2UsageData')}</strong> {t('privacy.s2UsageDataDesc')}</li>
+            <li className="text-[0.93rem] text-text-secondary mb-[6px]"><strong className="text-text-primary">{t('privacy.s2TechnicalData')}</strong> {t('privacy.s2TechnicalDataDesc')}</li>
           </ul>
         </section>
 
-        {/* 3. Legal Basis & Purposes */}
-        <section style={{ marginBottom: '40px' }}>
-          <h2 style={sectionH2Style}>
-            <i
-              className="fas fa-scale-balanced"
-              style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-            />
-            3. Legal Basis &amp; Purposes
+        {/* 3. Legal Basis */}
+        <section className="mb-10">
+          <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]">
+            <i className="fas fa-scale-balanced text-accent text-[0.9rem]" />
+            {t('privacy.s3Title')}
           </h2>
-          <p style={sectionPStyle}>
-            We process your personal data on the following legal bases:
-          </p>
-          <ul style={{ paddingLeft: '20px', listStyle: 'disc' }}>
-            <li style={liStyle}>
-              <strong style={{ color: 'var(--text-primary)' }}>
-                Contract performance (Art. 6(1)(b) GDPR)
-              </strong>{' '}
-              — to provide and operate the RailRip service, process payments, and
-              send transactional emails;
-            </li>
-            <li style={liStyle}>
-              <strong style={{ color: 'var(--text-primary)' }}>
-                Legitimate interests (Art. 6(1)(f) GDPR)
-              </strong>{' '}
-              — for fraud prevention, security monitoring, and service
-              improvement;
-            </li>
-            <li style={liStyle}>
-              <strong style={{ color: 'var(--text-primary)' }}>
-                Legal obligation (Art. 6(1)(c) GDPR)
-              </strong>{' '}
-              — to comply with tax, accounting, and other legal requirements;
-            </li>
-            <li style={liStyle}>
-              <strong style={{ color: 'var(--text-primary)' }}>
-                Consent (Art. 6(1)(a) GDPR)
-              </strong>{' '}
-              — for optional marketing communications you opt in to.
-            </li>
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">{t('privacy.s3Intro')}</p>
+          <ul className="pl-5 list-disc">
+            <li className="text-[0.93rem] text-text-secondary mb-[6px]"><strong className="text-text-primary">{t('privacy.s3Contract')}</strong> {t('privacy.s3ContractDesc')}</li>
+            <li className="text-[0.93rem] text-text-secondary mb-[6px]"><strong className="text-text-primary">{t('privacy.s3Legitimate')}</strong> {t('privacy.s3LegitimateDesc')}</li>
+            <li className="text-[0.93rem] text-text-secondary mb-[6px]"><strong className="text-text-primary">{t('privacy.s3Legal')}</strong> {t('privacy.s3LegalDesc')}</li>
+            <li className="text-[0.93rem] text-text-secondary mb-[6px]"><strong className="text-text-primary">{t('privacy.s3Consent')}</strong> {t('privacy.s3ConsentDesc')}</li>
           </ul>
         </section>
 
         {/* 4. Data Sharing */}
-        <section style={{ marginBottom: '40px' }}>
-          <h2 style={sectionH2Style}>
-            <i
-              className="fas fa-share-nodes"
-              style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-            />
-            4. Data Sharing
+        <section className="mb-10">
+          <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]">
+            <i className="fas fa-share-nodes text-accent text-[0.9rem]" />
+            {t('privacy.s4Title')}
           </h2>
-          <p style={sectionPStyle}>
-            We do not sell your personal data. We may share data with trusted
-            third-party processors strictly necessary to operate the service
-            (payment processors, cloud hosting providers, email delivery services).
-            All processors are bound by data processing agreements and operate
-            under adequate data protection guarantees.
-          </p>
-          <p style={sectionPStyle}>
-            Where processors are located outside the EEA, appropriate safeguards
-            (such as EU Standard Contractual Clauses) are in place.
-          </p>
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">{t('privacy.s4Content1')}</p>
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">{t('privacy.s4Content2')}</p>
         </section>
 
         {/* 5. Retention */}
-        <section style={{ marginBottom: '40px' }}>
-          <h2 style={sectionH2Style}>
-            <i
-              className="fas fa-clock-rotate-left"
-              style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-            />
-            5. Retention
+        <section className="mb-10">
+          <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]">
+            <i className="fas fa-clock-rotate-left text-accent text-[0.9rem]" />
+            {t('privacy.s5Title')}
           </h2>
-          <p style={sectionPStyle}>
-            Account data is retained for the duration of your subscription and for
-            up to 3 years thereafter to comply with legal obligations. Usage logs
-            are retained for 90 days. You may request deletion of your account data
-            at any time (subject to legal retention requirements).
-          </p>
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">{t('privacy.s5Content')}</p>
         </section>
 
         {/* 6. Your Rights Under GDPR */}
-        <section style={{ marginBottom: '40px' }}>
-          <h2 style={sectionH2Style}>
-            <i
-              className="fas fa-user-shield"
-              style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-            />
-            6. Your Rights Under GDPR
+        <section className="mb-10">
+          <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]">
+            <i className="fas fa-user-shield text-accent text-[0.9rem]" />
+            {t('privacy.s6Title')}
           </h2>
-          <p style={sectionPStyle}>
-            As a data subject you have the following rights:
-          </p>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-              gap: '14px',
-              marginTop: '14px',
-            }}
-          >
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">{t('privacy.s6Intro')}</p>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-[14px] mt-[14px]">
             {rightsCards.map((card) => (
-              <div
-                key={card.text}
-                style={{
-                  background: 'rgba(255,255,255,0.025)',
-                  border: '1px solid var(--border)',
-                  borderRadius: '10px',
-                  padding: '14px 16px',
-                  fontSize: '0.87rem',
-                  color: 'var(--text-secondary)',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '10px',
-                }}
-              >
-                <i
-                  className={card.icon}
-                  style={{
-                    color: 'var(--accent)',
-                    marginTop: '1px',
-                    fontSize: '0.85rem',
-                    flexShrink: 0,
-                  }}
-                />
+              <div key={card.icon} className="bg-[rgba(255,255,255,0.025)] border border-border rounded-[10px] px-4 py-[14px] text-[0.87rem] text-text-secondary flex items-start gap-[10px]">
+                <i className={`${card.icon} text-accent mt-[1px] text-[0.85rem] shrink-0`} />
                 {card.text}
               </div>
             ))}
           </div>
-          <p style={{ ...sectionPStyle, marginTop: '16px' }}>
-            To exercise any right, contact us at{' '}
-            <a href="mailto:privacy@railrip.cloud">privacy@railrip.cloud</a>. We
-            will respond within 30 days. You also have the right to lodge a
-            complaint with your national supervisory authority.
-          </p>
-        </section>
-
-        {/* 7. Cookies */}
-        <section style={{ marginBottom: '40px' }}>
-          <h2 style={sectionH2Style}>
-            <i
-              className="fas fa-cookie-bite"
-              style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-            />
-            7. Cookies
-          </h2>
-          <p style={sectionPStyle}>
-            We use strictly necessary cookies for authentication and session
-            management. No third-party advertising or tracking cookies are used.
-            Analytics cookies (if any) are anonymised and require your consent.
-          </p>
-        </section>
-
-        {/* 8. Security */}
-        <section style={{ marginBottom: '40px' }}>
-          <h2 style={sectionH2Style}>
-            <i
-              className="fas fa-lock"
-              style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-            />
-            8. Security
-          </h2>
-          <p style={sectionPStyle}>
-            We implement appropriate technical and organisational measures to
-            protect your data, including TLS encryption in transit, bcrypt password
-            hashing, and regular security audits. No method of transmission over
-            the internet is 100% secure; we cannot guarantee absolute security.
-          </p>
-        </section>
-
-        {/* 9. Changes */}
-        <section style={{ marginBottom: '40px' }}>
-          <h2 style={sectionH2Style}>
-            <i
-              className="fas fa-pen"
-              style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-            />
-            9. Changes to This Policy
-          </h2>
-          <p style={sectionPStyle}>
-            Material changes will be communicated by email or via your dashboard at
-            least 30 days before taking effect. The latest version is always
-            available at this URL.
-          </p>
-        </section>
-
-        {/* 10. Contact */}
-        <section style={{ marginBottom: '40px' }}>
-          <h2 style={sectionH2Style}>
-            <i
-              className="fas fa-envelope"
-              style={{ color: 'var(--accent)', fontSize: '0.9rem' }}
-            />
-            10. Contact
-          </h2>
-          <p style={sectionPStyle}>
-            For privacy-related queries:{' '}
+          <p className="text-[0.93rem] text-text-secondary mb-[10px] mt-4">
+            {t('privacy.s6Contact')}{' '}
             <a href="mailto:privacy@railrip.cloud">privacy@railrip.cloud</a>
+            {t('privacy.s6Contact2')}
           </p>
+        </section>
+
+        {/* 7-10 */}
+        <section className="mb-10">
+          <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]"><i className="fas fa-cookie-bite text-accent text-[0.9rem]" />{t('privacy.s7Title')}</h2>
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">{t('privacy.s7Content')}</p>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]"><i className="fas fa-lock text-accent text-[0.9rem]" />{t('privacy.s8Title')}</h2>
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">{t('privacy.s8Content')}</p>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]"><i className="fas fa-pen text-accent text-[0.9rem]" />{t('privacy.s9Title')}</h2>
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">{t('privacy.s9Content')}</p>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-[1.05rem] font-bold text-text-primary mb-3 flex items-center gap-[10px]"><i className="fas fa-envelope text-accent text-[0.9rem]" />{t('privacy.s10Title')}</h2>
+          <p className="text-[0.93rem] text-text-secondary mb-[10px]">{t('privacy.s10Content')} <a href="mailto:privacy@railrip.cloud">privacy@railrip.cloud</a></p>
         </section>
       </div>
 
       {/* Footer */}
-      <footer
-        style={{
-          textAlign: 'center',
-          padding: '32px 24px',
-          borderTop: '1px solid var(--border)',
-          fontSize: '0.8rem',
-          color: 'var(--text-muted)',
-        }}
-      >
-        <div style={{ marginBottom: '8px' }}>
-          <Link
-            to="/"
-            style={{ color: 'var(--text-muted)', textDecoration: 'none' }}
-          >
-            Home
-          </Link>{' '}
-          &nbsp;&middot;&nbsp;{' '}
-          <Link
-            to="/tos"
-            style={{ color: 'var(--text-muted)', textDecoration: 'none' }}
-          >
-            Terms of Service
-          </Link>{' '}
-          &nbsp;&middot;&nbsp;{' '}
-          <Link
-            to="/docs"
-            style={{ color: 'var(--text-muted)', textDecoration: 'none' }}
-          >
-            Docs
-          </Link>{' '}
-          &nbsp;&middot;&nbsp;{' '}
-          <Link
-            to="/register"
-            style={{ color: 'var(--text-muted)', textDecoration: 'none' }}
-          >
-            Get Started
-          </Link>
+      <footer className="text-center px-6 py-8 border-t border-border text-[0.8rem] text-text-muted">
+        <div className="mb-2">
+          <Link to={prefix + '/'} className="text-text-muted no-underline">{t('privacy.footerHome')}</Link>
+          {' '}&nbsp;&middot;&nbsp;{' '}
+          <Link to={prefix + '/tos'} className="text-text-muted no-underline">{t('privacy.footerTos')}</Link>
+          {' '}&nbsp;&middot;&nbsp;{' '}
+          <Link to={prefix + '/docs'} className="text-text-muted no-underline">{t('privacy.footerDocs')}</Link>
+          {' '}&nbsp;&middot;&nbsp;{' '}
+          <Link to={prefix + '/register'} className="text-text-muted no-underline">{t('privacy.footerGetStarted')}</Link>
         </div>
-        &copy; 2025 RailRip. All rights reserved.
+        {t('privacy.footerCopyright')}
       </footer>
 
-      {/* Train stripe */}
-      <div
-        style={{
-          height: '3px',
-          background:
-            'repeating-linear-gradient(90deg, var(--accent) 0, var(--accent) 24px, transparent 24px, transparent 32px)',
-          opacity: 0.35,
-        }}
-      />
+      <div className="h-[3px] opacity-35 train-stripe" />
     </div>
   )
 }
